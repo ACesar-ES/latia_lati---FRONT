@@ -1,0 +1,74 @@
+<div class="detail-container">
+
+  @if (registro !== null) {
+    <!-- Encabezado -->
+    <header class="detail-header">
+      <div class="detail-titles">
+        <h1>{{ registro.title }}</h1>
+        <p>
+          {{ registro.eventDate | date: 'dd MMM yyyy' }} · {{ registro.recordType }} ·
+          {{ registro.professionalName }}
+        </p>
+      </div>
+
+      <a matButton="outlined" class="back-btn" routerLink="/historial/listar">
+        <mat-icon>arrow_back</mat-icon>
+        Volver al historial
+      </a>
+    </header>
+
+    <div class="detail-grid">
+      <!-- Datos del documento -->
+      <mat-card appearance="outlined" class="data-card">
+        <h2>Datos del documento</h2>
+
+        @if (cargando) {
+          <mat-progress-bar mode="indeterminate" role="status" aria-label="Cargando resultados"></mat-progress-bar>
+        }
+
+        @if (resultados.length > 0) {
+          <dl class="results-list">
+            @for (r of resultados; track r.idExamResult) {
+              <div class="result-row">
+                <dt>{{ r.parameterName }}</dt>
+                <dd>{{ valorConUnidad(r) }}</dd>
+              </div>
+            }
+          </dl>
+
+        } @else if (!cargando) {
+          <p class="empty-note">
+            {{ avisoResultados || 'Este documento no tiene resultados de examen registrados.' }}
+          </p>
+          @if (registro.description) {
+            <p class="description">{{ registro.description }}</p>
+          }
+        }
+      </mat-card>
+
+      <!-- Panel de Lati -->
+      <mat-card appearance="outlined" class="lati-card">
+        <mat-icon class="lati-icon">monitor_heart</mat-icon>
+        <h2>Lo vemos con calma</h2>
+        <p>Puedo ayudarte a entender los términos de este examen y preparar preguntas para tu consulta.</p>
+
+        <a matButton="filled" class="lati-btn" routerLink="/lati">
+          <mat-icon>arrow_forward</mat-icon>
+          Explícamelo, Lati
+        </a>
+        <a matButton class="consulta-btn" routerLink="/agenda">
+          <mat-icon>calendar_today</mat-icon>
+          Preparar consulta
+        </a>
+      </mat-card>
+    </div>
+  } @else if (mensaje) {
+    <mat-card appearance="outlined" class="state-card">
+      <mat-icon class="state-icon">error</mat-icon>
+      <p>{{ mensaje }}</p>
+      <a matButton="outlined" class="back-btn" routerLink="/historial/listar">Volver al historial</a>
+    </mat-card>
+  } @else {
+    <mat-progress-bar mode="indeterminate" role="status" aria-label="Cargando historial"></mat-progress-bar>
+  }
+</div>

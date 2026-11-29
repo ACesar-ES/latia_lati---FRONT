@@ -56,6 +56,7 @@ import { Userlistcomponent } from './components/usercomponent/userlistcomponent/
 import { Userinsertcomponent } from './components/usercomponent/userinsertcomponent/userinsertcomponent';
 import { Userupdatecomponent } from './components/usercomponent/userupdatecomponent/userupdatecomponent';
 import { Usercomponent } from './components/usercomponent/usercomponent';
+import { Clinicalrecorddetailcomponent } from './components/clinicalrecordcomponent/clinicalrecorddetailcomponent/clinicalrecorddetailcomponent';
 
 export const routes: Routes = [
   // 1. Rutas públicas
@@ -107,6 +108,7 @@ export const routes: Routes = [
       { path: 'listar', component: Clinicalrecordlistcomponent },
       { path: 'insertar', component: Clinicalrecordinsertcomponent },
       { path: 'actualizar/:id', component: Clinicalrecordupdatecomponent },
+      { path: 'detalle/:id', component: Clinicalrecorddetailcomponent },
     ],
   },
   {

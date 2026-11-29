@@ -46,7 +46,7 @@ export class Medicalconditionupdatecomponent implements OnInit {
   ngOnInit(): void {
     this.id = Number(this.route.snapshot.paramMap.get('id'));
     if (!Number.isInteger(this.id) || this.id <= 0) {
-      this.router.navigate(['/condiciones']);
+      this.router.navigate(['/condicionmedica']);
       return;
     }
     this.cargarCondicion();
@@ -89,7 +89,7 @@ export class Medicalconditionupdatecomponent implements OnInit {
       next: () => {
         this.mensaje = 'Condición médica actualizada correctamente.';
         this.cdr.detectChanges();
-        this.router.navigate(['/condiciones']);
+        this.router.navigate(['/condicionmedica']);
       },
       error: (error) => {
         console.error(error);

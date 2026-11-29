@@ -31,6 +31,11 @@ export class Medicaldocumentsservice {
       return this.http.put<MedicaldocumentsDTO>(this.apiURL, dto);
     }
 
+  searchByUser(userId: number): Observable<MedicaldocumentsDTO[]> {
+    return this.http.get<MedicaldocumentsDTO[]>(`${this.apiURL}/doc-por-usuario`, {
+      params: { userId: userId },
+    });
+  }
   private evolutionParams(profileId: number, period: DocumentPeriod): HttpParams {
     let params = new HttpParams()
       .set('profileId', profileId)

@@ -19,7 +19,9 @@ import { HealthprofileDTO } from '../../../model/HealthprofileDTO';
 import { Loginservice } from '../../../services/loginservice';
 import { UsersService } from '../../../services/usuarioservice';
 import { UsersResponseDTO } from '../../../model/UsersResponseDTO';
-import { Ocrservice } from '../../../services/OCRservice';
+import { Ocrservice_cr } from '../../../services/ocrservice_cr';
+
+
 
 // Perfiles agrupados por la cuenta que los administra
 interface GrupoPerfiles {
@@ -77,7 +79,7 @@ export class Clinicalrecordinsertcomponent implements OnInit {
     private cdr: ChangeDetectorRef,
     public fcS: Familycontextservice,
     private loginService: Loginservice,
-    private ocrS: Ocrservice,
+    private ocrS: Ocrservice_cr,
   ) {
     this.formClinicalRecord = this.fb.group({
       perfil: [null],

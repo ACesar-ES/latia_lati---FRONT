@@ -62,6 +62,7 @@ import { Userinsertcomponent } from './components/usercomponent/userinsertcompon
 import { Userupdatecomponent } from './components/usercomponent/userupdatecomponent/userupdatecomponent';
 import { Usercomponent } from './components/usercomponent/usercomponent';
 import { Clinicalrecorddetailcomponent } from './components/clinicalrecordcomponent/clinicalrecorddetailcomponent/clinicalrecorddetailcomponent';
+import { ReportCountClinicalRecordsByRecordType } from './components/dashboardcomponent/report-count-clinicalrecords-by-recordtype/report-count-clinicalrecords-by-recordtype';
 
 export const routes: Routes = [
   // 1. Rutas públicas
@@ -137,7 +138,7 @@ export const routes: Routes = [
     path: 'familia/agregar',
     component: Familyaddcomponent,
     canActivate: [authGuard, roleGuard],
-    data: { roles: ['ADMIN', 'PACIENTE', 'USER'] },
+    data: { roles: ['ADMIN', 'PACIENTE'] },
   },
   {
     path: 'familia',
@@ -215,8 +216,9 @@ export const routes: Routes = [
     canActivate: [authGuard],
     canActivateChild: [authGuard],
     children: [
-      { path: '', redirectTo: 'reporte01', pathMatch: 'full' },
-      { path: 'reporte01', component: ReportCountClinicalRecordsByMedicalCondition },
+      { path: '', redirectTo: 'clinicalrecord-medicalcondition', pathMatch: 'full' },
+      { path: 'clinicalrecord-medicalcondition', component: ReportCountClinicalRecordsByMedicalCondition },
+      { path: 'clinicalrecords-recordtype', component: ReportCountClinicalRecordsByRecordType },
       { path: 'contactos-parentesco', component: ReportCountEmergencyContactsByRelationship },
       { path: 'contactos-perfil', component: ReportCountEmergencyContactsByProfile },
       { path: 'familia-parentesco', component: ReportCountFamilyRelationshipsByType },

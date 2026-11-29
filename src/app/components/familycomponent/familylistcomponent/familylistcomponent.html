@@ -5,17 +5,22 @@
       @if (vista === 'arbol') {
         <h1>Tu árbol, tu círculo de cuidado</h1>
         <p>Una historia compartida. Un espacio propio para cada persona.</p>
-      } @else {
+      } @else if (vista === 'lista') {
         <h1>Tu familia, de un vistazo</h1>
         <p>Cambia al árbol para explorar cómo se conectan sus historias.</p>
+      } @else {
+        <h1>Relaciones familiares registradas</h1>
+        <p>Todas las familias de Latia, para revisar antecedentes de cada paciente.</p>
       }
     </div>
 
     <div class="header-actions">
-      <button matButton="filled" class="upload-btn" type="button" routerLink="/familia/insertar">
-        <mat-icon>add</mat-icon>
-        Agregar familiar
-      </button>
+      @if (puedeEditar) {
+        <button matButton="filled" class="upload-btn" type="button" routerLink="/familia/insertar">
+          <mat-icon>add</mat-icon>
+          Agregar familiar
+        </button>
+      }
     </div>
   </header>
 
@@ -32,6 +37,12 @@
             <mat-icon>group</mat-icon>
             Lista
           </button>
+          @if (veTodo) {
+            <button matButton type="button" class="tab-btn" [class.active]="vista === 'todas'" (click)="vista = 'todas'">
+              <mat-icon>groups</mat-icon>
+              Todas
+            </button>
+          }
         </div>
 
         @if (vista === 'arbol') {
@@ -57,8 +68,10 @@
                   <span class="nodo-resumen">{{ resumen(n.perfil) }}</span>
                 </button>
               }
-              <a class="agregar-link" routerLink="/familia/generaciones"><mat-icon>add</mat-icon> Abuelos maternos</a>
-              <a class="agregar-link" routerLink="/familia/generaciones"><mat-icon>add</mat-icon> Abuelos paternos</a>
+              @if (puedeEditar) {
+                <a class="agregar-link" routerLink="/familia/generaciones"><mat-icon>add</mat-icon> Abuelos maternos</a>
+                <a class="agregar-link" routerLink="/familia/generaciones"><mat-icon>add</mat-icon> Abuelos paternos</a>
+              }
             </div>
             <span class="conector"></span>
 
@@ -102,16 +115,18 @@
                   <span class="nodo-resumen">{{ resumen(n.perfil) }}</span>
                 </button>
               }
-              <a class="nodo nuevo" routerLink="/familia/insertar" [queryParams]="{ tipo: 'Hijo' }">
-                <strong><mat-icon>add</mat-icon> Agregar hijo/a</strong>
-                <small>Completa tu círculo</small>
-              </a>
+              @if (puedeEditar) {
+                <a class="nodo nuevo" routerLink="/familia/insertar" [queryParams]="{ tipo: 'Hijo' }">
+                  <strong><mat-icon>add</mat-icon> Agregar hijo/a</strong>
+                  <small>Completa tu círculo</small>
+                </a>
+              }
             </div>
           </div>
         } @else {
           <p class="empty-state">Todavía no tienes un perfil de salud. Créalo en tu perfil para armar tu árbol.</p>
         }
-      } @else {
+      } @else if (vista === 'lista') {
         <!-- Vista Lista (HU47): el perfil principal y sus familiares -->
         @if (datos?.miPerfil; as yo) {
           <ul class="familia-lista">
@@ -129,14 +144,41 @@
                 <span class="fila-resumen">{{ resumen(n.perfil) }}</span>
                 <a class="ver-perfil" [routerLink]="['/familia/perfil', n.perfil.idHealthProfile]"><mat-icon>arrow_forward</mat-icon> Ver perfil</a>
                 <span class="fila-acciones">
-                  <button matIconButton class="icon-btn" type="button" title="Editar relación" aria-label="Editar relación" [routerLink]="['/familia/actualizar', n.idRelacion]"><mat-icon>edit</mat-icon></button>
-                  <button matIconButton class="icon-btn danger" type="button" title="Eliminar relación" aria-label="Eliminar relación" (click)="eliminarRelacion(n.idRelacion)"><mat-icon>delete</mat-icon></button>
+                  @if (puedeEditar) {
+                    <button matIconButton class="icon-btn" type="button" title="Editar relación" aria-label="Editar relación" [routerLink]="['/familia/actualizar', n.idRelacion]"><mat-icon>edit</mat-icon></button>
+                    <button matIconButton class="icon-btn danger" type="button" title="Eliminar relación" aria-label="Eliminar relación" (click)="eliminarRelacion(n.idRelacion)"><mat-icon>delete</mat-icon></button>
+                  }
                 </span>
               </li>
             }
           </ul>
         } @else {
           <p class="empty-state">Todavía no tienes un perfil de salud.</p>
+        }
+      } @else {
+        <!-- Vista Todas (HU47 para admin y médico): cada relación registrada -->
+        @if (todas.length > 0) {
+          <ul class="familia-lista">
+            @for (r of todas; track r.idFamilyRelationship) {
+              <li class="familia-fila">
+                <span class="avatar">{{ perfil(r.idRelativeProfile).iniciales }}</span>
+                <div class="fila-nombre">
+                  <strong>{{ perfil(r.idRelativeProfile).nombre }}</strong>
+                  <small>{{ r.relationshipType }} de {{ perfil(r.idOriginProfile).nombre }}</small>
+                </div>
+                <span class="fila-resumen">{{ resumen(perfil(r.idRelativeProfile)) }}</span>
+                <a class="ver-perfil" [routerLink]="['/familia/perfil', r.idRelativeProfile]"><mat-icon>arrow_forward</mat-icon> Ver perfil</a>
+                <span class="fila-acciones">
+                  @if (puedeEditar) {
+                    <button matIconButton class="icon-btn" type="button" title="Editar relación" aria-label="Editar relación" [routerLink]="['/familia/actualizar', r.idFamilyRelationship]"><mat-icon>edit</mat-icon></button>
+                    <button matIconButton class="icon-btn danger" type="button" title="Eliminar relación" aria-label="Eliminar relación" (click)="eliminarRelacion(r.idFamilyRelationship)"><mat-icon>delete</mat-icon></button>
+                  }
+                </span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="empty-state">No hay relaciones familiares registradas.</p>
         }
       }
 
@@ -189,7 +231,9 @@
             <a routerLink="/contactos/listar">Gestionar contactos</a>
           } @else {
             <span>Este perfil aún no tiene a quién avisar.</span>
-            <a routerLink="/contactos/insertar" [queryParams]="{ perfil: s.idHealthProfile }">Agregar contacto</a>
+            @if (puedeEditar) {
+              <a routerLink="/contactos/insertar" [queryParams]="{ perfil: s.idHealthProfile }">Agregar contacto</a>
+            }
           }
         </div>
 

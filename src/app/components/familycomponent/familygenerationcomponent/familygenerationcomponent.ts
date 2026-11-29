@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { DatosFamilia, Familyrelationshipservice, PerfilFamiliar } from '../../../services/familyrelationshipservice';
+import { Loginservice } from '../../../services/loginservice';
 
 @Component({
   imports: [RouterLink, MatIconModule],
@@ -22,7 +23,14 @@ export class Familygenerationcomponent implements OnInit {
   constructor(
     private frS: Familyrelationshipservice,
     private cdr: ChangeDetectorRef,
+    private loginService: Loginservice,
   ) {}
+
+  // PACIENTE y ADMIN registran, editan y eliminan; el DOCTOR solo consulta
+  get puedeEditar(): boolean {
+    return this.loginService.hasAnyRole(['ADMIN', 'PACIENTE', 'USER']);
+  }
+
 
   ngOnInit(): void {
     this.frS.cargarFamilia().subscribe({

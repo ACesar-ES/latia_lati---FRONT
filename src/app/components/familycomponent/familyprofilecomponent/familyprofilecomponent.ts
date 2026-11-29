@@ -7,6 +7,7 @@ import { Familyrelationshipservice, PerfilFamiliar } from '../../../services/fam
 import { Emergencycontactservice } from '../../../services/emergencycontactservice';
 import { EmergencycontactDTO } from '../../../model/EmergencycontactDTO';
 import { FamilyrelationshipDTO } from '../../../model/FamilyrelationshipDTO';
+import { Loginservice } from '../../../services/loginservice';
 
 @Component({
   imports: [RouterLink, MatIconModule],
@@ -27,7 +28,14 @@ export class Familyprofilecomponent implements OnInit {
     private frS: Familyrelationshipservice,
     private ecS: Emergencycontactservice,
     private cdr: ChangeDetectorRef,
+    private loginService: Loginservice,
   ) {}
+
+  // PACIENTE y ADMIN registran, editan y eliminan; el DOCTOR solo consulta
+  get puedeEditar(): boolean {
+    return this.loginService.hasAnyRole(['ADMIN', 'PACIENTE', 'USER']);
+  }
+
 
   ngOnInit(): void {
     // Recuperar ID desde la URL: /familia/perfil/:id

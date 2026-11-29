@@ -7,6 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { Emergencycontactservice } from '../../../services/emergencycontactservice';
 import { Familyrelationshipservice, PerfilFamiliar } from '../../../services/familyrelationshipservice';
 import { EmergencycontactDTO } from '../../../model/EmergencycontactDTO';
+import { Loginservice } from '../../../services/loginservice';
 
 @Component({
   imports: [RouterLink, MatIconModule, MatButtonModule],
@@ -25,13 +26,24 @@ export class Emergencycontactlistcomponent implements OnInit {
     private ecS: Emergencycontactservice,
     private frS: Familyrelationshipservice,
     private cdr: ChangeDetectorRef,
+    private loginService: Loginservice,
   ) {}
+
+  // PACIENTE y ADMIN registran, editan y eliminan; el DOCTOR solo consulta
+  get puedeEditar(): boolean {
+    return this.loginService.hasAnyRole(['ADMIN', 'PACIENTE', 'USER']);
+  }
+
+  // ADMIN y DOCTOR ven los contactos de todos los perfiles
+  get veTodo(): boolean {
+    return this.loginService.hasAnyRole(['ADMIN', 'DOCTOR']);
+  }
 
   ngOnInit(): void {
     this.listarContactos('todos');
   }
 
-  // HU12 (todos) o HU68 (solo principales), mostrando solo los perfiles del usuario con sesión
+  // HU12 (todos) o HU68 (solo principales): el paciente ve su familia, admin y médico ven todos
   listarContactos(filtro: string): void {
     this.filtroActivo = filtro;
     this.mensaje = '';
@@ -49,7 +61,7 @@ export class Emergencycontactlistcomponent implements OnInit {
       next: (data) => {
         const ids = data.familia.idsFamilia;
         this.perfiles = data.familia.perfiles;
-        this.dataSource = data.contactos.filter((c) => ids.includes(c.idHealthProfile));
+        this.dataSource = this.veTodo ? data.contactos : data.contactos.filter((c) => ids.includes(c.idHealthProfile));
         this.cdr.detectChanges();
       },
       error: (err) => {

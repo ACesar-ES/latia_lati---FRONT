@@ -17,7 +17,7 @@
       <div class="perfil-acciones">
         @if (p.principal) {
           <a class="btn-texto" routerLink="/perfil"><mat-icon>person_outline</mat-icon> Editar perfil</a>
-        } @else if (relacionConmigo) {
+        } @else if (relacionConmigo && puedeEditar) {
           <a class="btn-texto" [routerLink]="['/familia/actualizar', relacionConmigo.idFamilyRelationship]"><mat-icon>person_outline</mat-icon> Editar perfil</a>
         }
         <button class="btn-lleno" type="button" (click)="imprimir()"><mat-icon>download</mat-icon> Resumen PDF</button>
@@ -43,10 +43,12 @@
           <dt>Familiares vinculados</dt>
           <dd>{{ relacionesPerfil.length }} {{ relacionesPerfil.length === 1 ? 'relación' : 'relaciones' }}</dd>
         </dl>
-        @if (contactoPrincipal; as c) {
-          <a class="btn-texto" [routerLink]="['/contactos/actualizar', c.idEmergencyContact]"><mat-icon>arrow_forward</mat-icon> Editar contacto de emergencia</a>
-        } @else {
-          <a class="btn-texto" routerLink="/contactos/insertar" [queryParams]="{ perfil: p.idHealthProfile }"><mat-icon>arrow_forward</mat-icon> Completar información</a>
+        @if (puedeEditar) {
+          @if (contactoPrincipal; as c) {
+            <a class="btn-texto" [routerLink]="['/contactos/actualizar', c.idEmergencyContact]"><mat-icon>arrow_forward</mat-icon> Editar contacto de emergencia</a>
+          } @else {
+            <a class="btn-texto" routerLink="/contactos/insertar" [queryParams]="{ perfil: p.idHealthProfile }"><mat-icon>arrow_forward</mat-icon> Completar información</a>
+          }
         }
       </section>
 

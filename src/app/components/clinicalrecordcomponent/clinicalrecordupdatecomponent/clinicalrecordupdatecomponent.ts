@@ -45,8 +45,10 @@ export class Clinicalrecordupdatecomponent implements OnInit {
 
   tiposDocumento: string[] = [
     'Consulta',
+    'Evaluacion',
     'Laboratorio',
-    'Control'
+    'Seguimiento',
+    'Control',
   ];
 
   constructor(

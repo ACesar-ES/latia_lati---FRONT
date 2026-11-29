@@ -1,0 +1,25 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { ExamresultDTO } from '../model/ExamresultDTO';
+import { environment } from '../../environments/environment.development';
+
+// Para crear un resultado no se envía idExamResult: lo genera el servidor
+export type NuevoExamresult = Omit<ExamresultDTO, 'idExamResult'>;
+
+@Injectable({
+  providedIn: 'root',
+})
+export class Examresultservice {
+  private apiURL = `${environment.base}/api/examresults`;
+
+  constructor(private http: HttpClient) {}
+
+  getExamResult(): Observable<ExamresultDTO[]> {
+    return this.http.get<ExamresultDTO[]>(this.apiURL);
+  }
+
+  insertExamResult(resultado: NuevoExamresult): Observable<ExamresultDTO> {
+    return this.http.post<ExamresultDTO>(this.apiURL, resultado);
+  }
+}

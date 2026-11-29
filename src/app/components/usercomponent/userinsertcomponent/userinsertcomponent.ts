@@ -34,7 +34,7 @@ export class Userinsertcomponent {
   verClave: boolean = false;
 
   // Solo estos roles tienen reglas de seguridad en el sistema
-  rolesDisponibles: string[] = ['ADMIN', 'USER'];
+  rolesDisponibles: string[] = ['ADMIN', 'DOCTOR', 'PACIENTE'];
 
   constructor(
     private uS: UsersService,
@@ -50,7 +50,7 @@ export class Userinsertcomponent {
       email: ['', [Validators.required, Validators.email, Validators.maxLength(150)]],
       password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(72)]],
       confirmar: ['', [Validators.required, this.coincideConClave]],
-      roles: [['USER'], Validators.required],
+      roles: [['PACIENTE'], Validators.required],
       active: [true],
     });
 
@@ -124,11 +124,11 @@ export class Userinsertcomponent {
     this.guardando = false;
     this.mensaje = 'Usuario registrado correctamente.';
     this.cdr.detectChanges();
-    this.router.navigate(['/usuarios']);
+    this.router.navigate(['/usuario']);
   }
 
   limpiar(): void {
-    this.formUser.reset({ roles: ['USER'], active: true });
+    this.formUser.reset({ roles: ['PACIENTE'], active: true });
     this.mensaje = '';
   }
 }

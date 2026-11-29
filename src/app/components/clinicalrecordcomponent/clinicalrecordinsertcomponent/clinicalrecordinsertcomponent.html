@@ -27,6 +27,36 @@
       }
     </mat-form-field>
 
+    <div class="ocr-box">
+      <input
+        #archivoOcr
+        type="file"
+        accept="image/*,application/pdf"
+        hidden
+        (change)="onArchivoSeleccionado($event)"
+      />
+
+      <button
+        matButton="outlined"
+        type="button"
+        class="ocr-btn"
+        [disabled]="leyendo"
+        (click)="archivoOcr.click()"
+      >
+        <mat-icon>document_scanner</mat-icon>
+        {{ leyendo ? 'Leyendo documento…' : 'Escanear documento' }}
+      </button>
+
+      <span class="ocr-note"
+        >Foto o PDF de un examen o receta (máx. 1 MB). El texto se usa para rellenar el
+        formulario.</span
+      >
+
+      @if (mensajeOcr) {
+        <p class="ocr-message" role="status">{{ mensajeOcr }}</p>
+      }
+    </div>
+
     <!-- Pegar al inicio del formulario, antes del campo "Tipo". Solo lo ve el administrador. -->
     @if (esAdmin) {
       <mat-form-field appearance="outline" class="full-width">

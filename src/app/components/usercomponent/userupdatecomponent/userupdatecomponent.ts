@@ -45,7 +45,7 @@ export class Userupdatecomponent implements OnInit {
   private rolesOriginales: RoleDTO[] = [];
 
   // Solo estos roles tienen reglas de seguridad en el sistema
-  private readonly rolesBase: string[] = ['ADMIN', 'USER'];
+  private readonly rolesBase: string[] = ['ADMIN', 'DOCTOR', 'PACIENTE'];
   rolesDisponibles: string[] = [...this.rolesBase];
 
   constructor(

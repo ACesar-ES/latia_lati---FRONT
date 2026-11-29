@@ -2,7 +2,8 @@ import { ChangeDetectorRef, Component } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { OcrDTO } from '../../model/OcrDTO';
-import { Ocrservice } from '../../services/OCRservice';
+import { Ocrservice } from '../../services/ocrservice';
+
 
 
 @Component({

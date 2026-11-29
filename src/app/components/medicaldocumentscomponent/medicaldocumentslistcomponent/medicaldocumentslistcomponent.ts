@@ -5,17 +5,20 @@ import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 @Component({
-  imports: [DatePipe, RouterLink, MatIconModule, MatButtonModule],
+  imports: [ DatePipe, RouterLink, MatIconModule, MatButtonModule, MatPaginatorModule],
   selector: 'app-medicaldocumentslistcomponent',
   styleUrl: './medicaldocumentslistcomponent.css',
   templateUrl: './medicaldocumentslistcomponent.html',
 })
 export class Medicaldocumentslistcomponent implements OnInit {
   dataSource: MedicaldocumentsDTO[] = [];
-  filtroActivo: string = 'todos';
   busqueda: string = '';
   mensaje: string = '';
+
+  pageSize: number = 10;
+  pageIndex: number = 0;
 
   constructor(
     private mdS: Medicaldocumentsservice,
@@ -40,11 +43,20 @@ export class Medicaldocumentslistcomponent implements OnInit {
     });
   }
 
-  // Filtro por pestaña (tipo) + buscador, más recientes primero
+  actualizarBusqueda(valor: string): void {
+    this.busqueda = valor;
+    this.pageIndex = 0;
+  }
+
+  cambiarPagina(event: PageEvent): void {
+    this.pageIndex = event.pageIndex;
+    this.pageSize = event.pageSize;
+  }
+
+  // Filtro por buscador, más recientes primero
   get documentosFiltrados(): MedicaldocumentsDTO[] {
     const q = this.busqueda.trim().toLowerCase();
     return this.dataSource
-      .filter((d) => this.filtroActivo === 'todos' || (d.documentType ?? '').toLowerCase().includes(this.filtroActivo))
       .filter(
         (d) =>
           !q ||
@@ -52,6 +64,12 @@ export class Medicaldocumentslistcomponent implements OnInit {
           (d.documentType ?? '').toLowerCase().includes(q),
       )
       .sort((a, b) => String(b.documentDate).localeCompare(String(a.documentDate)));
+  }
+
+  // 10 elementos por página
+  get documentosPaginados(): MedicaldocumentsDTO[] {
+    const inicio = this.pageIndex * this.pageSize;
+    return this.documentosFiltrados.slice(inicio, inicio + this.pageSize);
   }
 
   iconoDe(tipo: string): string {

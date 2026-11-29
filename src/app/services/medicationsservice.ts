@@ -29,4 +29,12 @@ export class Medicationsservice {
   updateMedication(dto: MedicationsDTO): Observable<MedicationsDTO> {
     return this.http.put<MedicationsDTO>(this.apiURL, dto);
   }
+
+searchByDosageForm(dosageForm: string): Observable<MedicationsDTO[]> {
+  return this.http.get<MedicationsDTO[]>(`${this.apiURL}/dosageForm`, {
+    params: { dosageForm: dosageForm },
+  });
+}
+
+
 }

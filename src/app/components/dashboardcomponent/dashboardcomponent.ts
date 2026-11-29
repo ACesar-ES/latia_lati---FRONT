@@ -15,6 +15,8 @@ import { ReportCountFamilyRelationshipsByProfile } from './report-count-family-r
 import { ReportCountFamilyRelationshipsByType } from './report-count-family-relationships-by-type/report-count-family-relationships-by-type';
 import { CountclinicalrecordsbymedicalconditionDTO } from '../../model/CountclinicalrecordsbymedicalconditionDTO';
 import { ReportCountEmergencyContactsByProfile } from './report-count-emergency-contacts-by-profile/report-count-emergency-contacts-by-profile';
+import { ReportMedicationByDosageform } from './report-medication-by-dosageform/report-medication-by-dosageform';
+import { ReportMedicalDocumentsByProfile } from './report-medicaldocuments-by-profile/report-medicaldocuments-by-profile';
 import { Themeservice } from '../../services/themeservice';
 
 @Component({
@@ -33,6 +35,9 @@ import { Themeservice } from '../../services/themeservice';
     ReportCountEmergencyContactsByRelationship,
     ReportCountFamilyRelationshipsByProfile,
     ReportCountFamilyRelationshipsByType,
+    ReportMedicationByDosageform,
+    ReportMedicalDocumentsByProfile,
+
   ],
   templateUrl: './dashboardcomponent.html',
   styleUrl: './dashboardcomponent.css',
@@ -58,6 +63,12 @@ export class Dashboardcomponent implements OnInit, OnDestroy {
 
   @ViewChild(ReportCountFamilyRelationshipsByType)
   reporteFamiliaTipo?: ReportCountFamilyRelationshipsByType;
+
+  @ViewChild(ReportMedicationByDosageform)
+  reporteMedForma?: ReportMedicationByDosageform;
+
+  @ViewChild(ReportMedicalDocumentsByProfile)
+  reporteDocPerfil?: ReportMedicalDocumentsByProfile;
 
   private themeSubscription?: Subscription;
 
@@ -102,5 +113,7 @@ export class Dashboardcomponent implements OnInit, OnDestroy {
     this.reporteContactosParentesco?.obtenerReporte();
     this.reporteFamiliaPerfil?.obtenerReporte();
     this.reporteFamiliaTipo?.obtenerReporte();
+    this.reporteMedForma?.obtenerReporte();
+    this.reporteDocPerfil?.obtenerReporte();
   }
 }

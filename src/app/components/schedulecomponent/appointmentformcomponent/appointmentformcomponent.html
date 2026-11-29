@@ -1,0 +1,70 @@
+<main class="appointment-page">
+  <header class="page-heading">
+    <div>
+      <h1>Reserva un espacio para tu salud</h1>
+      <p>Guarda los detalles y recibe un recordatorio a tiempo.</p>
+    </div>
+    <a class="cancel-link" routerLink="/agenda">
+      <mat-icon>close</mat-icon>
+      <span>Cancelar</span>
+    </a>
+  </header>
+
+  <div class="form-layout">
+    <section class="form-card">
+      <h2>Detalles de la cita</h2>
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <label for="profile">Perfil</label>
+        <div id="profile" class="readonly-field">{{ profileName }}</div>
+
+        <label for="specialty">Especialidad o motivo</label>
+        <input id="specialty" type="text" formControlName="specialty" placeholder="Ej. Medicina general" maxlength="120" />
+        @if (form.controls['specialty'].touched && form.controls['specialty'].invalid) {
+          <small class="field-error">Escribe una especialidad o el motivo de la cita.</small>
+        }
+
+        <div class="date-time-fields">
+          <div>
+            <label for="appointment-date">Fecha</label>
+            <input id="appointment-date" type="date" formControlName="date" [min]="today" />
+          </div>
+          <div>
+            <label for="appointment-time">Hora</label>
+            <input id="appointment-time" type="time" formControlName="time" />
+          </div>
+        </div>
+
+        <label for="location">Lugar</label>
+        <input id="location" type="text" formControlName="location" placeholder="Consultorio o dirección" maxlength="180" />
+        @if (form.controls['location'].touched && form.controls['location'].invalid) {
+          <small class="field-error">Indica dónde será la cita.</small>
+        }
+
+        <label for="reminder">Recordatorio</label>
+        <input id="reminder" type="text" formControlName="reminder" maxlength="120" />
+
+        @if (error) {
+          <p class="form-error" role="alert">{{ error }}</p>
+        }
+
+        <div class="form-actions">
+          <a class="secondary-button" routerLink="/agenda">Cancelar</a>
+          <button class="primary-button" type="submit" [disabled]="saving || form.invalid || profileId === null">
+            <mat-icon>{{ saving ? 'hourglass_top' : 'check' }}</mat-icon>
+            <span>{{ saving ? 'Guardando…' : 'Guardar cita' }}</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="history-card">
+      <mat-icon class="history-icon">calendar_month</mat-icon>
+      <h2>Llegar con claridad</h2>
+      <p>Antes de la consulta, puedes reunir tus documentos y preparar lo que quieres preguntar.</p>
+      <a routerLink="/historial">
+        <mat-icon>folder_open</mat-icon>
+        <span>Ver mi historial</span>
+      </a>
+    </aside>
+  </div>
+</main>

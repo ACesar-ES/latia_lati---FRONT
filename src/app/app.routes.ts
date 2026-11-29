@@ -21,6 +21,9 @@ import { Familycomponent } from './components/familycomponent/familycomponent';
 import { Familyaddcomponent } from './components/familycomponent/familyaddcomponent/familyaddcomponent';
 import { Profileswitchcomponent } from './components/profileswitchcomponent/profileswitchcomponent';
 import { Schedulecomponent } from './components/schedulecomponent/schedulecomponent';
+import { Agendalistcomponent } from './components/schedulecomponent/agendalistcomponent/agendalistcomponent';
+import { Appointmentformcomponent } from './components/schedulecomponent/appointmentformcomponent/appointmentformcomponent';
+import { Appointmentdetailcomponent } from './components/schedulecomponent/appointmentdetailcomponent/appointmentdetailcomponent';
 import { Evolutioncomponent } from './components/evolutioncomponent/evolutioncomponent';
 
 import { Medicaldocumentscomponent } from './components/medicaldocumentscomponent/medicaldocumentscomponent';
@@ -47,11 +50,15 @@ import { ReportCountEmergencyContactsByRelationship } from './components/dashboa
 import { ReportCountEmergencyContactsByProfile } from './components/dashboardcomponent/report-count-emergency-contacts-by-profile/report-count-emergency-contacts-by-profile';
 import { ReportCountFamilyRelationshipsByType } from './components/dashboardcomponent/report-count-family-relationships-by-type/report-count-family-relationships-by-type';
 import { ReportCountFamilyRelationshipsByProfile } from './components/dashboardcomponent/report-count-family-relationships-by-profile/report-count-family-relationships-by-profile';
-import { authGuard } from './core/guards/auth-guard';
+import { authGuard, guestGuard } from './core/guards/auth-guard';
 import { Medicalconditioncomponent } from './components/medicalconditioncomponent/medicalconditioncomponent';
 import { Medicalconditionlistcomponent } from './components/medicalconditioncomponent/medicalconditionlistcomponent/medicalconditionlistcomponent';
 import { Medicalconditioninsertcomponent } from './components/medicalconditioncomponent/medicalconditioninsertcomponent/medicalconditioninsertcomponent';
 import { Medicalconditionupdatecomponent } from './components/medicalconditioncomponent/medicalconditionupdatecomponent/medicalconditionupdatecomponent';
+import { Userlistcomponent } from './components/usercomponent/userlistcomponent/userlistcomponent';
+import { Userinsertcomponent } from './components/usercomponent/userinsertcomponent/userinsertcomponent';
+import { Userupdatecomponent } from './components/usercomponent/userupdatecomponent/userupdatecomponent';
+import { Usercomponent } from './components/usercomponent/usercomponent';
 
 export const routes: Routes = [
   // 1. Rutas públicas
@@ -63,10 +70,12 @@ export const routes: Routes = [
   {
     path: 'login',
     component: Logincomponent,
+    canActivate: [guestGuard],
   },
   {
     path: 'registro',
     component: RegistroComponent,
+    canActivate: [guestGuard],
   },
   {
     path: 'recuperar',
@@ -78,6 +87,18 @@ export const routes: Routes = [
     path: 'inicio',
     component: Homecomponent,
     canActivate: [authGuard],
+  },
+  {
+    path: 'usuario',
+    component: Usercomponent,
+    canActivate: [authGuard],
+    canActivateChild: [authGuard],
+    children: [
+      { path: '', redirectTo: 'listar', pathMatch: 'full' },
+      { path: 'listar', component: Userlistcomponent },
+      { path: 'insertar', component: Userinsertcomponent },
+      { path: 'actualizar/:id', component: Userupdatecomponent },
+    ],
   },
   {
     path: 'historial',
@@ -137,6 +158,12 @@ export const routes: Routes = [
     path: 'agenda',
     component: Schedulecomponent,
     canActivate: [authGuard],
+    canActivateChild: [authGuard],
+    children: [
+      { path: '', component: Agendalistcomponent },
+      { path: 'nueva', component: Appointmentformcomponent },
+      { path: 'cita/:id', component: Appointmentdetailcomponent },
+    ],
   },
   {
     path: 'medicamentos',
@@ -214,5 +241,9 @@ export const routes: Routes = [
       { path: 'actualizar/:id', component: Emergencycontactupdatecomponent },
       { path: 'fichas', component: Emergencycardcomponent },
     ],
+  },
+  {
+    path: '**',
+    redirectTo: 'inicio',
   },
 ];

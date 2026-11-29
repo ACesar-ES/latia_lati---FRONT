@@ -5,17 +5,23 @@
 
     <!-- Logo y Eslogan -->
     <div class="sidebar-top">
-      <div class="sidebar-logo">
-        <mat-icon>monitor_heart</mat-icon>
-        <span class="logo-text">Latia</span>
-      </div>
-      <p class="logo-subtitle">Tu salud, cerca.</p>
+      <a class="sidebar-brand" routerLink="/" aria-label="Ir a la página de inicio de Latia">
+        <div class="sidebar-logo">
+          <mat-icon>monitor_heart</mat-icon>
+          <span class="logo-text">Latia</span>
+        </div>
+        <p class="logo-subtitle">Tu salud, cerca.</p>
+      </a>
 
       <!-- Enlaces de Navegación -->
       <mat-nav-list class="nav-list">
         <a mat-list-item routerLink="/inicio" routerLinkActive="active-link">
           <mat-icon matListItemIcon>home</mat-icon>
           <span matListItemTitle>Inicio</span>
+        </a>
+        <a mat-list-item routerLink="/usuario" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>account_circle</mat-icon>
+          <span matListItemTitle>Usuarios</span>
         </a>
         <a mat-list-item routerLink="/historial" routerLinkActive="active-link">
           <mat-icon matListItemIcon>folder_special</mat-icon>
@@ -66,19 +72,23 @@
 
     <!-- Parte Inferior: Tarjeta Lati y Perfil -->
     <div class="sidebar-footer">
-      <div class="lati-prompt-card">
+      <a
+        class="lati-prompt-card"
+        routerLink="/lati"
+        aria-label="Abrir el chat de Lati"
+      >
         <div class="prompt-header">
           <mat-icon>monitor_heart</mat-icon>
           <span class="prompt-title">Aquí puedes preguntar</span>
         </div>
         <p class="prompt-subtitle">Lati te acompaña, paso a paso.</p>
-      </div>
+      </a>
 
       <a class="user-profile" routerLink="/perfil" routerLinkActive="active" aria-label="Ir a mi perfil">
         <div class="user-avatar">{{ iniciales }}</div>
         <div class="user-info">
           <span class="user-name">{{ nombre }}</span>
-          <span class="user-role">Cuenta personal</span>
+          <span class="user-role">{{ rolUsuario }}</span>
         </div>
       </a>
     </div>
@@ -109,7 +119,7 @@
           <a
             class="top-user-pill"
             routerLink="/cambiar-perfil"
-            [queryParams]="{ volver: seccionActual === 'Historial' ? 'historial' : 'familia' }"
+            [queryParams]="{ volver: seccionActual === 'Evolución' ? 'evolucion' : seccionActual === 'Historial' ? 'historial' : 'familia' }"
             aria-label="Cambiar perfil de salud"
             title="Cambiar perfil"
           >
@@ -134,7 +144,7 @@
             mat-menu-item
             type="button"
             routerLink="/cambiar-perfil"
-            [queryParams]="{ volver: seccionActual === 'Historial' ? 'historial' : 'familia' }"
+            [queryParams]="{ volver: seccionActual === 'Evolución' ? 'evolucion' : seccionActual === 'Historial' ? 'historial' : 'familia' }"
           >
             <mat-icon>switch_account</mat-icon>
             <span>Cambiar perfil</span>

@@ -25,9 +25,12 @@ export class Loginservice {
         }
 
         if (this.isBrowser) {
-          sessionStorage.setItem('token', response.token);
-          sessionStorage.setItem('email', response.email ?? '');
-//          sessionStorage.setItem('roles', JSON.stringify(response.roles ?? []));
+          localStorage.setItem('token', response.token);
+          localStorage.setItem('email', response.email ?? '');
+          sessionStorage.removeItem('token');
+          sessionStorage.removeItem('email');
+          sessionStorage.removeItem('roles');
+          localStorage.setItem('roles', JSON.stringify(response.roles ?? []));
         }
       })
     );
@@ -38,7 +41,7 @@ export class Loginservice {
       return null;
     }
 
-    const token = sessionStorage.getItem('token');
+    const token = localStorage.getItem('token');
     if (!token) {
       return null;
     }
@@ -60,31 +63,34 @@ export class Loginservice {
       return '';
     }
 
-    return sessionStorage.getItem('email') ?? '';
+    return localStorage.getItem('email') ?? '';
   }
 
   getRoles(): string[] {
-    if (!this.isBrowser || !this.isAuthenticated()) {
-      return [];
-    }
-
-    const value = sessionStorage.getItem('roles');
-    if (!value) {
+    const token = this.getToken();
+    if (!this.isBrowser || !token) {
       return [];
     }
 
     try {
-      const roles: unknown = JSON.parse(value);
+      const payloadPart = token.split('.')[1];
+      if (!payloadPart) return [];
 
-      if (Array.isArray(roles) && roles.every((role) => typeof role === 'string')) {
-        return roles;
+      const base64 = payloadPart.replace(/-/g, '+').replace(/_/g, '/');
+      const payload: unknown = JSON.parse(
+        atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, '=')),
+      );
+      if (payload === null || typeof payload !== 'object' || !('roles' in payload)) return [];
+
+      const roles = payload.roles;
+      if (typeof roles === 'string') {
+        return roles.split(',').map((role) => role.trim()).filter(Boolean);
       }
+      if (Array.isArray(roles) && roles.every((role) => typeof role === 'string')) return roles;
     } catch {
-      sessionStorage.removeItem('roles');
       return [];
     }
 
-    sessionStorage.removeItem('roles');
     return [];
   }
 
@@ -98,6 +104,9 @@ export class Loginservice {
 
   logout(): void {
     if (this.isBrowser) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('email');
+      localStorage.removeItem('roles');
       sessionStorage.removeItem('token');
       sessionStorage.removeItem('email');
       sessionStorage.removeItem('roles');

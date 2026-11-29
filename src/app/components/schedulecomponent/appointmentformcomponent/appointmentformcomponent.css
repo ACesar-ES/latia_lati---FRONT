@@ -1,0 +1,70 @@
+:host { display: block; }
+.appointment-page {
+  --agenda-accent: var(--latia-primary, #b8324f);
+  --agenda-accent-soft: var(--latia-primary-soft, #fbe9ec);
+  --agenda-bg: var(--latia-bg, #f6f7f9);
+  --agenda-surface: var(--latia-surface, #fff);
+  --agenda-text: var(--latia-text, #1f2a37);
+  --agenda-muted: var(--latia-muted, #6b7280);
+  --agenda-border: var(--latia-border, #e5e7eb);
+  min-height: calc(100vh - 72px);
+  padding: 26px clamp(16px, 2.2vw, 28px) 36px;
+  box-sizing: border-box;
+  color: var(--agenda-text);
+  background: var(--agenda-bg);
+}
+:host-context(html.dark-theme) .appointment-page {
+  --agenda-accent: #f07a92;
+  --agenda-accent-soft: #472632;
+}
+.page-heading, .form-layout { width: min(100%, 1320px); margin-inline: auto; }
+.page-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 28px; }
+.page-heading h1 { margin: 0 0 5px; font-size: clamp(24px, 2.4vw, 32px); font-weight: 800; }
+.page-heading p { margin: 0; color: var(--agenda-muted); font-size: 13px; }
+.cancel-link { display: inline-flex; align-items: center; gap: 5px; color: var(--agenda-muted); font-size: 12px; font-weight: 800; text-decoration: none; }
+.cancel-link mat-icon { width: 18px; height: 18px; font-size: 18px; }
+.cancel-link:hover { color: var(--agenda-accent); }
+.form-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(240px, .9fr); align-items: start; gap: 20px; }
+.form-card, .history-card { border: 1px solid var(--agenda-border); border-radius: 15px; background: var(--agenda-surface); }
+.form-card { padding: 20px; }
+.form-card h2 { margin: 0 0 18px; font-size: 18px; font-weight: 800; }
+.form-card form { display: flex; flex-direction: column; }
+.form-card label { margin: 0 0 7px; font-size: 11px; font-weight: 800; }
+.form-card input, .readonly-field {
+  width: 100%; min-height: 43px; box-sizing: border-box; margin-bottom: 15px;
+  padding: 0 13px; border: 1px solid var(--agenda-border); border-radius: 10px;
+  color: var(--agenda-text); background: var(--agenda-surface); font: inherit; font-size: 12px;
+}
+.form-card input:focus { border-color: var(--agenda-accent); outline: 2px solid color-mix(in srgb, var(--agenda-accent) 20%, transparent); }
+.readonly-field { display: flex; align-items: center; color: var(--agenda-muted); background: var(--agenda-bg); }
+.date-time-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.date-time-fields > div { display: flex; min-width: 0; flex-direction: column; }
+.field-error { margin: -10px 0 12px; color: #b42318; font-size: 11px; }
+.form-error { margin: 0 0 12px; color: #b42318; font-size: 12px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 3px; }
+.primary-button, .secondary-button {
+  min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 0 15px; border: 1px solid var(--agenda-border); border-radius: 10px;
+  color: var(--agenda-text); background: transparent; font: inherit; font-size: 11px; font-weight: 800;
+  text-decoration: none; cursor: pointer;
+}
+.primary-button { border-color: var(--agenda-accent); color: #fff; background: var(--agenda-accent); }
+.primary-button mat-icon { width: 17px; height: 17px; font-size: 17px; }
+.primary-button:disabled { cursor: not-allowed; opacity: .6; }
+.secondary-button:hover { background: var(--agenda-bg); }
+.history-card { padding: 22px; color: #438d7a; background: #eaf4f0; border-color: transparent; }
+:host-context(html.dark-theme) .history-card { color: #8bc7b5; background: #203d34; }
+.history-icon { width: 30px; height: 30px; font-size: 30px; }
+.history-card h2 { margin: 14px 0 10px; font-size: 18px; font-weight: 800; }
+.history-card p { margin: 0 0 15px; color: var(--agenda-muted); font-size: 12px; line-height: 1.55; }
+.history-card a { min-height: 38px; display: flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid var(--agenda-border); border-radius: 9px; color: var(--agenda-text); background: var(--agenda-surface); font-size: 11px; font-weight: 800; text-decoration: none; }
+.history-card a mat-icon { width: 16px; height: 16px; font-size: 16px; }
+.history-card a:hover { border-color: #438d7a; }
+@media (max-width: 800px) { .form-layout { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .appointment-page { min-height: calc(100vh - 60px); padding: 19px 13px 24px; }
+  .page-heading { align-items: flex-start; margin-bottom: 18px; }
+  .page-heading h1 { font-size: 23px; }
+  .date-time-fields { gap: 9px; }
+  .form-card { padding: 15px; }
+}

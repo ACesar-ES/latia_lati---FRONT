@@ -20,3 +20,8 @@
   font-family: inherit;
   font-weight: 700;
 }
+.grafico {
+  position: relative;
+  width: 100%;
+  height: 360px;
+}

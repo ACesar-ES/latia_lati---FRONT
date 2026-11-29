@@ -11,17 +11,10 @@
   </header>
 
   <div class="doc-toolbar">
-    <div class="doc-tabs">
-      <button type="button" class="doc-tab" [class.active]="filtroActivo === 'todos'" (click)="filtroActivo = 'todos'">Todos</button>
-      <button type="button" class="doc-tab" [class.active]="filtroActivo === 'receta'" (click)="filtroActivo = 'receta'">Recetas</button>
-      <button type="button" class="doc-tab" [class.active]="filtroActivo === 'examen'" (click)="filtroActivo = 'examen'">Exámenes</button>
-      <button type="button" class="doc-tab" [class.active]="filtroActivo === 'informe'" (click)="filtroActivo = 'informe'">Informes</button>
-    </div>
-
     <label class="doc-search">
       <mat-icon>search</mat-icon>
       <input type="text" placeholder="Buscar por título o tipo" [value]="busqueda"
-        (input)="busqueda = $any($event.target).value" />
+        (input)="actualizarBusqueda($any($event.target).value)" />
     </label>
   </div>
 
@@ -29,7 +22,7 @@
 
   @if (documentosFiltrados.length > 0) {
     <ul class="doc-list">
-      @for (d of documentosFiltrados; track d.idMedicalDocuments) {
+      @for (d of documentosPaginados; track d.idMedicalDocuments) {
         <li class="doc-row">
           <div class="doc-icon"><mat-icon>{{ iconoDe(d.documentType) }}</mat-icon></div>
 
@@ -56,6 +49,15 @@
         </li>
       }
     </ul>
+
+    <mat-paginator
+      [length]="documentosFiltrados.length"
+      [pageSize]="10"
+      [pageIndex]="pageIndex"
+      [pageSizeOptions]="[10]"
+      aria-label="Seleccionar página"
+      (page)="cambiarPagina($event)">
+    </mat-paginator>
   } @else {
     <div class="doc-empty">
       <mat-icon>folder_off</mat-icon>

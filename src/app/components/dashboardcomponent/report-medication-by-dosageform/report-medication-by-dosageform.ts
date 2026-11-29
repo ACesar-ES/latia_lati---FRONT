@@ -1,42 +1,44 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { MedicationsDTO } from '../../../model/MedicationsDTO';
 import { Medicationsservice } from '../../../services/medicationsservice';
-import { MatIcon } from '@angular/material/icon';
 import { ChartData, ChartOptions } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
 
 @Component({
-  imports: [ MatIcon, BaseChartDirective],
+  imports: [ BaseChartDirective],
   selector: 'app-report-medication-by-dosageform',
   styleUrl: './report-medication-by-dosageform.css',
   templateUrl: './report-medication-by-dosageform.html',
 })
 export class ReportMedicationByDosageform implements OnInit {
   public chartType = 'bar' as const;
+  public chartHeight = 420;
 
   public chartData: ChartData<'bar'> = { labels: [], datasets: [{ data: [] }] };
 
   public chartOptions: ChartOptions<'bar'> = {
+    indexAxis: 'y',
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        display: true,
-        position: 'bottom',
-        labels: { font: { family: 'Nunito, Segoe UI, sans-serif', weight: 'bold' } },
+        display: false,
       },
     },
     scales: {
-      x: { grid: { display: false }, ticks: { font: { family: 'Nunito, Segoe UI, sans-serif' } } },
-      y: {
+      x: {
         beginAtZero: true,
         grid: { color: '#f1f2f4' },
         ticks: { precision: 0, font: { family: 'Nunito, Segoe UI, sans-serif' } },
       },
+      y: {
+        grid: { display: false },
+        ticks: { font: { family: 'Nunito, Segoe UI, sans-serif' } },
+      },
     },
   };
 
-  private paleta: string[] = ['#b8324f', '#d98a9b', '#8c7bb0', '#5aa17f', '#e2a65b', '#9ca3af'];
+  private colorPrincipal = '#b8324f';
 
   constructor(
     private mS: Medicationsservice,
@@ -57,14 +59,17 @@ export class ReportMedicationByDosageform implements OnInit {
         });
         const filas = [...conteo.entries()].sort((a, b) => b[1] - a[1]);
 
+        // Ajusta la altura del lienzo según cantidad de formas de dosaje
+        this.chartHeight = Math.max(360, filas.length * 28);
+
         this.chartData = {
           labels: filas.map((f) => f[0]),
           datasets: [
             {
               label: 'Cantidad de medicamentos por forma de dosificación',
               data: filas.map((f) => f[1]),
-              backgroundColor: filas.map((_, i) => this.paleta[i % this.paleta.length]),
-              borderRadius: 8,
+              backgroundColor: this.colorPrincipal,
+              borderRadius: 6,
               borderWidth: 0,
             },
           ],

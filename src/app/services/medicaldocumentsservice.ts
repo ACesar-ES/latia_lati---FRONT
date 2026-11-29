@@ -28,11 +28,6 @@ export class Medicaldocumentsservice {
     updateMedicalDocument(dto: MedicaldocumentsDTO): Observable<MedicaldocumentsDTO> {
       return this.http.put<MedicaldocumentsDTO>(this.apiURL, dto);
     }
-      searchByDate(documentDate: string): Observable<MedicaldocumentsDTO[]> {
-    return this.http.get<MedicaldocumentsDTO[]>(`${this.apiURL}/fecha`, {
-      params: { documentDate: documentDate },
-    });
-  }
 
   searchByUser(userId: number): Observable<MedicaldocumentsDTO[]> {
     return this.http.get<MedicaldocumentsDTO[]>(`${this.apiURL}/doc-por-usuario`, {

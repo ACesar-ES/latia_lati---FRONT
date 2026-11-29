@@ -12,7 +12,6 @@ import { MedicaldocumentsDTO } from '../../../model/MedicaldocumentsDTO';
 })
 export class ReportMedicalDocumentsByProfile implements OnInit {
   public chartType = 'bar' as const;
-  userId: number | null = null;
 
   public chartData: ChartData<'bar'> = { labels: [], datasets: [{ data: [] }] };
 
@@ -27,16 +26,29 @@ export class ReportMedicalDocumentsByProfile implements OnInit {
       },
     },
     scales: {
-      x: { grid: { display: false }, ticks: { font: { family: 'Nunito, Segoe UI, sans-serif' } } },
+      x: {
+        title: {
+          display: true,
+          text: 'Usuario',
+          font: { family: 'Nunito, Segoe UI, sans-serif', weight: 'bold' },
+        },
+        grid: { display: false },
+        ticks: { font: { family: 'Nunito, Segoe UI, sans-serif' } },
+      },
       y: {
         beginAtZero: true,
+        title: {
+          display: true,
+          text: 'Cantidad de documentos médicos',
+          font: { family: 'Nunito, Segoe UI, sans-serif', weight: 'bold' },
+        },
         grid: { color: '#f1f2f4' },
         ticks: { precision: 0, font: { family: 'Nunito, Segoe UI, sans-serif' } },
       },
     },
   };
 
-  private paleta: string[] = ['#b8324f', '#d98a9b', '#8c7bb0', '#5aa17f', '#e2a65b', '#9ca3af'];
+  private colorPrincipal = '#b8324f';
 
   constructor(
     private mdS: Medicaldocumentsservice,
@@ -47,57 +59,36 @@ export class ReportMedicalDocumentsByProfile implements OnInit {
     this.obtenerReporte();
   }
 
-  alCambiarUsuario(event: Event): void {
-    const valor = (event.target as HTMLInputElement).value;
-    this.userId = valor ? Number(valor) : null;
-    this.obtenerReporte();
-  }
-
-  limpiar(): void {
-    this.userId = null;
-    this.obtenerReporte();
-  }
-
   obtenerReporte(): void {
-    if (this.userId !== null) {
-      this.mdS.searchByUser(this.userId).subscribe({
-        next: (data) =>
-          this.armarGrafico(data, (d) => d.documentType, `Documentos del usuario ${this.userId} por tipo`),
-        error: (error) => console.error('Error al cargar', error),
-      });
-    } else {
-      this.mdS.getMedicalDocument().subscribe({
-        next: (data) =>
-          this.armarGrafico(data, (d) => `Perfil ${d.idHealthProfile}`, 'Cantidad de documentos por perfil de salud'),
-        error: (error) => console.error('Error al cargar', error),
-      });
-    }
-  }
+    this.mdS.getMedicalDocument().subscribe({
+      next: (data: MedicaldocumentsDTO[]) => {
+        const conteo = new Map<string, number>();
 
-  private armarGrafico(
-    data: MedicaldocumentsDTO[],
-    clave: (d: MedicaldocumentsDTO) => string,
-    etiqueta: string,
-  ): void {
-    const conteo = new Map<string, number>();
-    data.forEach((d) => {
-      const k = clave(d)?.trim() || 'Sin dato';
-      conteo.set(k, (conteo.get(k) ?? 0) + 1);
+        data.forEach((d) => {
+          const usuario =
+            (d as unknown as { userName?: string; username?: string }).userName?.trim() ||
+            (d as unknown as { userName?: string; username?: string }).username?.trim() ||
+            `Usuario ${d.idHealthProfile}`;
+          conteo.set(usuario, (conteo.get(usuario) ?? 0) + 1);
+        });
+
+        const filas = [...conteo.entries()].sort((a, b) => b[1] - a[1]);
+
+        this.chartData = {
+          labels: filas.map((f) => f[0]),
+          datasets: [
+            {
+              label: 'Cantidad de documentos médicos por usuario',
+              data: filas.map((f) => f[1]),
+              backgroundColor: this.colorPrincipal,
+              borderRadius: 8,
+              borderWidth: 0,
+            },
+          ],
+        };
+        this.cdr.detectChanges();
+      },
+      error: (error) => console.error('Error al cargar', error),
     });
-    const filas = [...conteo.entries()].sort((a, b) => b[1] - a[1]);
-
-    this.chartData = {
-      labels: filas.map((f) => f[0]),
-      datasets: [
-        {
-          label: etiqueta,
-          data: filas.map((f) => f[1]),
-          backgroundColor: filas.map((_, i) => this.paleta[i % this.paleta.length]),
-          borderRadius: 8,
-          borderWidth: 0,
-        },
-      ],
-    };
-    this.cdr.detectChanges();
   }
 }

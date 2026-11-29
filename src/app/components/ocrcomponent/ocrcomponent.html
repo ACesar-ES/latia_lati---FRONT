@@ -1,0 +1,38 @@
+<div class="ocr-container">
+  <header class="ocr-header">
+    <h1>Leer un documento</h1>
+    <p>Sube la foto de una receta, un examen o un informe y Latia te muestra el texto que reconoce.</p>
+  </header>
+
+  <section class="ocr-card">
+    <label class="ocr-subir">
+      <mat-icon>upload_file</mat-icon>
+      <span>{{ archivo ? archivo.name : 'Elegir imagen o PDF (máximo 1 MB)' }}</span>
+      <input type="file" accept="image/*,application/pdf" (change)="elegirArchivo($event)" />
+    </label>
+
+    <button matButton="filled" type="button" class="ocr-boton" [disabled]="!archivo || cargando" (click)="leer()">
+      <mat-icon>document_scanner</mat-icon>
+      {{ cargando ? 'Leyendo...' : 'Leer texto' }}
+    </button>
+
+    @if (mensaje) {
+      <p class="ocr-error">{{ mensaje }}</p>
+    }
+  </section>
+
+  @if (resultado; as r) {
+    <section class="ocr-card">
+      <div class="ocr-resultado-cabecera">
+        <h2>Texto reconocido</h2>
+        <button matButton type="button" (click)="copiar()"><mat-icon>content_copy</mat-icon> Copiar</button>
+      </div>
+      <small>{{ r.fileName }}</small>
+      @if (r.text) {
+        <pre class="ocr-texto">{{ r.text }}</pre>
+      } @else {
+        <p class="ocr-error">No se reconoció texto en este archivo.</p>
+      }
+    </section>
+  }
+</div>

@@ -25,6 +25,7 @@ import { Agendalistcomponent } from './components/schedulecomponent/agendalistco
 import { Appointmentformcomponent } from './components/schedulecomponent/appointmentformcomponent/appointmentformcomponent';
 import { Appointmentdetailcomponent } from './components/schedulecomponent/appointmentdetailcomponent/appointmentdetailcomponent';
 import { Evolutioncomponent } from './components/evolutioncomponent/evolutioncomponent';
+import { Ocrcomponent } from './components/ocrcomponent/ocrcomponent';
 
 import { Medicaldocumentscomponent } from './components/medicaldocumentscomponent/medicaldocumentscomponent';
 import { Medicaldocumentslistcomponent } from './components/medicaldocumentscomponent/medicaldocumentslistcomponent/medicaldocumentslistcomponent';
@@ -190,6 +191,11 @@ export const routes: Routes = [
       { path: 'insertar', component: Medicaldocumentsinsertcomponent },
       { path: 'actualizar/:id', component: Medicaldocumentsupdatecomponent },
     ],
+  },
+  {
+    path: 'ocr',
+    component: Ocrcomponent,
+    canActivate: [authGuard],
   },
   {
     path: 'evolucion',

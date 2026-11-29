@@ -1,0 +1,12 @@
+.ocr-container { padding: 32px 36px 40px; box-sizing: border-box; color: var(--app-text); }
+.ocr-header h1 { margin: 0; font-size: 30px; font-weight: 800; }
+.ocr-header p { margin: 8px 0 24px; font-size: 14px; color: var(--app-muted); }
+.ocr-card { background: var(--app-surface); border: 1px solid var(--app-border); border-radius: 18px; padding: 24px 28px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.ocr-subir { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border: 2px dashed var(--app-border); border-radius: 14px; cursor: pointer; width: 100%; box-sizing: border-box; }
+.ocr-subir:hover { background: var(--app-hover); }
+.ocr-subir input { display: none; }
+.ocr-boton { --mat-button-filled-container-color: var(--app-primary); --mat-button-filled-label-text-color: #fff; }
+.ocr-resultado-cabecera { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.ocr-resultado-cabecera h2 { margin: 0; font-size: 20px; }
+.ocr-texto { margin: 0; width: 100%; box-sizing: border-box; padding: 16px; background: var(--app-surface-raised); border-radius: 12px; white-space: pre-wrap; font-family: inherit; }
+.ocr-error { margin: 0; color: var(--app-danger); font-size: 14px; }

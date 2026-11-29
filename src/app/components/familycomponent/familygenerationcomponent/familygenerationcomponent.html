@@ -19,10 +19,17 @@
                   <span><strong>{{ p.nombre }}</strong><small>{{ tipo }}</small></span>
                 </a>
               } @else {
-                <a class="nodo vacio" routerLink="/familia/insertar" [queryParams]="{ tipo: tipo }">
-                  <strong><mat-icon>add</mat-icon> {{ tipo }}</strong>
-                  <small>Completa tu círculo</small>
-                </a>
+                @if (puedeEditar) {
+                  <a class="nodo vacio" routerLink="/familia/insertar" [queryParams]="{ tipo: tipo }">
+                    <strong><mat-icon>add</mat-icon> {{ tipo }}</strong>
+                    <small>Completa tu círculo</small>
+                  </a>
+                } @else {
+                  <div class="nodo vacio">
+                    <strong>{{ tipo }}</strong>
+                    <small>Sin registrar</small>
+                  </div>
+                }
               }
             }
           </div>
@@ -33,10 +40,17 @@
               <span><strong>{{ p.nombre }}</strong><small>{{ rama.padre }}</small></span>
             </a>
           } @else {
-            <a class="nodo vacio" routerLink="/familia/insertar" [queryParams]="{ tipo: rama.padre }">
-              <strong><mat-icon>add</mat-icon> {{ rama.padre }}</strong>
-              <small>Completa tu círculo</small>
-            </a>
+            @if (puedeEditar) {
+              <a class="nodo vacio" routerLink="/familia/insertar" [queryParams]="{ tipo: rama.padre }">
+                <strong><mat-icon>add</mat-icon> {{ rama.padre }}</strong>
+                <small>Completa tu círculo</small>
+              </a>
+            } @else {
+              <div class="nodo vacio">
+                <strong>{{ rama.padre }}</strong>
+                <small>Sin registrar</small>
+              </div>
+            }
           }
         </div>
       }

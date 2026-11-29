@@ -5,6 +5,7 @@ import { MatTableModule } from '@angular/material/table';
 import { Menucomponent } from '../menucomponent/menucomponent';
 import { Familystatecomponent } from './familystatecomponent';
 import { Familycontextservice } from '../../services/familycontextservice';
+import { Loginservice } from '../../services/loginservice';
 
 @Component({
   selector: 'app-familycomponent',
@@ -21,7 +22,13 @@ export class Familycomponent implements OnInit {
   constructor(
     public fcS: Familycontextservice,
     private cdr: ChangeDetectorRef,
+    private loginService: Loginservice,
   ) {}
+
+  // PACIENTE y ADMIN arman su árbol; el DOCTOR solo consulta
+  get puedeEditar(): boolean {
+    return this.loginService.hasAnyRole(['ADMIN', 'PACIENTE', 'USER']);
+  }
 
   ngOnInit(): void {
     this.cargarFamilia();

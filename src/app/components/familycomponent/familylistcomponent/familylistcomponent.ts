@@ -11,6 +11,8 @@ import {
 } from '../../../services/familyrelationshipservice';
 import { Emergencycontactservice } from '../../../services/emergencycontactservice';
 import { EmergencycontactDTO } from '../../../model/EmergencycontactDTO';
+import { FamilyrelationshipDTO } from '../../../model/FamilyrelationshipDTO';
+import { Loginservice } from '../../../services/loginservice';
 
 // Un familiar dentro del árbol: su perfil y qué es respecto al perfil principal
 export interface NodoArbol {
@@ -30,7 +32,8 @@ export class Familylistcomponent implements OnInit {
 
   datos: DatosFamilia | null = null;
   contactos: EmergencycontactDTO[] = [];
-  vista: string = 'arbol'; // arbol | lista
+  vista: string = 'arbol'; // arbol | lista | todas (solo admin y médico)
+  todas: FamilyrelationshipDTO[] = [];
   zoom: number = 1;
   seleccionado: PerfilFamiliar | null = null;
 
@@ -47,7 +50,18 @@ export class Familylistcomponent implements OnInit {
     private frS: Familyrelationshipservice,
     private ecS: Emergencycontactservice,
     private cdr: ChangeDetectorRef,
+    private loginService: Loginservice,
   ) {}
+
+  // PACIENTE y ADMIN registran, editan y eliminan; el DOCTOR solo consulta
+  get puedeEditar(): boolean {
+    return this.loginService.hasAnyRole(['ADMIN', 'PACIENTE', 'USER']);
+  }
+
+  // ADMIN y DOCTOR pueden revisar las relaciones de todos los perfiles
+  get veTodo(): boolean {
+    return this.loginService.hasAnyRole(['ADMIN', 'DOCTOR']);
+  }
 
   ngOnInit(): void {
     this.cargarDatos();
@@ -59,10 +73,16 @@ export class Familylistcomponent implements OnInit {
       familia: this.frS.cargarFamilia(),
       // HU12 responde 404 si no hay contactos (CA03): se toma como lista vacía
       contactos: this.ecS.list().pipe(catchError((e) => (e.status === 404 ? of([]) : throwError(() => e)))),
+      // Para admin y médico el back devuelve las relaciones de todos
+      todas: this.veTodo
+        ? this.frS.list().pipe(catchError((e) => (e.status === 404 ? of([]) : throwError(() => e))))
+        : of([] as FamilyrelationshipDTO[]),
     }).subscribe({
       next: (data) => {
         this.datos = data.familia;
         this.contactos = data.contactos;
+        this.todas = [...data.todas].sort((a, b) => a.idOriginProfile - b.idOriginProfile);
+        if (!data.familia.miPerfil && this.veTodo && this.vista === 'arbol') this.vista = 'todas';
         this.seleccionado = this.seleccionado ?? data.familia.miPerfil;
         this.cdr.detectChanges();
       },

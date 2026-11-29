@@ -8,12 +8,20 @@
       </div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap">
         <a class="secondary" routerLink="/familia/listar">Gestionar vínculos</a>
-        @if (fcS.fase === 'listo' && fcS.raiz()) {
+        @if (fcS.fase === 'listo' && fcS.raiz() && puedeEditar) {
           <a class="primary" routerLink="/familia/agregar"><i class="fi plus"></i>Agregar familiar</a>
         }
       </div>
     </header>
-    @if (fcS.fase !== 'listo' || !fcS.raiz()) {
+    @if (fcS.fase === 'listo' && !fcS.raiz() && !puedeEditar) {
+      <!-- El médico no arma un árbol propio: consulta las familias de los pacientes -->
+      <section class="panel empty">
+        <h2>Familias de los pacientes</h2>
+        <p>Como médico puedes consultar los vínculos familiares y los contactos de emergencia de todos los pacientes.</p>
+        <a class="primary" routerLink="/familia/listar">Ver relaciones familiares</a>
+        <a class="secondary" routerLink="/contactos/listar">Ver contactos de emergencia</a>
+      </section>
+    } @else if (fcS.fase !== 'listo' || !fcS.raiz()) {
       <app-familystatecomponent (reintentar)="recargar()" />
       @if (fcS.fase === 'listo' && fcS.perfiles.length) {
         <a class="secondary" routerLink="/cambiar-perfil">Ver perfiles que ya administro</a>
@@ -104,15 +112,17 @@
                         [ngTemplateOutlet]="persona"
                         [ngTemplateOutletContext]="{ $implicit: padre }"
                       />
-                      <a
-                        class="micro"
-                        routerLink="/familia/agregar"
-                        [queryParams]="{ origen: padre, tipo: 'Madre' }"
-                        >+ Agregar progenitor</a
-                      >
+                      @if (puedeEditar) {
+                        <a
+                          class="micro"
+                          routerLink="/familia/agregar"
+                          [queryParams]="{ origen: padre, tipo: 'Madre' }"
+                          >+ Agregar progenitor</a
+                        >
+                      }
                     </div>
                   }
-                  @for (rol of disponibles(); track rol) {
+                  @for (rol of puedeEditar ? disponibles() : []; track rol) {
                     <div class="branch">
                       <a
                         class="add-node"
@@ -138,14 +148,16 @@
                       />
                     </div>
                   }
-                  <div class="branch">
-                    <a
-                      class="add-node"
-                      routerLink="/familia/agregar"
-                      [queryParams]="{ origen: raiz.idHealthProfile, tipo: 'Hijo' }"
-                      ><i class="fi plus"></i>Agregar hijo/a</a
-                    >
-                  </div>
+                  @if (puedeEditar) {
+                    <div class="branch">
+                      <a
+                        class="add-node"
+                        routerLink="/familia/agregar"
+                        [queryParams]="{ origen: raiz.idHealthProfile, tipo: 'Hijo' }"
+                        ><i class="fi plus"></i>Agregar hijo/a</a
+                      >
+                    </div>
+                  }
                 </div>
               </div>
             </div>
@@ -198,12 +210,14 @@
               <a class="primary" routerLink="/historial/listar"
                 ><i class="fi folder"></i>Ver historial</a
               >
-              <a
-                class="secondary"
-                routerLink="/familia/agregar"
-                [queryParams]="{ origen: perfil.idHealthProfile }"
-                ><i class="fi tree"></i>Agregar vínculo</a
-              >
+              @if (puedeEditar) {
+                <a
+                  class="secondary"
+                  routerLink="/familia/agregar"
+                  [queryParams]="{ origen: perfil.idHealthProfile }"
+                  ><i class="fi tree"></i>Agregar vínculo</a
+                >
+              }
             </section>
           }
           <details class="care">

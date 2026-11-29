@@ -12,10 +12,12 @@
         Fichas de emergencia
       </button>
 
-      <button matButton="filled" class="upload-btn" type="button" routerLink="/contactos/insertar">
-        <mat-icon>contact_phone</mat-icon>
-        Agregar contacto
-      </button>
+      @if (puedeEditar) {
+        <button matButton="filled" class="upload-btn" type="button" routerLink="/contactos/insertar">
+          <mat-icon>contact_phone</mat-icon>
+          Agregar contacto
+        </button>
+      }
     </div>
   </header>
 
@@ -63,15 +65,17 @@
                 <span class="professional">Principal</span>
               }
 
-              <div class="row-actions">
-                <button matIconButton class="icon-btn" type="button" title="Actualizar" aria-label="Actualizar contacto" [routerLink]="['/contactos/actualizar', c.idEmergencyContact]">
-                  <mat-icon>edit</mat-icon>
-                </button>
+              @if (puedeEditar) {
+                <div class="row-actions">
+                  <button matIconButton class="icon-btn" type="button" title="Actualizar" aria-label="Actualizar contacto" [routerLink]="['/contactos/actualizar', c.idEmergencyContact]">
+                    <mat-icon>edit</mat-icon>
+                  </button>
 
-                <button matIconButton class="icon-btn danger" type="button" title="Eliminar" aria-label="Eliminar contacto" (click)="eliminarContacto(c.idEmergencyContact)">
-                  <mat-icon>delete</mat-icon>
-                </button>
-              </div>
+                  <button matIconButton class="icon-btn danger" type="button" title="Eliminar" aria-label="Eliminar contacto" (click)="eliminarContacto(c.idEmergencyContact)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              }
             </div>
           </li>
         }

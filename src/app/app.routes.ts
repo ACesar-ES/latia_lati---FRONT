@@ -25,6 +25,7 @@ import { Agendalistcomponent } from './components/schedulecomponent/agendalistco
 import { Appointmentformcomponent } from './components/schedulecomponent/appointmentformcomponent/appointmentformcomponent';
 import { Appointmentdetailcomponent } from './components/schedulecomponent/appointmentdetailcomponent/appointmentdetailcomponent';
 import { Evolutioncomponent } from './components/evolutioncomponent/evolutioncomponent';
+import { Ocrcomponent } from './components/ocrcomponent/ocrcomponent';
 
 import { Medicaldocumentscomponent } from './components/medicaldocumentscomponent/medicaldocumentscomponent';
 import { Medicaldocumentslistcomponent } from './components/medicaldocumentscomponent/medicaldocumentslistcomponent/medicaldocumentslistcomponent';
@@ -51,6 +52,7 @@ import { ReportCountEmergencyContactsByProfile } from './components/dashboardcom
 import { ReportCountFamilyRelationshipsByType } from './components/dashboardcomponent/report-count-family-relationships-by-type/report-count-family-relationships-by-type';
 import { ReportCountFamilyRelationshipsByProfile } from './components/dashboardcomponent/report-count-family-relationships-by-profile/report-count-family-relationships-by-profile';
 import { authGuard, guestGuard } from './core/guards/auth-guard';
+import { roleGuard } from './core/guards/role-guard';
 import { Medicalconditioncomponent } from './components/medicalconditioncomponent/medicalconditioncomponent';
 import { Medicalconditionlistcomponent } from './components/medicalconditioncomponent/medicalconditionlistcomponent/medicalconditionlistcomponent';
 import { Medicalconditioninsertcomponent } from './components/medicalconditioncomponent/medicalconditioninsertcomponent/medicalconditioninsertcomponent';
@@ -132,7 +134,8 @@ export const routes: Routes = [
   {
     path: 'familia/agregar',
     component: Familyaddcomponent,
-    canActivate: [authGuard],
+    canActivate: [authGuard, roleGuard],
+    data: { roles: ['ADMIN', 'PACIENTE', 'USER'] },
   },
   {
     path: 'familia',
@@ -141,8 +144,8 @@ export const routes: Routes = [
     canActivateChild: [authGuard],
     children: [
       { path: 'listar', component: Familylistcomponent },
-      { path: 'insertar', component: Familyinsertcomponent },
-      { path: 'actualizar/:id', component: Familyupdatecomponent },
+      { path: 'insertar', component: Familyinsertcomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'PACIENTE', 'USER'] } },
+      { path: 'actualizar/:id', component: Familyupdatecomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'PACIENTE', 'USER'] } },
       { path: 'perfil/:id', component: Familyprofilecomponent },
       { path: 'generaciones', component: Familygenerationcomponent },
       { path: 'antecedentes', component: Familybackgroundcomponent },
@@ -188,6 +191,11 @@ export const routes: Routes = [
       { path: 'insertar', component: Medicaldocumentsinsertcomponent },
       { path: 'actualizar/:id', component: Medicaldocumentsupdatecomponent },
     ],
+  },
+  {
+    path: 'ocr',
+    component: Ocrcomponent,
+    canActivate: [authGuard],
   },
   {
     path: 'evolucion',
@@ -237,8 +245,8 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'listar', pathMatch: 'full' },
       { path: 'listar', component: Emergencycontactlistcomponent },
-      { path: 'insertar', component: Emergencycontactinsertcomponent },
-      { path: 'actualizar/:id', component: Emergencycontactupdatecomponent },
+      { path: 'insertar', component: Emergencycontactinsertcomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'PACIENTE', 'USER'] } },
+      { path: 'actualizar/:id', component: Emergencycontactupdatecomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'PACIENTE', 'USER'] } },
       { path: 'fichas', component: Emergencycardcomponent },
     ],
   },

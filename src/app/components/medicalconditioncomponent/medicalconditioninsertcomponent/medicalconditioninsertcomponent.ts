@@ -53,7 +53,7 @@ export class Medicalconditioninsertcomponent {
       next: () => {
         this.mensaje = 'Condición médica registrada correctamente!!';
         this.cdr.detectChanges();
-        this.router.navigate(['/condiciones']);
+        this.router.navigate(['/condicionmedica']);
       },
       error: (error) => {
         console.error(error);

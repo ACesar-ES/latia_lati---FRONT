@@ -1,6 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { forkJoin } from 'rxjs';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTableModule } from '@angular/material/table';
@@ -9,6 +10,8 @@ import { Clinicalrecordservice } from '../../../services/clinicalrecordservice';
 import { ClinicalrecordDTO } from '../../../model/ClinicalrecordDTO';
 import { Familycontextservice } from '../../../services/familycontextservice';
 import { Loginservice } from '../../../services/loginservice';
+import { Healthprofileservice } from '../../../services/healthprofileservice';
+import { UsersService } from '../../../services/usuarioservice';
 
 @Component({
   selector: 'app-clinicalrecordlistcomponent',
@@ -25,7 +28,7 @@ import { Loginservice } from '../../../services/loginservice';
 })
 export class Clinicalrecordlistcomponent implements OnInit {
   private columnasUsuario: string[] = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6'];
-  private columnasAdmin: string[] = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7'];
+  private columnasAdmin: string[] = ['C1', 'C7', 'C2', 'C3', 'C4', 'C5', 'C6'];
 
   // Igual que en la lista de riegos: el rol se consulta en el servicio de login
   get esAdmin(): boolean {
@@ -40,6 +43,9 @@ export class Clinicalrecordlistcomponent implements OnInit {
   dataSource: ClinicalrecordDTO[] = [];
 
   private registros: ClinicalrecordDTO[] = [];
+
+  // Solo administrador: nombre de cada perfil (idHealthProfile -> nombre) para la columna Perfil
+  private nombresPerfil = new Map<number, string>();
   filtroActivo: string = 'todos';
   busqueda: string = '';
   pageIndex: number = 0;
@@ -52,12 +58,15 @@ export class Clinicalrecordlistcomponent implements OnInit {
     private cdr: ChangeDetectorRef,
     public fcS: Familycontextservice,
     private loginService: Loginservice,
+    private hpS: Healthprofileservice,
+    private uS: UsersService,
   ) {}
 
   ngOnInit(): void {
     if (this.esAdmin) {
       // El administrador ve todos los historiales, con una columna extra de perfil
       this.listarHistoriales();
+      this.cargarNombresPerfiles();
       // Los perfiles se cargan solo para poder usar "Crear historial"
       this.fcS.cargar().subscribe({
         next: () => this.cdr.detectChanges(),
@@ -67,6 +76,40 @@ export class Clinicalrecordlistcomponent implements OnInit {
     }
 
     this.cargarPerfiles();
+  }
+
+  // El perfil no guarda nombres: se toma el del titular o, si no tiene cuenta, el de su dueño
+  private cargarNombresPerfiles(): void {
+    forkJoin({ perfiles: this.hpS.list(), usuarios: this.uS.getUsers() }).subscribe({
+      next: ({ perfiles, usuarios }) => {
+        const nombresUsuario = new Map<number, string>();
+        for (const u of usuarios) {
+          nombresUsuario.set(u.idUser, u.firstName + ' ' + u.lastName);
+        }
+
+        const nombreDe = (idUser: number): string => {
+          const nombre = nombresUsuario.get(idUser);
+          return nombre === undefined ? 'Usuario #' + idUser : nombre;
+        };
+
+        this.nombresPerfil = new Map();
+        for (const p of perfiles) {
+          const etiqueta =
+            p.idHolderUser !== null ? nombreDe(p.idHolderUser) : 'Perfil de ' + nombreDe(p.idOwnerUser);
+          this.nombresPerfil.set(p.idHealthProfile, etiqueta);
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.log('Ocurrió un error al cargar los nombres de los perfiles', err);
+      },
+    });
+  }
+
+  // Nombre que se muestra en la columna Perfil (si aún no cargó, se ve el número)
+  nombrePerfil(idPerfil: number): string {
+    const nombre = this.nombresPerfil.get(idPerfil);
+    return nombre === undefined ? 'Perfil #' + idPerfil : nombre;
   }
 
   // Primero se cargan los perfiles para saber cuál está elegido
@@ -162,7 +205,8 @@ export class Clinicalrecordlistcomponent implements OnInit {
           (r.title || '').toLowerCase().includes(q) ||
           (r.recordType || '').toLowerCase().includes(q) ||
           (r.professionalName || '').toLowerCase().includes(q) ||
-          (r.description || '').toLowerCase().includes(q),
+          (r.description || '').toLowerCase().includes(q) ||
+          (this.esAdmin && this.nombrePerfil(r.idHealthProfile).toLowerCase().includes(q)),
       )
       .sort((a, b) => String(b.eventDate).localeCompare(String(a.eventDate)));
   }

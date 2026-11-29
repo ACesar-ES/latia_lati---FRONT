@@ -19,6 +19,7 @@ import { HealthprofileDTO } from '../../../model/HealthprofileDTO';
 import { Loginservice } from '../../../services/loginservice';
 import { UsersService } from '../../../services/usuarioservice';
 import { UsersResponseDTO } from '../../../model/UsersResponseDTO';
+import { Ocrservice } from '../../../services/OCRservice';
 
 // Perfiles agrupados por la cuenta que los administra
 interface GrupoPerfiles {
@@ -54,9 +55,15 @@ export class Clinicalrecordinsertcomponent implements OnInit {
   grupos: GrupoPerfiles[] = [];
   private usuarios = new Map<number, UsersResponseDTO>();
 
+  // OCR: lectura de un documento (foto o PDF) para rellenar el formulario
+  leyendo: boolean = false;
+  mensajeOcr: string = '';
+
   tiposDocumento: string[] = [
     'Consulta',
+    'Evaluacion',
     'Laboratorio',
+    'Seguimiento',
     'Control',
   ];
 
@@ -70,6 +77,7 @@ export class Clinicalrecordinsertcomponent implements OnInit {
     private cdr: ChangeDetectorRef,
     public fcS: Familycontextservice,
     private loginService: Loginservice,
+    private ocrS: Ocrservice,
   ) {
     this.formClinicalRecord = this.fb.group({
       perfil: [null],
@@ -225,9 +233,70 @@ export class Clinicalrecordinsertcomponent implements OnInit {
     });
   }
 
+  // Lee el texto de la foto o PDF y rellena solo los campos que estén vacíos
+  onArchivoSeleccionado(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const archivo = input.files !== null && input.files.length > 0 ? input.files[0] : null;
+    if (archivo === null) {
+      return;
+    }
+
+    this.leyendo = true;
+    this.mensajeOcr = '';
+
+    this.ocrS.extraerTexto(archivo).subscribe({
+      next: (texto) => {
+        this.aplicarTexto(texto);
+        this.leyendo = false;
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        console.error(error);
+        this.leyendo = false;
+        this.mensajeOcr =
+          error instanceof Error ? error.message : 'No se pudo leer el documento. Inténtalo de nuevo.';
+        this.cdr.detectChanges();
+      },
+    });
+
+    // Permite volver a elegir el mismo archivo
+    input.value = '';
+  }
+
+  private aplicarTexto(texto: string): void {
+    const datos = this.ocrS.interpretar(texto);
+    const f = this.formClinicalRecord;
+    const nuevos: any = {};
+
+    if (!f.value.titulo && datos.titulo !== '') {
+      nuevos.titulo = datos.titulo;
+    }
+    if (!f.value.descripcion) {
+      nuevos.descripcion = texto.slice(0, 500);
+    }
+    if (!f.value.profesional && datos.profesional !== '') {
+      nuevos.profesional = datos.profesional;
+    }
+    if (!f.value.tipo && this.tiposDocumento.includes(datos.tipo)) {
+      nuevos.tipo = datos.tipo;
+    }
+    if (datos.fecha !== null) {
+      nuevos.dia_evento = datos.fecha;
+    }
+
+    const recortado = !f.value.descripcion && texto.length > 500;
+    f.patchValue(nuevos);
+
+    this.mensajeOcr = 'Documento leído. Se completaron los campos vacíos: revisa y corrige antes de guardar.';
+    if (recortado) {
+      this.mensajeOcr += ' La descripción se recortó a 500 caracteres.';
+    }
+  }
+
   limpiar(): void {
     this.formClinicalRecord.reset({ dia_evento: new Date() });
     this.preseleccionarPerfil();
     this.mensaje = '';
+    this.mensajeOcr = '';
   }
 }

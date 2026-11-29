@@ -1,0 +1,220 @@
+:host {
+  --latia-primary: #b8324f;
+  --latia-primary-dark: #a22b45;
+  --latia-primary-soft: #fbe9ec;
+  --latia-surface: #ffffff;
+  --latia-text: #1f2a37;
+  --latia-muted: #6b7280;
+  --latia-border: #e5e7eb;
+  display: block;
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  color: var(--latia-text);
+
+  --mat-progress-bar-active-indicator-color: var(--latia-primary);
+  --mat-progress-bar-track-color: var(--latia-primary-soft);
+  --mat-card-outlined-container-shape: 16px;
+  --mat-card-outlined-outline-color: var(--latia-border);
+  --mat-card-outlined-container-color: var(--latia-surface);
+}
+
+.detail-container {
+  padding: 32px 36px 40px;
+  box-sizing: border-box;
+}
+
+/* Encabezado */
+.detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.detail-titles h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.detail-titles p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--latia-muted);
+}
+
+.back-btn,
+.evolution-btn {
+  height: 38px;
+  border-radius: 10px;
+  padding: 0 20px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  --mat-button-outlined-outline-color: var(--latia-border);
+  --mat-button-outlined-label-text-color: var(--latia-text);
+  background: var(--latia-surface);
+}
+
+.back-btn mat-icon,
+.evolution-btn mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+/* Cuadrícula de dos columnas */
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Datos del documento */
+.data-card {
+  padding: 24px;
+}
+
+.data-card h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.results-list {
+  margin: 0 0 20px;
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0;
+}
+
+.result-row dt {
+  font-size: 14px;
+  color: var(--latia-text);
+}
+
+.result-row dd {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  text-align: left;
+  min-width: 45%;
+}
+
+.empty-note {
+  margin: 8px 0;
+  font-size: 13px;
+  color: var(--latia-muted);
+}
+
+.description {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Panel de Lati */
+.lati-card {
+  padding: 24px;
+  --mat-card-outlined-container-color: var(--latia-primary-soft);
+  --mat-card-outlined-outline-color: #f1d3d9;
+}
+
+.lati-icon {
+  width: 40px;
+  height: 40px;
+  font-size: 40px;
+  color: var(--latia-primary);
+}
+
+.lati-card h2 {
+  margin: 16px 0 8px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--latia-primary);
+}
+
+.lati-card p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--latia-muted);
+}
+
+.lati-btn {
+  display: flex;
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  --mat-button-filled-container-color: var(--latia-primary);
+  --mat-button-filled-label-text-color: #fff;
+  --mat-button-filled-container-shape: 10px;
+}
+
+.lati-btn:hover {
+  --mat-button-filled-container-color: var(--latia-primary-dark);
+}
+
+.lati-btn mat-icon,
+.consulta-btn mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+.consulta-btn {
+  display: flex;
+  margin: 12px auto 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  --mat-button-text-label-text-color: var(--latia-muted);
+}
+
+/* Errores */
+.state-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.state-card p {
+  margin: 0;
+}
+
+.state-icon {
+  width: 40px;
+  height: 40px;
+  font-size: 40px;
+  color: #c62828;
+}
+
+@media (max-width: 900px) {
+  .detail-container {
+    padding: 20px 16px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

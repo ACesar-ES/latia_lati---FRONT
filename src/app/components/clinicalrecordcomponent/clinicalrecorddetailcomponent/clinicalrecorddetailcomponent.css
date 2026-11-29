@@ -1,13 +1,13 @@
 :host {
-  --latia-primary: #b8324f;
-  --latia-primary-dark: #a22b45;
-  --latia-primary-soft: #fbe9ec;
+  --latia-primary: #b73550;
+  --latia-primary-dark: #9a2b43;
+  --latia-primary-soft: #fbecef;
   --latia-surface: #ffffff;
-  --latia-text: #1f2a37;
-  --latia-muted: #6b7280;
-  --latia-border: #e5e7eb;
+  --latia-text: #282631;
+  --latia-muted: #716b78;
+  --latia-border: #e9e3e6;
   display: block;
-  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  font-family: 'Nunito Sans', 'Segoe UI', sans-serif;
   color: var(--latia-text);
 
   --mat-progress-bar-active-indicator-color: var(--latia-primary);

@@ -1,14 +1,14 @@
 :host {
-  --primary: #b8324f;
-  --primary-dark: #a22b45;
-  --primary-soft: #f8eaed;
-  --bg: #f6f7f9;
-  --text: #1f2a37;
-  --muted: #6b7280;
-  --border: #e5e7eb;
+  --primary: #b73550;
+  --primary-dark: #9a2b43;
+  --primary-soft: #fbecef;
+  --bg: #faf9f8;
+  --text: #282631;
+  --muted: #716b78;
+  --border: #e9e3e6;
   display: block;
   background: var(--bg);
-  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  font-family: 'Nunito Sans', 'Segoe UI', sans-serif;
   color: var(--text);
 }
 
@@ -57,7 +57,7 @@
   color: var(--text);
 }
 .btn-ghost:hover {
-  background: #eceef1;
+  background: #e9e3e6;
 }
 .btn-outline {
   background: #fff;
@@ -65,7 +65,7 @@
   color: var(--text);
 }
 .btn-outline:hover {
-  background: #f9fafb;
+  background: #faf9f8;
 }
 .btn-light {
   background: #fff;
@@ -126,11 +126,11 @@
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
-  color: #4b5563;
+  color: #4f4957;
   cursor: pointer;
 }
 .nav-links button:hover {
-  background: #f3f4f6;
+  background: #f3eff1;
   color: var(--text);
 }
 .nav-actions {
@@ -151,7 +151,7 @@
   cursor: pointer;
 }
 .theme-toggle:hover {
-  background: #eceef1;
+  background: #e9e3e6;
 }
 .theme-toggle mat-icon {
   width: 20px;
@@ -194,7 +194,7 @@
   max-width: 520px;
   font-size: 18px;
   line-height: 1.6;
-  color: #374151;
+  color: #4f4957;
 }
 .hero-cta {
   display: flex;
@@ -233,7 +233,7 @@
 .mock-sort {
   padding: 4px 10px;
   border-radius: 999px;
-  background: #f1f2f4;
+  background: #f3eff1;
   font-size: 10px;
   font-weight: 600;
   color: var(--muted);
@@ -243,7 +243,7 @@
   align-items: center;
   gap: 12px;
   padding: 12px 0;
-  border-top: 1px solid #f1f2f4;
+  border-top: 1px solid #f3eff1;
 }
 .mock-icon {
   width: 36px;
@@ -278,8 +278,8 @@
 .mock-badge {
   padding: 3px 12px;
   border-radius: 999px;
-  background: #efeaf5;
-  color: #6b5b8a;
+  background: #f1edf6;
+  color: #75638e;
   font-size: 10px;
   font-weight: 700;
 }
@@ -310,7 +310,7 @@
   font-size: 13px;
 }
 .mock-lati span {
-  color: #4b5563;
+  color: #4f4957;
   margin-top: 2px;
 }
 
@@ -464,7 +464,7 @@
   max-width: 620px;
   font-size: 17px;
   line-height: 1.6;
-  color: #374151;
+  color: #4f4957;
 }
 .lati-copy .lati-note {
   font-size: 13px;
@@ -512,7 +512,7 @@
   display: block;
   margin-top: 14px;
   font-size: 12px;
-  color: #9ca3af;
+  color: #a59fab;
 }
 
 /* ---------- Responsive ---------- */

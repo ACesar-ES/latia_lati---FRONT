@@ -1,14 +1,14 @@
 :host {
-  --latia-primary: #b8324f;
-  --latia-primary-soft: #fbe9ec;
-  --latia-bg: #f6f7f9;
+  --latia-primary: #b73550;
+  --latia-primary-soft: #fbecef;
+  --latia-bg: #faf9f8;
   --latia-surface: #ffffff;
-  --latia-text: #1f2a37;
-  --latia-muted: #6b7280;
-  --latia-border: #e5e7eb;
+  --latia-text: #282631;
+  --latia-muted: #716b78;
+  --latia-border: #e9e3e6;
   display: block;
   height: 100vh;
-  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  font-family: 'Nunito Sans', 'Segoe UI', sans-serif;
   color: var(--latia-text);
 }
 
@@ -37,14 +37,14 @@
 .nav-list { margin-top: 32px; padding: 0; }
 .nav-list ::ng-deep .mat-mdc-list-item {
   height: 38px; margin-bottom: 6px; border-radius: 10px; padding: 0 12px;
-  color: #4b5563; transition: background 0.15s ease;
+  color: #4f4957; transition: background 0.15s ease;
 }
-.nav-list ::ng-deep .mat-mdc-list-item:hover { background: #f3f4f6; }
+.nav-list ::ng-deep .mat-mdc-list-item:hover { background: #f3eff1; }
 .nav-list ::ng-deep .mat-mdc-list-item .mdc-list-item__primary-text {
   font-family: inherit; font-size: 13px; font-weight: 600; color: inherit; letter-spacing: 0;
 }
 .nav-list ::ng-deep .mat-mdc-list-item .mat-icon {
-  width: 20px; height: 20px; font-size: 20px; color: #6b7280;
+  width: 20px; height: 20px; font-size: 20px; color: #716b78;
 }
 .nav-list ::ng-deep .mdc-list-item--with-leading-icon .mdc-list-item__start {
   margin-left: 0; margin-right: 12px;
@@ -86,7 +86,7 @@
 }
 .nav-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; }
 .breadcrumb-muted { color: var(--latia-muted); }
-.breadcrumb-separator { width: 20px; height: 20px; font-size: 20px; color: #374151; }
+.breadcrumb-separator { width: 20px; height: 20px; font-size: 20px; color: #4f4957; }
 .breadcrumb-active { font-weight: 700; }
 
 .top-nav-actions { display: flex; align-items: center; gap: 14px; }
@@ -94,7 +94,7 @@
   display: flex; align-items: center; gap: 8px; width: 177px; height: 36px;
   padding: 0 12px; background: var(--latia-bg); border-radius: 10px; border: 1px solid #000000;
 }
-.top-search-box mat-icon { width: 18px; height: 18px; font-size: 18px; color: #4b5563; }
+.top-search-box mat-icon { width: 18px; height: 18px; font-size: 18px; color: #4f4957; }
 .top-search-box input {
   flex: 1; min-width: 0; border: 0; outline: 0; background-color: transparent;
   font-family: inherit; font-size: 12px; color: var(--latia-text);
@@ -114,13 +114,13 @@
   font-size: 11px; font-weight: 800;
 }
 .top-user-name { font-size: 13px; font-weight: 700; }
-.top-user-pill mat-icon { color: #4b5563; margin-left: -4px; }
+.top-user-pill mat-icon { color: #4f4957; margin-left: -4px; }
 
 .dropdown-trigger-btn {
   width: 32px;
   height: 32px;
   padding: 0;
-  color: #4b5563;
+  color: #4f4957;
 }
 
 .logout-menu-item {
@@ -131,8 +131,8 @@
   color: #c62828;
 }
 
-.icon-action-btn { color: #4b5563; }
-.icon-action-btn:hover { background: #f3f4f6; }
+.icon-action-btn { color: #4f4957; }
+.icon-action-btn:hover { background: #f3eff1; }
 
 /* Refuerzo: ítem activo aunque cambie la clase interna de Material */
 .nav-list ::ng-deep a.active-link { background: var(--latia-primary-soft); color: var(--latia-primary); }

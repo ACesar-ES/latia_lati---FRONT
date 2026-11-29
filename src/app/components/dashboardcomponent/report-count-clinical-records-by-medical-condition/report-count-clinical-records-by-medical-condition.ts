@@ -37,20 +37,20 @@ export class ReportCountClinicalRecordsByMedicalCondition implements OnInit {
       legend: {
         display: true,
         position: 'bottom',
-        labels: { font: { family: 'Nunito, Segoe UI, sans-serif', weight: 'bold' } },
+        labels: { font: { family: 'Nunito Sans, Segoe UI, sans-serif', weight: 'bold' } },
       },
     },
     scales: {
-      x: { grid: { display: false }, ticks: { font: { family: 'Nunito, Segoe UI, sans-serif' } } },
+      x: { grid: { display: false }, ticks: { font: { family: 'Nunito Sans, Segoe UI, sans-serif' } } },
       y: {
         beginAtZero: true,
-        ticks: { precision: 0, font: { family: 'Nunito, Segoe UI, sans-serif' } },
+        ticks: { precision: 0, font: { family: 'Nunito Sans, Segoe UI, sans-serif' } },
       },
     },
   };
 
   // Colores de la paleta de Latia (se repiten si hay más condiciones que colores)
-  private paleta: string[] = ['#b8324f', '#d98a9b', '#8c7bb0', '#5aa17f', '#e2a65b', '#9ca3af'];
+  private paleta: string[] = ['#b73550', '#d98a9b', '#8c7bb0', '#5aa17f', '#e2a65b', '#a59fab'];
 
   constructor(
     private crS: Clinicalrecordservice,

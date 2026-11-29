@@ -1,14 +1,14 @@
 :host {
-  --latia-primary: #b8324f;
-  --latia-primary-dark: #a22b45;
-  --latia-primary-soft: #fbe9ec;
-  --latia-border: #e5e7eb;
-  --latia-muted: #6b7280;
+  --latia-primary: #b73550;
+  --latia-primary-dark: #9a2b43;
+  --latia-primary-soft: #fbecef;
+  --latia-border: #e9e3e6;
+  --latia-muted: #716b78;
   display: block;
   padding: 32px 36px 40px;
   box-sizing: border-box;
-  font-family: 'Nunito', 'Segoe UI', sans-serif;
-  color: #1f2a37;
+  font-family: 'Nunito Sans', 'Segoe UI', sans-serif;
+  color: #282631;
 }
  
 .form-card {
@@ -51,7 +51,7 @@ mat-form-field {
  
 .cancel-btn, .clear-btn {
   --mat-button-outlined-outline-color: var(--latia-border);
-  --mat-button-outlined-label-text-color: #374151;
+  --mat-button-outlined-label-text-color: #4f4957;
 }
  
 .submit-btn {

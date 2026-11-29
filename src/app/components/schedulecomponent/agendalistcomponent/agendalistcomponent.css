@@ -1,13 +1,13 @@
 :host { display: block; }
 
 .agenda-page {
-  --agenda-accent: var(--latia-primary, #b8324f);
-  --agenda-accent-soft: var(--latia-primary-soft, #fbe9ec);
-  --agenda-bg: var(--latia-bg, #f6f7f9);
+  --agenda-accent: var(--latia-primary, #b73550);
+  --agenda-accent-soft: var(--latia-primary-soft, #fbecef);
+  --agenda-bg: var(--latia-bg, #faf9f8);
   --agenda-surface: var(--latia-surface, #fff);
-  --agenda-text: var(--latia-text, #1f2a37);
-  --agenda-muted: var(--latia-muted, #6b7280);
-  --agenda-border: var(--latia-border, #e5e7eb);
+  --agenda-text: var(--latia-text, #282631);
+  --agenda-muted: var(--latia-muted, #716b78);
+  --agenda-border: var(--latia-border, #e9e3e6);
   min-height: calc(100vh - 72px);
   padding: 26px clamp(16px, 2.2vw, 28px) 36px;
   box-sizing: border-box;
@@ -16,8 +16,8 @@
 }
 
 :host-context(html.dark-theme) .agenda-page {
-  --agenda-accent: #f07a92;
-  --agenda-accent-soft: #472632;
+  --agenda-accent: #f6a5b7;
+  --agenda-accent-soft: #38252e;
 }
 
 .page-heading, .calendar-section, .upcoming-section {
@@ -104,7 +104,7 @@ h1, h2, h3, p { margin-top: 0; }
 }
 .calendar-event mat-icon { width: 15px; height: 15px; flex: 0 0 auto; font-size: 15px; }
 .appointment-event { color: #387968; }
-.medication-event { color: #846c9a; background: #f1edf5; }
+.medication-event { color: #846c9a; background: #f1edf6; }
 :host-context(html.dark-theme) .appointment-event { color: #8bc7b5; background: #203d34; }
 :host-context(html.dark-theme) .medication-event { color: #c4add9; background: #352b40; }
 

@@ -35,7 +35,7 @@ export class ReportDocumentsByMonth implements OnChanges {
       datasets: [{
         label: 'Documentos',
         data: this.series.map((m) => m.total),
-        backgroundColor: '#bf4e6d',
+        backgroundColor: '#b73550',
         borderRadius: 5,
         maxBarThickness: 38,
       }],

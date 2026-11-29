@@ -1,8 +1,8 @@
 .doc-page {
-  --doc-primary: var(--app-primary, #b5294a);
-  --doc-soft: var(--app-primary-soft, #fde8ec);
-  --doc-border: var(--app-border, #e6e8ec);
-  --doc-muted: var(--app-muted, #6b7280);
+  --doc-primary: var(--app-primary, #b73550);
+  --doc-soft: var(--app-primary-soft, #fbecef);
+  --doc-border: var(--app-border, #e9e3e6);
+  --doc-muted: var(--app-muted, #716b78);
   max-width: 980px;
   margin: 0 auto;
   padding: 32px;
@@ -54,7 +54,7 @@
   border: 1px solid var(--doc-border);
   border-radius: 12px;
   background: var(--app-surface, #ffffff);
-  color: var(--app-text, #1f2a37);
+  color: var(--app-text, #282631);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 .doc-search:focus-within {

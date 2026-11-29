@@ -4,7 +4,7 @@ import { BaseChartDirective } from 'ng2-charts';
 import { CountemergencycontactsbyrelationshipDTO } from '../../../model/CountemergencycontactsbyrelationshipDTO';
 import { Emergencycontactservice } from '../../../services/emergencycontactservice';
 type TipoGrafico = 'bar' | 'line' | 'pie' | 'doughnut' | 'radar';
-const COLORES = ['#B73550', '#E07A8F', '#75638E', '#397562', '#D9A441', '#4F7CAC', '#F2B8C6', '#24303A'];
+const COLORES = ['#B73550', '#E07A8F', '#75638E', '#397562', '#D9A441', '#4F7CAC', '#F2B8C6', '#282631'];
 
 @Component({
   imports: [BaseChartDirective],

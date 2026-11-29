@@ -28,17 +28,17 @@ export class ReportMedicationByDosageform implements OnInit {
     scales: {
       x: {
         beginAtZero: true,
-        grid: { color: '#f1f2f4' },
-        ticks: { precision: 0, font: { family: 'Nunito, Segoe UI, sans-serif' } },
+        grid: { color: '#f3eff1' },
+        ticks: { precision: 0, font: { family: 'Nunito Sans, Segoe UI, sans-serif' } },
       },
       y: {
         grid: { display: false },
-        ticks: { font: { family: 'Nunito, Segoe UI, sans-serif' } },
+        ticks: { font: { family: 'Nunito Sans, Segoe UI, sans-serif' } },
       },
     },
   };
 
-  private colorPrincipal = '#b8324f';
+  private colorPrincipal = '#b73550';
 
   constructor(
     private mS: Medicationsservice,

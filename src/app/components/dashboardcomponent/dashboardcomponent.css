@@ -1,19 +1,19 @@
 :host {
-  --primary: var(--app-primary, #b8324f);
-  --primary-dark: var(--app-primary-dark, #a22b45);
-  --primary-soft: var(--app-primary-soft, #fbe9ec);
-  --text: var(--app-text, #1f2a37);
-  --muted: var(--app-muted, #6b7280);
-  --border: var(--app-border, #e5e7eb);
+  --primary: var(--app-primary, #b73550);
+  --primary-dark: var(--app-primary-dark, #9a2b43);
+  --primary-soft: var(--app-primary-soft, #fbecef);
+  --text: var(--app-text, #282631);
+  --muted: var(--app-muted, #716b78);
+  --border: var(--app-border, #e9e3e6);
   display: block;
-  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  font-family: 'Nunito Sans', 'Segoe UI', sans-serif;
   color: var(--text);
 }
 
 .dashboard-page {
   padding: 28px 28px 40px;
   box-sizing: border-box;
-  background: var(--app-bg, #f6f7f9);
+  background: var(--app-bg, #faf9f8);
   color: var(--text);
 }
 

@@ -1,12 +1,12 @@
 :host {
-  --primary: #b8324f;
-  --primary-soft: #fbe9ec;
-  --text: #1f2a37;
-  --muted: #6b7280;
-  --border: #e5e7eb;
+  --primary: #b73550;
+  --primary-soft: #fbecef;
+  --text: #282631;
+  --muted: #716b78;
+  --border: #e9e3e6;
   display: block;
   height: 100%;
-  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  font-family: 'Nunito Sans', 'Segoe UI', sans-serif;
   color: var(--text);
 }
 
@@ -27,7 +27,7 @@ h2 {
   gap: 12px;
   margin: 0 0 20px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #f1f2f4;
+  border-bottom: 1px solid #f3eff1;
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.2px;

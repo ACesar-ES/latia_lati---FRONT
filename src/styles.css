@@ -1,42 +1,43 @@
 /* You can add global styles to this file, and also import other style files */
 html {
-  --app-bg: #f6f7f9;
+  /* Paleta del Figma de Latia (00 · Identidad Latia): blanco cálido, rojo frambuesa y rosa tenue */
+  --app-bg: #faf9f8;
   --app-surface: #ffffff;
-  --app-surface-raised: #f9fafb;
-  --app-text: #1f2a37;
-  --app-muted: #6b7280;
-  --app-border: #e5e7eb;
-  --app-border-soft: #f1f2f4;
-  --app-primary: #b8324f;
-  --app-primary-dark: #a22b45;
-  --app-primary-soft: #fbe9ec;
-  --app-hover: #fafafa;
+  --app-surface-raised: #faf9f8;
+  --app-text: #282631;
+  --app-muted: #716b78;
+  --app-border: #e9e3e6;
+  --app-border-soft: #f3eff1;
+  --app-primary: #b73550;
+  --app-primary-dark: #9a2b43;
+  --app-primary-soft: #fbecef;
+  --app-hover: #faf9f8;
   --app-danger: #c62828;
   --app-danger-soft: #fdecec;
-  --app-lilac: #efeaf5;
-  --app-lilac-text: #6b5b8a;
+  --app-lilac: #f1edf6;
+  --app-lilac-text: #75638e;
 }
 
 html, body {
   margin: 0;
   height: 100%;
   background: var(--app-bg);
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Nunito Sans', sans-serif;
 }
 
 html.dark-theme {
   color-scheme: dark;
-  --app-bg: #111827;
-  --app-surface: #1f2937;
-  --app-surface-raised: #273449;
-  --app-text: #f3f4f6;
-  --app-muted: #aab4c2;
-  --app-border: #374151;
-  --app-border-soft: #374151;
-  --app-primary: #f07a92;
-  --app-primary-dark: #d95874;
-  --app-primary-soft: #472632;
-  --app-hover: #273449;
+  --app-bg: #17161e;
+  --app-surface: #24232d;
+  --app-surface-raised: #2e2c38;
+  --app-text: #f9f4f6;
+  --app-muted: #bdb5c4;
+  --app-border: #3a3541;
+  --app-border-soft: #3a3541;
+  --app-primary: #f6a5b7;
+  --app-primary-dark: #e88aa0;
+  --app-primary-soft: #38252e;
+  --app-hover: #2e2c38;
   --app-danger: #ff9a9a;
   --app-danger-soft: #4a2028;
   --app-lilac: #342d43;
@@ -325,8 +326,8 @@ html.dark-theme app-root .lati-block {
 }
 
 html.dark-theme app-root .cta {
-  background-color: #922b43;
-  border-color: #aa354f;
+  background-color: #b73550;
+  border-color: #c4566e;
   color: #fff;
 }
 
@@ -371,7 +372,7 @@ html.dark-theme app-root .cta p {
 }
 
 html.dark-theme app-root .footer small {
-  color: #aab4c2 !important;
+  color: #bdb5c4 !important;
 }
 
 html.dark-theme app-root input,
@@ -395,7 +396,7 @@ html.dark-theme app-root textarea:not(.lati-message-input)::placeholder {
 }
 
 html.dark-theme ::selection {
-  background: #593442;
+  background: #4a2f3a;
   color: #ffffff;
 }
 
@@ -458,7 +459,7 @@ html.dark-theme app-logincomponent .brand-panel,
 html.dark-theme app-registrocomponent .brand-panel,
 html.dark-theme app-recuperarcomponent .brand-panel {
   background-color: #352531;
-  border-color: #593442;
+  border-color: #4a2f3a;
   color: var(--app-text);
 }
 
@@ -468,7 +469,7 @@ html.dark-theme app-registrocomponent .brand-icon,
 html.dark-theme app-registrocomponent .brand-panel h2,
 html.dark-theme app-recuperarcomponent .brand-icon,
 html.dark-theme app-recuperarcomponent .brand-panel h2 {
-  color: #f07a92;
+  color: #f6a5b7;
 }
 
 html.dark-theme app-logincomponent .field input,
@@ -482,13 +483,13 @@ html.dark-theme app-recuperarcomponent .field input {
 html.dark-theme app-logincomponent .field input::placeholder,
 html.dark-theme app-registrocomponent .field input::placeholder,
 html.dark-theme app-recuperarcomponent .field input::placeholder {
-  color: #aab4c2;
+  color: #bdb5c4;
 }
 
 html.dark-theme app-logincomponent .forgot-link,
 html.dark-theme app-registrocomponent .forgot-link,
 html.dark-theme app-recuperarcomponent .forgot-link {
-  color: #c0cad6;
+  color: #cfc8d0;
 }
 
 html.dark-theme app-logincomponent .form-error,
@@ -533,15 +534,15 @@ html.dark-theme app-recuperarcomponent .mode-selector button.active {
 
 html.dark-theme app-landingcomponent .lead,
 html.dark-theme app-landingcomponent .lati-copy p {
-  color: #c0cad6 !important;
+  color: #cfc8d0 !important;
 }
 
 html.dark-theme app-landingcomponent .nav-links button {
-  color: #c0cad6 !important;
+  color: #cfc8d0 !important;
 }
 
 html.dark-theme app-landingcomponent .mock-lati span {
-  color: #c0cad6 !important;
+  color: #cfc8d0 !important;
 }
 
 html.dark-theme app-landingcomponent .footer {
@@ -560,7 +561,7 @@ html.dark-theme app-landingcomponent .mock-icon mat-icon,
 html.dark-theme app-landingcomponent .mock-lati b,
 html.dark-theme app-landingcomponent .lati-icon mat-icon,
 html.dark-theme app-landingcomponent .lati-copy h2 {
-  color: #f07a92 !important;
+  color: #f6a5b7 !important;
 }
 
 html.dark-theme app-menucomponent .sidebar-logo mat-icon,
@@ -569,7 +570,7 @@ html.dark-theme app-menucomponent .prompt-title,
 html.dark-theme app-menucomponent .prompt-header mat-icon,
 html.dark-theme app-menucomponent .user-avatar,
 html.dark-theme app-menucomponent .top-user-avatar {
-  color: #f07a92 !important;
+  color: #f6a5b7 !important;
 }
 html.dark-theme app-menucomponent .top-search-box  {
   background-color: var(--app-surface-raised);
@@ -590,7 +591,7 @@ html.dark-theme app-healthprofilelistcomponent .profile-id h2 {
 
 html.dark-theme app-healthprofilelistcomponent .avatar,
 html.dark-theme app-healthprofilelistcomponent .main-badge {
-  color: #f07a92 !important;
+  color: #f6a5b7 !important;
 }
 
 html.dark-theme app-healthprofileupdatecomponent .form-card,

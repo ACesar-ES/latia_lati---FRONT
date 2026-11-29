@@ -10,7 +10,7 @@
 
 .arbol { display: flex; flex-direction: column; align-items: center; margin-top: 28px; transform-origin: top center; transition: transform .2s; }
 .fila { display: flex; justify-content: center; align-items: center; gap: 28px; flex-wrap: wrap; }
-.conector { width: 2px; height: 32px; background: #cfd8dc; }
+.conector { width: 2px; height: 32px; background: #d9d2d6; }
 
 .nodo {
   display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; text-align: left;
@@ -24,7 +24,7 @@
 .nodo-texto strong { font-size: 14px; }
 .nodo-texto small, .nodo-resumen { font-size: 12px; color: var(--latia-muted); }
 .nodo-resumen { grid-column: 1 / -1; margin-top: 6px; }
-.nodo.nuevo { display: flex; flex-direction: column; align-items: center; border-style: dashed; background: #f9fafb; }
+.nodo.nuevo { display: flex; flex-direction: column; align-items: center; border-style: dashed; background: #faf9f8; }
 .nodo.nuevo strong { display: flex; align-items: center; gap: 6px; color: var(--latia-primary); font-size: 14px; }
 .nodo.nuevo small { font-size: 12px; color: var(--latia-muted); }
 
@@ -34,7 +34,7 @@
 }
 .avatar.grande { width: 52px; height: 52px; font-size: 16px; }
 
-.agregar-link { display: inline-flex; align-items: center; gap: 6px; color: #4b5563; font-weight: 700; font-size: 14px; text-decoration: none; padding: 8px 12px; border-radius: 10px; }
+.agregar-link { display: inline-flex; align-items: center; gap: 6px; color: #4f4957; font-weight: 700; font-size: 14px; text-decoration: none; padding: 8px 12px; border-radius: 10px; }
 .agregar-link:hover { background: var(--latia-primary-soft); color: var(--latia-primary); }
 .agregar-link mat-icon { width: 18px; height: 18px; font-size: 18px; }
 

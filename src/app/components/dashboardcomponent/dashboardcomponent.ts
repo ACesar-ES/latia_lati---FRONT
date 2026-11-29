@@ -79,8 +79,8 @@ export class Dashboardcomponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.themeSubscription = this.tema.modoOscuro$.subscribe((oscuro) => {
-      const color = oscuro ? '#aab4c2' : '#6b7280';
-      const gridColor = oscuro ? '#374151' : '#e5e7eb';
+      const color = oscuro ? '#aab4c2' : '#716b78';
+      const gridColor = oscuro ? '#4f4957' : '#e9e3e6';
 
       Chart.defaults.color = color;
       Chart.defaults.borderColor = gridColor;

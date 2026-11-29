@@ -1,16 +1,16 @@
 :host {
-  --latia-primary: var(--app-primary, #b8324f);
-  --latia-primary-dark: var(--app-primary-dark, #a22b45);
-  --latia-primary-soft: var(--app-primary-soft, #fbe9ec);
-  --latia-bg: var(--app-bg, #f6f7f9);
+  --latia-primary: var(--app-primary, #b73550);
+  --latia-primary-dark: var(--app-primary-dark, #9a2b43);
+  --latia-primary-soft: var(--app-primary-soft, #fbecef);
+  --latia-bg: var(--app-bg, #faf9f8);
   --latia-surface: var(--app-surface, #ffffff);
-  --latia-text: var(--app-text, #1f2a37);
-  --latia-muted: var(--app-muted, #6b7280);
-  --latia-border: var(--app-border, #e5e7eb);
-  --latia-lilac: var(--app-lilac, #efeaf5);
-  --latia-lilac-text: var(--app-lilac-text, #6b5b8a);
+  --latia-text: var(--app-text, #282631);
+  --latia-muted: var(--app-muted, #716b78);
+  --latia-border: var(--app-border, #e9e3e6);
+  --latia-lilac: var(--app-lilac, #f1edf6);
+  --latia-lilac-text: var(--app-lilac-text, #75638e);
   display: block;
-  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  font-family: 'Nunito Sans', 'Segoe UI', sans-serif;
   color: var(--latia-text);
 }
 
@@ -199,7 +199,7 @@
 .sort-pill {
   padding: 5px 12px;
   border-radius: 999px;
-  background: var(--app-surface-raised, #f1f2f4);
+  background: var(--app-surface-raised, #f3eff1);
   font-size: 10px;
   font-weight: 600;
   color: var(--latia-muted);
@@ -229,13 +229,13 @@ th[mat-header-cell] {
 }
 
 td[mat-cell] {
-  border-bottom: 1px solid var(--app-border-soft, #f1f2f4);
+  border-bottom: 1px solid var(--app-border-soft, #f3eff1);
   padding: 14px 12px;
   vertical-align: middle;
 }
 
 tr[mat-row]:hover {
-  background-color: var(--app-hover, #fafafa);
+  background-color: var(--app-hover, #faf9f8);
 }
 
 .record-info {

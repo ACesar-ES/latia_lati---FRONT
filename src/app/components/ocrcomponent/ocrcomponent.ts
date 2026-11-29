@@ -1,13 +1,12 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { OcrDTO } from '../../model/OcrDTO';
 import { Ocrservice } from '../../services/ocrservice';
-
-
+import { OcrDTO } from '../../model/OcrDTO';
+import { Menucomponent } from '../menucomponent/menucomponent';
 
 @Component({
-  imports: [MatIconModule, MatButtonModule],
+  imports: [Menucomponent, MatIconModule, MatButtonModule],
   selector: 'app-ocrcomponent',
   styleUrl: './ocrcomponent.css',
   templateUrl: './ocrcomponent.html',
@@ -30,14 +29,37 @@ export class Ocrcomponent {
     this.mensaje = '';
   }
 
-  leer(): void {
+  // La API gratuita de OCR acepta hasta 1 MB: las fotos más pesadas se achican aquí antes de enviarlas
+  private readonly LIMITE = 1024 * 1024;
+
+  async leer(): Promise<void> {
     if (!this.archivo) {
       this.mensaje = 'Selecciona una imagen o un PDF primero';
       return;
     }
     this.cargando = true;
     this.mensaje = '';
-    this.oS.leerTexto(this.archivo).subscribe({
+
+    let enviar: File = this.archivo;
+    if (enviar.size > this.LIMITE) {
+      if (enviar.type.startsWith('image/')) {
+        try {
+          enviar = await this.comprimir(enviar);
+        } catch {
+          enviar = this.archivo;
+        }
+      }
+      if (enviar.size > this.LIMITE) {
+        this.mensaje = enviar.type === 'application/pdf'
+          ? 'El PDF pesa más de 1 MB. Sube una foto del documento o un PDF más liviano'
+          : 'No se pudo reducir la imagen a menos de 1 MB. Prueba con otra foto';
+        this.cargando = false;
+        this.cdr.detectChanges();
+        return;
+      }
+    }
+
+    this.oS.leerTexto(enviar).subscribe({
       next: (data: OcrDTO) => {
         this.resultado = data;
         this.cargando = false;
@@ -50,6 +72,35 @@ export class Ocrcomponent {
         this.cdr.detectChanges();
       },
     });
+  }
+
+  // Redibuja la foto más pequeña en un canvas y la guarda como JPEG hasta que pese menos de 1 MB
+  private async comprimir(archivo: File): Promise<File> {
+    const imagen = await createImageBitmap(archivo);
+    let ancho = imagen.width;
+    let alto = imagen.height;
+    const maximo = 2000;
+    if (Math.max(ancho, alto) > maximo) {
+      const escala = maximo / Math.max(ancho, alto);
+      ancho = Math.round(ancho * escala);
+      alto = Math.round(alto * escala);
+    }
+
+    for (let intento = 0; intento < 6; intento++) {
+      const canvas = document.createElement('canvas');
+      canvas.width = ancho;
+      canvas.height = alto;
+      canvas.getContext('2d')?.drawImage(imagen, 0, 0, ancho, alto);
+      const blob = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, 'image/jpeg', 0.8));
+      // Se deja un margen bajo 1 MB para que el servicio externo no lo rechace
+      if (blob && blob.size <= this.LIMITE * 0.9) {
+        const nombre = archivo.name.replace(/\.[^.]+$/, '') + '.jpg';
+        return new File([blob], nombre, { type: 'image/jpeg' });
+      }
+      ancho = Math.round(ancho * 0.8);
+      alto = Math.round(alto * 0.8);
+    }
+    return archivo;
   }
 
   copiar(): void {

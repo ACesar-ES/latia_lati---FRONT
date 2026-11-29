@@ -130,6 +130,7 @@ export class Menucomponent implements OnInit, OnDestroy {
       agenda: 'Agenda',
       medicamentos: 'Medicamentos',
       evolucion: 'Evolución',
+      ocr: 'Leer documento',
       lati: 'Lati',
       ajustes: 'Ajustes',
       dashboard: 'Reportes',

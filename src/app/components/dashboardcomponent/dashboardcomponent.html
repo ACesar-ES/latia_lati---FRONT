@@ -62,11 +62,14 @@
                     <span class="tab-text">Historial</span>
                 </ng-template>
 
-                <div class="reports-grid single">
+                <div class="reports-grid">
                     <app-report-count-clinical-records-by-medical-condition
                         class="report-slot"
                         (cargado)="alCargarCondiciones($event)">
                     </app-report-count-clinical-records-by-medical-condition>
+
+                    <app-report-count-clinicalrecords-by-recordtype class="report-slot">
+                    </app-report-count-clinicalrecords-by-recordtype>
                 </div>
             </mat-tab>
 

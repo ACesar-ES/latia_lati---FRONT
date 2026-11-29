@@ -1,0 +1,75 @@
+<main class="agenda-page">
+  <header class="page-heading">
+    <div>
+      <h1>Tiempo para cuidarte</h1>
+      <p>Tus citas y recordatorios de medicación para {{ activeProfileName }}.</p>
+    </div>
+    <a class="primary-button" routerLink="/agenda/nueva">
+      <mat-icon>add</mat-icon>
+      <span>Nueva cita</span>
+    </a>
+  </header>
+
+  <section class="calendar-section" aria-label="Agenda semanal">
+    <h2>{{ monthLabel }}</h2>
+    <div class="week-grid">
+      @for (day of weekDays; track day.date.toISOString()) {
+        <article class="day-card" [class.today]="day.isToday">
+          <span class="day-name">{{ day.label }}</span>
+          <strong class="day-number">{{ day.number }}</strong>
+
+          @for (appointment of appointmentsOn(day); track appointment.id) {
+            <a class="calendar-event appointment-event" [routerLink]="['/agenda/cita', appointment.id]">
+              <mat-icon>event</mat-icon>
+              <span>{{ appointment.appointmentAt | date: 'HH:mm' }} · {{ appointment.specialty }}</span>
+            </a>
+          }
+
+          @for (event of medicationEvents(day); track event.id) {
+            <div class="calendar-event medication-event">
+              <mat-icon>medication</mat-icon>
+              <span>{{ event.time }} · {{ event.label }}</span>
+            </div>
+          }
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="upcoming-section" aria-labelledby="upcoming-title">
+    <h2 id="upcoming-title">Tus próximas citas</h2>
+    @if (loading) {
+      <p class="empty-state" role="status">Cargando agenda…</p>
+    } @else if (error) {
+      <p class="error-state" role="alert">{{ error }}</p>
+    } @else if (upcomingAppointments().length === 0) {
+      <p class="empty-state">Todavía no tienes citas próximas. Puedes agregar una nueva cita.</p>
+    } @else {
+      <div class="upcoming-list">
+        @for (appointment of upcomingAppointments(); track appointment.id; let last = $last) {
+          <article class="upcoming-row" [class.last-row]="last">
+            <span class="event-icon appointment-icon"><mat-icon>event</mat-icon></span>
+            <div class="event-info">
+              <h3>{{ appointment.specialty }}</h3>
+              <p>
+                {{ profileName(appointment.profileId) }} · {{ appointment.appointmentAt | date: 'dd MMM · HH:mm' }}
+                @if (appointment.location) { · {{ appointment.location }} }
+              </p>
+            </div>
+            <a class="detail-link" [routerLink]="['/agenda/cita', appointment.id]">
+              <mat-icon>arrow_forward</mat-icon>
+              <span>Ver detalle</span>
+            </a>
+          </article>
+        }
+      </div>
+    }
+  </section>
+
+  @if (!loading && !error && medicationSchedules.length > 0) {
+    <p class="medication-note">
+      <mat-icon>medication</mat-icon>
+      Los recordatorios de medicación se muestran según los horarios registrados en cada tratamiento.
+    </p>
+  }
+</main>

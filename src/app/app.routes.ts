@@ -21,6 +21,9 @@ import { Familycomponent } from './components/familycomponent/familycomponent';
 import { Familyaddcomponent } from './components/familycomponent/familyaddcomponent/familyaddcomponent';
 import { Profileswitchcomponent } from './components/profileswitchcomponent/profileswitchcomponent';
 import { Schedulecomponent } from './components/schedulecomponent/schedulecomponent';
+import { Agendalistcomponent } from './components/schedulecomponent/agendalistcomponent/agendalistcomponent';
+import { Appointmentformcomponent } from './components/schedulecomponent/appointmentformcomponent/appointmentformcomponent';
+import { Appointmentdetailcomponent } from './components/schedulecomponent/appointmentdetailcomponent/appointmentdetailcomponent';
 import { Evolutioncomponent } from './components/evolutioncomponent/evolutioncomponent';
 
 import { Medicaldocumentscomponent } from './components/medicaldocumentscomponent/medicaldocumentscomponent';
@@ -155,6 +158,12 @@ export const routes: Routes = [
     path: 'agenda',
     component: Schedulecomponent,
     canActivate: [authGuard],
+    canActivateChild: [authGuard],
+    children: [
+      { path: '', component: Agendalistcomponent },
+      { path: 'nueva', component: Appointmentformcomponent },
+      { path: 'cita/:id', component: Appointmentdetailcomponent },
+    ],
   },
   {
     path: 'medicamentos',

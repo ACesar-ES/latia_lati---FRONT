@@ -1,0 +1,52 @@
+<main class="detail-page">
+  @if (loading) {
+    <p class="status-message" role="status">Cargando cita…</p>
+  } @else if (error || !appointment) {
+    <p class="status-message error-message" role="alert">{{ error }}</p>
+    <a class="back-button" routerLink="/agenda"><mat-icon>arrow_back</mat-icon><span>Ver agenda</span></a>
+  } @else {
+    <header class="page-heading">
+      <div>
+        <h1>Una consulta mejor preparada</h1>
+        <p>{{ appointment.specialty }} · {{ profileName }} · {{ appointment.appointmentAt | date: 'dd MMM, HH:mm' }}</p>
+      </div>
+      <a class="back-button" routerLink="/agenda">
+        <mat-icon>calendar_month</mat-icon>
+        <span>Ver agenda</span>
+      </a>
+    </header>
+
+    <div class="detail-layout">
+      <section class="questions-card">
+        <h2>Lo que quiero conversar</h2>
+        <ul>
+          @for (question of suggestedQuestions; track question) {
+            <li><mat-icon>check_circle_outline</mat-icon><span>{{ question }}</span></li>
+          }
+        </ul>
+        <a class="chat-link" routerLink="/lati">
+          <mat-icon>favorite_border</mat-icon>
+          <span>Preparar preguntas con Lati</span>
+        </a>
+        <button class="summary-button" type="button" disabled aria-disabled="true">
+          <mat-icon>download</mat-icon>
+          <span>Llevar resumen PDF</span>
+        </button>
+      </section>
+
+      <aside class="appointment-card">
+        <mat-icon>event</mat-icon>
+        <h2>Detalles de la cita</h2>
+        <dl>
+          <div><dt>Perfil</dt><dd>{{ profileName }}</dd></div>
+          <div><dt>Especialidad o motivo</dt><dd>{{ appointment.specialty }}</dd></div>
+          <div><dt>Fecha y hora</dt><dd>{{ appointment.appointmentAt | date: 'EEEE d MMMM, HH:mm' }}</dd></div>
+          <div><dt>Lugar</dt><dd>{{ appointment.location }}</dd></div>
+          @if (appointment.reminder) {
+            <div><dt>Recordatorio</dt><dd>{{ appointment.reminder }}</dd></div>
+          }
+        </dl>
+      </aside>
+    </div>
+  }
+</main>

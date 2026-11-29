@@ -54,9 +54,14 @@ export class Clinicalrecordinsertcomponent implements OnInit {
   grupos: GrupoPerfiles[] = [];
   private usuarios = new Map<number, UsersResponseDTO>();
 
+  // OCR: lectura de un documento (foto o PDF) para rellenar el formulario
+  leyendo: boolean = false;
+
   tiposDocumento: string[] = [
     'Consulta',
+    'Evaluacion',
     'Laboratorio',
+    'Seguimiento',
     'Control',
   ];
 

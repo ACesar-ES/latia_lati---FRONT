@@ -27,16 +27,31 @@ import { UsersService } from '../../../services/usuarioservice';
   styleUrl: './clinicalrecordlistcomponent.css',
 })
 export class Clinicalrecordlistcomponent implements OnInit {
-  private columnasUsuario: string[] = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6'];
+  private columnasPaciente: string[] = ['C1', 'C2', 'C3', 'C4', 'C6'];
   private columnasAdmin: string[] = ['C1', 'C7', 'C2', 'C3', 'C4', 'C5', 'C6'];
+  private columnasDoctor: string[] = ['C1', 'C7', 'C2', 'C3', 'C4', 'C5', 'C6'];
 
   // Igual que en la lista de riegos: el rol se consulta en el servicio de login
   get esAdmin(): boolean {
     return this.loginService.hasAnyRole(['ADMIN']);
   }
 
+  get esDoctor(): boolean {
+    return this.loginService.hasAnyRole(['DOCTOR']);
+  }
+
+  get veTodos(): boolean {
+    return this.esAdmin || this.esDoctor;
+  }
+
   get displayedColumns(): string[] {
-    return this.esAdmin ? this.columnasAdmin : this.columnasUsuario;
+    if (this.esAdmin) {
+      return this.columnasAdmin;
+    }
+    if (this.esDoctor) {
+      return this.columnasDoctor;
+    }
+    return this.columnasPaciente;
   }
 
   // Filas de la página actual (la tabla necesita un arreglo estable, no un getter)
@@ -44,7 +59,7 @@ export class Clinicalrecordlistcomponent implements OnInit {
 
   private registros: ClinicalrecordDTO[] = [];
 
-  // Solo administrador: nombre de cada perfil (idHealthProfile -> nombre) para la columna Perfil
+  // Admin y doctor: nombre de cada perfil (idHealthProfile -> nombre) para la columna Perfil
   private nombresPerfil = new Map<number, string>();
   filtroActivo: string = 'todos';
   busqueda: string = '';
@@ -63,8 +78,8 @@ export class Clinicalrecordlistcomponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    if (this.esAdmin) {
-      // El administrador ve todos los historiales, con una columna extra de perfil
+    if (this.veTodos) {
+      // Admin y doctor ven todos los historiales, con una columna extra de perfil
       this.listarHistoriales();
       this.cargarNombresPerfiles();
       // Los perfiles se cargan solo para poder usar "Crear historial"
@@ -95,7 +110,9 @@ export class Clinicalrecordlistcomponent implements OnInit {
         this.nombresPerfil = new Map();
         for (const p of perfiles) {
           const etiqueta =
-            p.idHolderUser !== null ? nombreDe(p.idHolderUser) : 'Perfil de ' + nombreDe(p.idOwnerUser);
+            p.idHolderUser !== null
+              ? nombreDe(p.idHolderUser)
+              : 'Perfil de ' + nombreDe(p.idOwnerUser);
           this.nombresPerfil.set(p.idHealthProfile, etiqueta);
         }
         this.cdr.detectChanges();
@@ -137,20 +154,22 @@ export class Clinicalrecordlistcomponent implements OnInit {
   }
 
   get titulo(): string {
-    if (this.esAdmin) {
+    if (this.veTodos) {
       return 'Todos los historiales';
     }
-    return this.primerNombre ? 'La historia de ' + this.primerNombre + ', en un lugar' : 'Historial clínico';
+    return this.primerNombre
+      ? 'La historia de ' + this.primerNombre + ', en un lugar'
+      : 'Historial clínico';
   }
 
-  // Administrador: todos los registros. Usuario: solo los del perfil elegido
+  // Admin y doctor: todos los registros. Paciente: solo los del perfil elegido
   listarHistoriales(): void {
     const idPerfil = this.fcS.idActivo();
     this.registros = [];
     this.dataSource = [];
     this.aviso = '';
 
-    if (!this.esAdmin && !idPerfil) {
+    if (!this.veTodos && !idPerfil) {
       this.cdr.detectChanges();
       return;
     }
@@ -158,7 +177,7 @@ export class Clinicalrecordlistcomponent implements OnInit {
     this.cargando = true;
     this.crS.getClinicalRecord().subscribe({
       next: (data) => {
-        this.registros = this.esAdmin ? data : data.filter((r) => r.idHealthProfile === idPerfil);
+        this.registros = this.veTodos ? data : data.filter((r) => r.idHealthProfile === idPerfil);
         this.cargando = false;
         this.ajustarPagina();
         this.actualizarTabla();
@@ -206,7 +225,7 @@ export class Clinicalrecordlistcomponent implements OnInit {
           (r.recordType || '').toLowerCase().includes(q) ||
           (r.professionalName || '').toLowerCase().includes(q) ||
           (r.description || '').toLowerCase().includes(q) ||
-          (this.esAdmin && this.nombrePerfil(r.idHealthProfile).toLowerCase().includes(q)),
+          (this.veTodos && this.nombrePerfil(r.idHealthProfile).toLowerCase().includes(q)),
       )
       .sort((a, b) => String(b.eventDate).localeCompare(String(a.eventDate)));
   }

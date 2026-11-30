@@ -7,12 +7,14 @@
       <p>Diagnósticos y condiciones que acompañan tu salud.</p>
     </div>
 
-    <div class="header-actions">
-      <button matButton="filled" class="upload-btn" type="button" routerLink="/condicionmedica/insertar">
-        <mat-icon>add</mat-icon>
-        Agregar condición
-      </button>
-    </div>
+    @if (puedeGestionar) {
+      <div class="header-actions">
+        <button matButton="filled" class="upload-btn" type="button" routerLink="/condicionmedica/insertar">
+          <mat-icon>add</mat-icon>
+          Agregar condición
+        </button>
+      </div>
+    }
   </header>
 
   <!-- Buscador -->
@@ -20,10 +22,10 @@
     <label class="search-box">
       <mat-icon>search</mat-icon>
       <input type="text" placeholder="Buscar condición" [value]="busqueda"
-        (input)="busqueda = $any($event.target).value" />
+        (input)="actualizarBusqueda($any($event.target).value)" />
       @if (busqueda) {
         <button matIconButton class="clear-btn" type="button" aria-label="Limpiar búsqueda"
-          (click)="busqueda = ''">
+          (click)="actualizarBusqueda('')">
           <mat-icon>close</mat-icon>
         </button>
       }
@@ -41,9 +43,9 @@
       <mat-progress-bar mode="indeterminate" role="status" aria-label="Cargando condiciones"></mat-progress-bar>
     }
 
-    @if (condicionesFiltradas.length > 0) {
+    @if (dataSource.length > 0) {
       <div class="cards-grid">
-        @for (c of condicionesFiltradas; track c.idMedicalCondition) {
+        @for (c of dataSource; track c.idMedicalCondition) {
           <mat-card appearance="outlined" class="condition-card">
             <mat-card-header>
               <div mat-card-avatar class="condition-avatar">
@@ -56,21 +58,34 @@
               <p class="condition-description">{{ c.descriptionMedicalCondition || 'Sin descripción.' }}</p>
             </mat-card-content>
 
-            <mat-card-actions class="row-actions">
-              <button matIconButton class="icon-btn" type="button" title="Actualizar"
-                aria-label="Actualizar condición"
-                [routerLink]="['/condicionmedica/actualizar', c.idMedicalCondition]">
-                <mat-icon>edit</mat-icon>
-              </button>
+            @if (puedeGestionar) {
+              <mat-card-actions class="row-actions">
+                <button matIconButton class="icon-btn" type="button" title="Actualizar"
+                  aria-label="Actualizar condición"
+                  [routerLink]="['/condicionmedica/actualizar', c.idMedicalCondition]">
+                  <mat-icon>edit</mat-icon>
+                </button>
 
-              <button matIconButton class="icon-btn danger" type="button" title="Eliminar"
-                aria-label="Eliminar condición" (click)="eliminarCondicion(c.idMedicalCondition)">
-                <mat-icon>delete</mat-icon>
-              </button>
-            </mat-card-actions>
+                <button matIconButton class="icon-btn danger" type="button" title="Eliminar"
+                  aria-label="Eliminar condición" (click)="eliminarCondicion(c.idMedicalCondition)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </mat-card-actions>
+            }
           </mat-card>
         }
       </div>
+
+      <mat-paginator
+        [length]="condicionesFiltradas.length"
+        [pageIndex]="pageIndex"
+        [pageSize]="pageSize"
+        [pageSizeOptions]="[6, 12, 24]"
+        showFirstLastButtons
+        (page)="onPageChange($event)"
+        aria-label="Seleccionar página de condiciones médicas"
+      >
+      </mat-paginator>
     } @else if (!cargando && !aviso) {
       <p class="empty-state">
         <mat-icon>health_and_safety</mat-icon>

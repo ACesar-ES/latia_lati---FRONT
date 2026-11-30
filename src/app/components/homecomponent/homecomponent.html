@@ -1,3 +1,164 @@
 <app-menucomponent>
-    <router-outlet></router-outlet>
+  <div class="home-page">
+
+    <!-- Encabezado -->
+    <header class="home-header">
+      <div class="home-titles">
+        <h1>{{ saludo }}</h1>
+        <p>{{ fechaHoy }} · todo lo importante está aquí.</p>
+      </div>
+
+      <a matButton="filled" class="primary-btn" routerLink="/historial/insertar">
+        <mat-icon>upload</mat-icon>
+        Subir documento
+      </a>
+    </header>
+
+    <!-- Bienvenida -->
+    <section class="hero" aria-label="Bienvenida">
+      <div class="hero-text">
+        <span class="hero-pill">Un paso a la vez</span>
+        <h2>Más claridad para cuidar de ti.</h2>
+        <p>Tu historial, tu familia y tus próximos cuidados, en un solo lugar.</p>
+        <a matButton class="hero-link" routerLink="/lati">
+          <mat-icon>arrow_forward</mat-icon>
+          Conversemos con Lati
+        </a>
+      </div>
+
+      <div class="hero-badge" aria-hidden="true">
+        <mat-icon>monitor_heart</mat-icon>
+      </div>
+    </section>
+
+    @if (aviso) {
+      <p class="home-note" role="alert">{{ aviso }}</p>
+    }
+
+    <!-- Tarjetas de resumen -->
+    <section class="kpi-grid" aria-label="Resumen">
+      <mat-card appearance="outlined" class="kpi-card">
+        <span class="kpi-label">Tu historial</span>
+        <strong class="kpi-value">{{ textoDocumentos }}</strong>
+        <span class="kpi-hint">{{ textoUltimoRegistro }}</span>
+      </mat-card>
+
+      <mat-card appearance="outlined" class="kpi-card">
+        <span class="kpi-label">Tu familia</span>
+        <strong class="kpi-value">{{ textoPerfiles }}</strong>
+        <span class="kpi-hint">
+          {{ totalPerfiles > 0 ? 'Todos conectados a tu árbol' : 'Aún no hay perfiles' }}
+        </span>
+      </mat-card>
+
+      <mat-card appearance="outlined" class="kpi-card">
+        <span class="kpi-label">Próxima cita</span>
+        <strong class="kpi-value">{{ textoProximaCita }}</strong>
+        <span class="kpi-hint">{{ detalleProximaCita }}</span>
+      </mat-card>
+
+      <mat-card appearance="outlined" class="kpi-card">
+        <span class="kpi-label">Hoy</span>
+        <strong class="kpi-value">{{ textoRecordatorios }}</strong>
+        <span class="kpi-hint">{{ detalleRecordatorios }}</span>
+      </mat-card>
+    </section>
+
+    <!-- Evolución y agenda -->
+    <section class="main-grid">
+      <mat-card appearance="outlined" class="panel-card">
+        <header class="panel-header">
+          <h3>Tu evolución, con contexto</h3>
+          <a matButton class="panel-link" routerLink="/evolucion">
+            <mat-icon>arrow_forward</mat-icon>
+            Ver detalles
+          </a>
+        </header>
+
+        <app-evolution-panel [showTimeline]="false" [refreshVersion]="0" />
+      </mat-card>
+
+      <mat-card appearance="outlined" class="panel-card">
+        <header class="panel-header">
+          <h3>Lo que viene</h3>
+        </header>
+
+        @if (citas.length > 0) {
+          <ul class="upcoming-list">
+            @for (c of citas; track c.id) {
+              <li>
+                <a class="upcoming-item" [routerLink]="['/agenda/cita', c.id]">
+                  <span class="upcoming-icon"><mat-icon>calendar_today</mat-icon></span>
+                  <span class="upcoming-text">
+                    <strong>{{ c.titulo }}</strong>
+                    <small>{{ c.detalle }}</small>
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="upcoming-empty">{{ mensajeAgendaVacia }}</p>
+        }
+
+        <a matButton="outlined" class="agenda-btn" routerLink="/agenda">
+          <mat-icon>calendar_today</mat-icon>
+          Abrir mi agenda
+        </a>
+        <small class="panel-footnote">Un recordatorio amable cuando lo necesites.</small>
+      </mat-card>
+    </section>
+
+    <!-- Tus últimos documentos -->
+    <mat-card appearance="outlined" class="panel-card docs-card">
+      <header class="panel-header">
+        <h3>Tus últimos documentos</h3>
+        <a matButton class="panel-link" routerLink="/historial">
+          <mat-icon>arrow_forward</mat-icon>
+          Ver historial
+        </a>
+      </header>
+
+      @if (cargando) {
+        <p class="docs-empty" role="status">Cargando documentos…</p>
+      } @else if (ultimosDocumentos.length > 0) {
+        <ul class="docs-list">
+          @for (doc of ultimosDocumentos; track doc.idClinicalRecord) {
+            <li class="doc-row">
+              <div class="doc-main">
+                <span class="doc-icon">
+                  <mat-icon>description</mat-icon>
+                </span>
+                <div class="doc-info">
+                  <strong>{{ doc.title }}</strong>
+                  <small>{{ doc.recordType }} · {{ doc.professionalName }}</small>
+                </div>
+              </div>
+
+              <div class="doc-meta">
+                <span class="doc-badge">{{ nombrePerfil(doc.idHealthProfile) }}</span>
+                <span class="doc-date">{{ doc.eventDate | date: 'dd MMM yyyy' }}</span>
+                <a
+                  mat-button
+                  class="doc-open-btn"
+                  [routerLink]="['/historial/detalle', doc.idClinicalRecord]"
+                >
+                  <mat-icon>arrow_forward</mat-icon>
+                  Abrir
+                </a>
+              </div>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="docs-empty">
+          {{
+            fcS.idActivo() === null && !esAdmin
+              ? 'Elige un perfil para ver sus últimos documentos.'
+              : 'Aún no hay documentos registrados.'
+          }}
+        </p>
+      }
+    </mat-card>
+  </div>
 </app-menucomponent>

@@ -50,6 +50,26 @@ export class Menucomponent implements OnInit, OnDestroy {
     @Inject(PLATFORM_ID) private platformId: Object,
   ) {}
 
+  private get rolesNormalizados(): string[] {
+    return (this.lS.getRoles() ?? []).map((role) => role.replace(/^ROLE_/i, '').toUpperCase());
+  }
+
+  get esAdmin(): boolean {
+    return this.rolesNormalizados.includes('ADMIN');
+  }
+
+  get esDoctor(): boolean {
+    return this.rolesNormalizados.includes('DOCTOR');
+  }
+
+  get verUsuarios(): boolean {
+    return this.esAdmin;
+  }
+
+  get verDashboard(): boolean {
+    return this.esAdmin;
+  }
+
   ngOnInit(): void {
     this.tema.inicializar();
     this.modoOscuro = this.tema.modoOscuro;
@@ -68,6 +88,7 @@ export class Menucomponent implements OnInit, OnDestroy {
     // Cada vez que cambie el usuario de la sesión, el menú muestra su nombre
     this.sub.add(
       this.uS.usuario$.subscribe((u) => {
+        this.rolUsuario = this.etiquetaRoles(this.lS.getRoles());
         if (u) {
           this.nombre = `${u.firstName} ${u.lastName}`.trim();
           this.primerNombre = u.firstName.trim();
@@ -141,9 +162,10 @@ export class Menucomponent implements OnInit, OnDestroy {
   }
 
   private etiquetaRoles(roles: string[]): string {
-    const normalizados = roles.map((role) => role.replace(/^ROLE_/i, '').toUpperCase());
+    const normalizados = (roles ?? []).map((role) => role.replace(/^ROLE_/i, '').toUpperCase());
     if (normalizados.includes('ADMIN')) return 'Administrador';
-    if (normalizados.includes('USER')) return 'Usuario';
-    return roles.length ? roles.join(', ') : 'Rol no disponible';
+    if (normalizados.includes('DOCTOR')) return 'Doctor';
+    if (normalizados.includes('PACIENTE')) return 'Paciente';
+    return roles?.length ? roles.join(', ') : 'Rol no disponible';
   }
 }

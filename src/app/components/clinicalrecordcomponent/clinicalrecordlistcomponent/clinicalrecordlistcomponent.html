@@ -10,23 +10,20 @@
       <p>Encuentra documentos, recetas y exámenes cuando los necesites.</p>
     </div>
 
-    <div class="header-actions">
-      <button
-        mat-stroked-button
-        class="create-btn"
-        [disabled]="!fcS.idActivo()"
-        type="button"
-        routerLink="/historial/insertar"
-      >
-        <mat-icon>note_add</mat-icon>
-        Crear historial
-      </button>
-
-      <button mat-flat-button class="upload-btn" type="button">
-        <mat-icon>upload</mat-icon>
-        Subir documento
-      </button>
-    </div>
+    @if (veTodos) {
+      <div class="header-actions">
+        <button
+          mat-stroked-button
+          class="create-btn"
+          [disabled]="!fcS.idActivo()"
+          type="button"
+          routerLink="/historial/insertar"
+        >
+          <mat-icon>note_add</mat-icon>
+          Crear historial
+        </button>
+      </div>
+    }
   </header>
 
   @if (fcS.fase === 'error') {
@@ -40,7 +37,7 @@
     </p>
   } @else if (fcS.fase !== 'listo') {
     <p class="empty-state" role="status">Cargando tus perfiles…</p>
-  } @else if (!fcS.idActivo()) {
+  } @else if (!veTodos && !fcS.idActivo()) {
     <p class="empty-state">
       <a routerLink="/cambiar-perfil" [queryParams]="{ volver: 'historial' }">
         Elige un perfil para ver su historial.
@@ -121,11 +118,6 @@
           />
         </label>
       </div>
-
-      <button mat-stroked-button class="export-btn" type="button">
-        <mat-icon>download</mat-icon>
-        Exportar historial
-      </button>
     </div>
 
     <!-- Tarjeta con la tabla -->
@@ -182,29 +174,31 @@
             <ng-container matColumnDef="C5">
               <th mat-header-cell *matHeaderCellDef>Acciones</th>
               <td mat-cell *matCellDef="let element">
-                <div class="row-actions">
-                  <button
-                    mat-icon-button
-                    class="icon-btn"
-                    type="button"
-                    title="Actualizar"
-                    aria-label="Actualizar historial"
-                    [routerLink]="['/historial/actualizar', element.idClinicalRecord]"
-                  >
-                    <mat-icon>edit</mat-icon>
-                  </button>
+                @if (veTodos) {
+                  <div class="row-actions">
+                    <button
+                      mat-icon-button
+                      class="icon-btn"
+                      type="button"
+                      title="Actualizar"
+                      aria-label="Actualizar historial"
+                      [routerLink]="['/historial/actualizar', element.idClinicalRecord]"
+                    >
+                      <mat-icon>edit</mat-icon>
+                    </button>
 
-                  <button
-                    mat-icon-button
-                    class="icon-btn danger"
-                    type="button"
-                    title="Eliminar"
-                    aria-label="Eliminar historial"
-                    (click)="eliminarHistorial(element.idClinicalRecord)"
-                  >
-                    <mat-icon>delete</mat-icon>
-                  </button>
-                </div>
+                    <button
+                      mat-icon-button
+                      class="icon-btn danger"
+                      type="button"
+                      title="Eliminar"
+                      aria-label="Eliminar historial"
+                      (click)="eliminarHistorial(element.idClinicalRecord)"
+                    >
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  </div>
+                }
               </td>
             </ng-container>
 

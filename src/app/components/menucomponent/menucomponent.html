@@ -19,10 +19,14 @@
           <mat-icon matListItemIcon>home</mat-icon>
           <span matListItemTitle>Inicio</span>
         </a>
-        <a mat-list-item routerLink="/usuario" routerLinkActive="active-link">
-          <mat-icon matListItemIcon>account_circle</mat-icon>
-          <span matListItemTitle>Usuarios</span>
-        </a>
+
+        @if (verUsuarios) {
+          <a mat-list-item routerLink="/usuario" routerLinkActive="active-link">
+            <mat-icon matListItemIcon>account_circle</mat-icon>
+            <span matListItemTitle>Usuarios</span>
+          </a>
+        }
+
         <a mat-list-item routerLink="/historial" routerLinkActive="active-link">
           <mat-icon matListItemIcon>folder_special</mat-icon>
           <span matListItemTitle>Historial</span>
@@ -63,10 +67,14 @@
           <mat-icon matListItemIcon>favorite_border</mat-icon>
           <span matListItemTitle>Lati</span>
         </a>
-        <a mat-list-item routerLink="/reportes" routerLinkActive="active-link">
-          <mat-icon matListItemIcon>dashboard</mat-icon>
-          <span matListItemTitle>Dashboard</span>
-        </a>
+
+        @if (verDashboard) {
+          <a mat-list-item routerLink="/reportes" routerLinkActive="active-link">
+            <mat-icon matListItemIcon>dashboard</mat-icon>
+            <span matListItemTitle>Dashboard</span>
+          </a>
+        }
+
         <a mat-list-item routerLink="/ajustes" routerLinkActive="active-link">
           <mat-icon matListItemIcon>settings</mat-icon>
           <span matListItemTitle>Ajustes</span>

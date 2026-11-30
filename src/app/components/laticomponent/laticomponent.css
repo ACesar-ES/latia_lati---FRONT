@@ -3,13 +3,13 @@
 }
 
 .lati-page {
-  --lati-accent: var(--latia-primary, #b8324f);
-  --lati-accent-soft: var(--latia-primary-soft, #fbe9ec);
-  --lati-bg: var(--latia-bg, #f6f7f9);
+  --lati-accent: var(--latia-primary, #b73550);
+  --lati-accent-soft: var(--latia-primary-soft, #fbecef);
+  --lati-bg: var(--latia-bg, #faf9f8);
   --lati-surface: var(--latia-surface, #ffffff);
-  --lati-text: var(--latia-text, #1f2a37);
-  --lati-muted: var(--latia-muted, #6b7280);
-  --lati-border: var(--latia-border, #e5e7eb);
+  --lati-text: var(--latia-text, #282631);
+  --lati-muted: var(--latia-muted, #716b78);
+  --lati-border: var(--latia-border, #e9e3e6);
   color: var(--lati-text);
   min-height: calc(100vh - 72px);
   box-sizing: border-box;
@@ -18,8 +18,8 @@
 }
 
 :host-context(html.dark-theme) .lati-page {
-  --lati-accent: #f07a92;
-  --lati-accent-soft: var(--app-primary-soft, #472632);
+  --lati-accent: #f6a5b7;
+  --lati-accent-soft: var(--app-primary-soft, #38252e);
 }
 
 .lati-page-header,

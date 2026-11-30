@@ -1,14 +1,14 @@
 .latia-family {
-  --canvas: #f7f8fa;
+  --canvas: #faf9f8;
   --paper: #fff;
-  --ink: #25323b;
-  --muted: #566671;
-  --line: #dfe6e9;
-  --wine: #ac304d;
-  --tint: #fbedf1;
+  --ink: #282631;
+  --muted: #716b78;
+  --line: #e9e3e6;
+  --wine: #b73550;
+  --tint: #fbecef;
   --leaf: #eaf5ee;
   --green: #245e4a;
-  --rail: #b2c0c6;
+  --rail: #cfc8d0;
   display: block;
   box-sizing: border-box;
   min-height: calc(100dvh - 72px);
@@ -17,7 +17,7 @@
   padding: clamp(20px, 3vw, 46px);
   background: var(--canvas);
   color: var(--ink);
-  font-family: 'Nunito Sans', 'Nunito', 'Segoe UI', sans-serif;
+  font-family: 'Nunito Sans', 'Segoe UI', sans-serif;
   & * {
     box-sizing: border-box;
   }
@@ -214,16 +214,16 @@
   }
 }
 html.dark-theme .latia-family {
-  --paper: #222a32;
-  --canvas: #181f26;
-  --ink: #f2f4f6;
-  --muted: #bac7cf;
-  --line: #43535e;
-  --wine: #ff9bb5;
-  --tint: #432733;
+  --paper: #24232d;
+  --canvas: #17161e;
+  --ink: #f9f4f6;
+  --muted: #bdb5c4;
+  --line: #3a3541;
+  --wine: #f6a5b7;
+  --tint: #38252e;
   --leaf: #253b34;
   --green: #a4e5c5;
-  --rail: #7c919e;
+  --rail: #5d5766;
   color-scheme: dark;
 }
 html.dark-theme .latia-family .primary {

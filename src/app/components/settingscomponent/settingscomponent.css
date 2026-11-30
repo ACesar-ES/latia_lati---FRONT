@@ -1,11 +1,11 @@
 :host {
-  --settings-bg: #f6f7f9;
+  --settings-bg: #faf9f8;
   --settings-surface: #fff;
-  --settings-surface-alt: #f6f7f9;
-  --settings-text: #1f2a37;
-  --settings-muted: #6b7280;
-  --settings-border: #e5e7eb;
-  --settings-primary: #b8324f;
+  --settings-surface-alt: #faf9f8;
+  --settings-text: #282631;
+  --settings-muted: #716b78;
+  --settings-border: #e9e3e6;
+  --settings-primary: #b73550;
   display: block;
   color: var(--settings-text);
 }
@@ -101,11 +101,11 @@
 
 .light-option {
   background: #fff;
-  color: #1f2a37;
+  color: #282631;
 }
 
 .light-option .option-description {
-  color: #6b7280;
+  color: #716b78;
 }
 
 .appearance-option mat-icon {
@@ -130,7 +130,7 @@
 }
 
 .dark-option .option-description {
-  color: #c0cad6;
+  color: #cfc8d0;
 }
 
 .personal-settings {
@@ -262,7 +262,7 @@
 }
 
 .save-preferences:hover {
-  background: #a22b45;
+  background: #9a2b43;
 }
 
 .save-preferences mat-icon {

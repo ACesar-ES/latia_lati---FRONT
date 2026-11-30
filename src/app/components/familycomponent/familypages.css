@@ -1,16 +1,16 @@
 /* Estilos compartidos de las pantallas de Familia (perfil, agregar, generaciones, antecedentes, ayuda) */
 :host {
-  --latia-primary: #b8324f;
-  --latia-primary-dark: #a22b45;
-  --latia-primary-soft: #fbe9ec;
+  --latia-primary: #b73550;
+  --latia-primary-dark: #9a2b43;
+  --latia-primary-soft: #fbecef;
   --latia-surface: #ffffff;
-  --latia-text: #1f2a37;
-  --latia-muted: #6b7280;
-  --latia-border: #e5e7eb;
+  --latia-text: #282631;
+  --latia-muted: #716b78;
+  --latia-border: #e9e3e6;
   --latia-green-bg: #edf5f0;
   --latia-green: #397562;
   display: block;
-  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  font-family: 'Nunito Sans', 'Segoe UI', sans-serif;
   color: var(--latia-text);
 }
 
@@ -32,7 +32,7 @@
 .btn-lleno { background: var(--latia-primary); border: none; color: #fff; }
 .btn-lleno:hover { background: var(--latia-primary-dark); }
 .btn-texto { background: transparent; border: none; color: var(--latia-text); }
-.btn-texto:hover { background: #f3f4f6; }
+.btn-texto:hover { background: #f3eff1; }
 .btn-borde mat-icon, .btn-lleno mat-icon, .btn-texto mat-icon { width: 20px; height: 20px; font-size: 20px; }
 .ancho { width: 100%; }
 
@@ -51,7 +51,7 @@
 .nodo small, .nodo .resumen { font-size: 13px; color: var(--latia-muted); }
 .nodo .resumen { grid-column: 1 / -1; margin-top: 8px; }
 .nodo.principal { background: var(--latia-primary-soft); border: 2px solid var(--latia-primary); }
-.nodo.vacio { display: flex; flex-direction: column; align-items: center; gap: 8px; border-style: dashed; background: #f9fafb; cursor: pointer; }
+.nodo.vacio { display: flex; flex-direction: column; align-items: center; gap: 8px; border-style: dashed; background: #faf9f8; cursor: pointer; }
 .nodo.vacio strong { display: flex; align-items: center; gap: 6px; color: var(--latia-primary); }
 
 @media (max-width: 900px) {

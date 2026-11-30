@@ -22,7 +22,7 @@ export class ReportMedicalDocumentsByProfile implements OnInit {
       legend: {
         display: true,
         position: 'bottom',
-        labels: { font: { family: 'Nunito, Segoe UI, sans-serif', weight: 'bold' } },
+        labels: { font: { family: 'Nunito Sans, Segoe UI, sans-serif', weight: 'bold' } },
       },
     },
     scales: {
@@ -30,25 +30,25 @@ export class ReportMedicalDocumentsByProfile implements OnInit {
         title: {
           display: true,
           text: 'Usuario',
-          font: { family: 'Nunito, Segoe UI, sans-serif', weight: 'bold' },
+          font: { family: 'Nunito Sans, Segoe UI, sans-serif', weight: 'bold' },
         },
         grid: { display: false },
-        ticks: { font: { family: 'Nunito, Segoe UI, sans-serif' } },
+        ticks: { font: { family: 'Nunito Sans, Segoe UI, sans-serif' } },
       },
       y: {
         beginAtZero: true,
         title: {
           display: true,
           text: 'Cantidad de documentos médicos',
-          font: { family: 'Nunito, Segoe UI, sans-serif', weight: 'bold' },
+          font: { family: 'Nunito Sans, Segoe UI, sans-serif', weight: 'bold' },
         },
-        grid: { color: '#f1f2f4' },
-        ticks: { precision: 0, font: { family: 'Nunito, Segoe UI, sans-serif' } },
+        grid: { color: '#f3eff1' },
+        ticks: { precision: 0, font: { family: 'Nunito Sans, Segoe UI, sans-serif' } },
       },
     },
   };
 
-  private colorPrincipal = '#b8324f';
+  private colorPrincipal = '#b73550';
 
   constructor(
     private mdS: Medicaldocumentsservice,

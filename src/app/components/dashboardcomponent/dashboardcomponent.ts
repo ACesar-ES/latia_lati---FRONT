@@ -18,6 +18,7 @@ import { ReportCountEmergencyContactsByProfile } from './report-count-emergency-
 import { ReportMedicationByDosageform } from './report-medication-by-dosageform/report-medication-by-dosageform';
 import { ReportMedicalDocumentsByProfile } from './report-medicaldocuments-by-profile/report-medicaldocuments-by-profile';
 import { Themeservice } from '../../services/themeservice';
+import { ReportCountClinicalRecordsByRecordType } from './report-count-clinicalrecords-by-recordtype/report-count-clinicalrecords-by-recordtype';
 
 @Component({
   selector: 'app-dashboardcomponent',
@@ -31,6 +32,7 @@ import { Themeservice } from '../../services/themeservice';
     MatToolbarModule,
     MatTabsModule,
     ReportCountClinicalRecordsByMedicalCondition,
+    ReportCountClinicalRecordsByRecordType,
     ReportCountEmergencyContactsByProfile,
     ReportCountEmergencyContactsByRelationship,
     ReportCountFamilyRelationshipsByProfile,
@@ -51,6 +53,9 @@ export class Dashboardcomponent implements OnInit, OnDestroy {
   // Los reportes viven dentro de pestañas: un reporte existe solo cuando su pestaña ya se abrió
   @ViewChild(ReportCountClinicalRecordsByMedicalCondition)
   reporteCondiciones?: ReportCountClinicalRecordsByMedicalCondition;
+
+  @ViewChild(ReportCountClinicalRecordsByRecordType)
+  reporteTipoDocumento?: ReportCountClinicalRecordsByRecordType;
 
   @ViewChild(ReportCountEmergencyContactsByProfile)
   reporteContactosPerfil?: ReportCountEmergencyContactsByProfile;
@@ -109,6 +114,7 @@ export class Dashboardcomponent implements OnInit, OnDestroy {
   actualizar(): void {
     this.documentRefresh++;
     this.reporteCondiciones?.obtenerTotal();
+    this.reporteTipoDocumento?.obtenerTotal();
     this.reporteContactosPerfil?.obtenerReporte();
     this.reporteContactosParentesco?.obtenerReporte();
     this.reporteFamiliaPerfil?.obtenerReporte();

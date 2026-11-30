@@ -49,13 +49,10 @@ export class Clinicalrecordinsertcomponent implements OnInit {
   hoy: Date = new Date();
   condiciones: MedicalconditionDTO[] = [];
 
-  // Solo para el administrador: los perfiles activos de todos los usuarios, agrupados por cuenta
+  // Para administrador y doctor: los perfiles activos de todos los usuarios, agrupados por cuenta
   perfiles: HealthprofileDTO[] = [];
   grupos: GrupoPerfiles[] = [];
   private usuarios = new Map<number, UsersResponseDTO>();
-
-  // OCR: lectura de un documento (foto o PDF) para rellenar el formulario
-  leyendo: boolean = false;
 
   tiposDocumento: string[] = [
     'Consulta',
@@ -87,14 +84,21 @@ export class Clinicalrecordinsertcomponent implements OnInit {
     });
   }
 
-  // Igual que en la lista de riegos: el rol se consulta en el servicio de login
   get esAdmin(): boolean {
     return this.loginService.hasAnyRole(['ADMIN']);
   }
 
+  get esDoctor(): boolean {
+    return this.loginService.hasAnyRole(['DOCTOR']);
+  }
+
+  get eligePerfilEnLista(): boolean {
+    return this.esAdmin || this.esDoctor;
+  }
+
   ngOnInit(): void {
-    // El administrador elige el perfil de una lista; el usuario usa el que eligió en "Cambiar perfil"
-    if (this.esAdmin) {
+    // Admin y doctor eligen el perfil de una lista; el paciente usa el que eligió en "Cambiar perfil"
+    if (this.eligePerfilEnLista) {
       this.formClinicalRecord.get('perfil').setValidators(Validators.required);
       this.formClinicalRecord.get('perfil').updateValueAndValidity();
       this.cargarTodosLosPerfiles();
@@ -158,10 +162,10 @@ export class Clinicalrecordinsertcomponent implements OnInit {
     return u ? u.firstName + ' ' + u.lastName + ' (' + u.email + ')' : 'Usuario #' + idUser;
   }
 
-  // Si el administrador ya tenía un perfil activo, queda marcado de inicio
+  // Si ya tenía un perfil activo, queda marcado de inicio
   private preseleccionarPerfil(): void {
     const idActivo = this.fcS.idActivo();
-    if (!this.esAdmin || !idActivo || this.formClinicalRecord.value.perfil) return;
+    if (!this.eligePerfilEnLista || !idActivo || this.formClinicalRecord.value.perfil) return;
 
     if (this.perfiles.some((p) => p.idHealthProfile === idActivo)) {
       this.formClinicalRecord.patchValue({ perfil: idActivo });
@@ -192,10 +196,12 @@ export class Clinicalrecordinsertcomponent implements OnInit {
   }
 
   insertarHistorial(): void {
-    const idPerfil = this.esAdmin ? this.formClinicalRecord.value.perfil : this.fcS.idActivo();
+    const idPerfil = this.eligePerfilEnLista
+      ? this.formClinicalRecord.value.perfil
+      : this.fcS.idActivo();
     if (!idPerfil) {
       this.formClinicalRecord.markAllAsTouched();
-      this.mensaje = this.esAdmin
+      this.mensaje = this.eligePerfilEnLista
         ? 'Elige el perfil al que pertenece el historial.'
         : 'Elige un perfil antes de guardar.';
       return;

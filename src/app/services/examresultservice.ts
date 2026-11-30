@@ -7,6 +7,8 @@ import { environment } from '../../environments/environment.development';
 // Para crear un resultado no se envía idExamResult: lo genera el servidor
 export type NuevoExamresult = Omit<ExamresultDTO, 'idExamResult'>;
 
+import { CountexamresultsbyparameterDTO } from '../model/CountexamresultsbyparameterDTO';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -29,5 +31,9 @@ export class Examresultservice {
 
   deleteExamResult(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiURL}/${id}`);
+  }
+
+  getCountByParameter(): Observable<CountexamresultsbyparameterDTO[]> {
+    return this.http.get<CountexamresultsbyparameterDTO[]>(`${this.apiURL}/reporte/parametros`);
   }
 }

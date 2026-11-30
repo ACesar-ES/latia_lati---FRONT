@@ -17,6 +17,8 @@ import { CountclinicalrecordsbymedicalconditionDTO } from '../../model/Countclin
 import { ReportCountEmergencyContactsByProfile } from './report-count-emergency-contacts-by-profile/report-count-emergency-contacts-by-profile';
 import { ReportMedicationByDosageform } from './report-medication-by-dosageform/report-medication-by-dosageform';
 import { ReportMedicalDocumentsByProfile } from './report-medicaldocuments-by-profile/report-medicaldocuments-by-profile';
+import { ReportCountExamResultsByParameter } from './report-count-examresults-by-parameter/report-count-examresults-by-parameter';
+import { ReportCountTreatmentsByRoute } from './report-count-treatments-by-route/report-count-treatments-by-route';
 import { Themeservice } from '../../services/themeservice';
 import { Loginservice } from '../../services/loginservice';
 import { Familycontextservice } from '../../services/familycontextservice';
@@ -26,6 +28,8 @@ import { ReportCountClinicalRecordsByRecordType } from './report-count-clinicalr
 @Component({
   selector: 'app-dashboardcomponent',
   imports: [
+    ReportCountExamResultsByParameter,
+    ReportCountTreatmentsByRoute,
     RouterLink,
     Menucomponent,
     MatIconModule,

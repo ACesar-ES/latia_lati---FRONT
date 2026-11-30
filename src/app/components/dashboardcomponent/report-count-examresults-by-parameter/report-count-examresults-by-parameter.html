@@ -1,0 +1,20 @@
+<div class="container">
+
+  <h2>Resultados de examen por parámetro</h2>
+  <p class="subtitulo">Los parámetros de laboratorio que más se registran en los historiales clínicos.</p>
+
+  @if (cargado && lista.length === 0) {
+    <p class="vacio">Todavía no hay datos para este reporte.</p>
+  } @else {
+    <p class="subtitulo"><strong>{{ total }}</strong> resultados en total</p>
+    <div class="grafico">
+      <canvas
+        baseChart
+        [type]="chartType"
+        [data]="chartData"
+        [options]="chartOptions">
+      </canvas>
+    </div>
+  }
+
+</div>

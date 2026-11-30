@@ -1,0 +1,20 @@
+<div class="container">
+
+  <h2>Tratamientos por vía de administración</h2>
+  <p class="subtitulo">Cuántos tratamientos médicos hay según la vía por la que se administra el medicamento.</p>
+
+  @if (cargado && lista.length === 0) {
+    <p class="vacio">Todavía no hay datos para este reporte.</p>
+  } @else {
+    <p class="subtitulo"><strong>{{ total }}</strong> tratamientos en total</p>
+    <div class="grafico">
+      <canvas
+        baseChart
+        [type]="chartType"
+        [data]="chartData"
+        [options]="chartOptions">
+      </canvas>
+    </div>
+  }
+
+</div>

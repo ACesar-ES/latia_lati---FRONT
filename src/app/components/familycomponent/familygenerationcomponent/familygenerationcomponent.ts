@@ -28,7 +28,7 @@ export class Familygenerationcomponent implements OnInit {
 
   // PACIENTE y ADMIN registran, editan y eliminan; el DOCTOR solo consulta
   get puedeEditar(): boolean {
-    return this.loginService.hasAnyRole(['ADMIN', 'PACIENTE', 'USER']);
+    return this.loginService.hasAnyRole(['ADMIN', 'PACIENTE', 'DOCTOR']);
   }
 
 

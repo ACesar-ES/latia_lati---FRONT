@@ -27,7 +27,7 @@ export class Familycomponent implements OnInit {
 
   // PACIENTE y ADMIN arman su árbol; el DOCTOR solo consulta
   get puedeEditar(): boolean {
-    return this.loginService.hasAnyRole(['ADMIN', 'PACIENTE', 'USER']);
+    return this.loginService.hasAnyRole(['ADMIN', 'PACIENTE', 'DOCTOR']);
   }
 
   ngOnInit(): void {

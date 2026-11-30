@@ -138,7 +138,7 @@ export const routes: Routes = [
     path: 'familia/agregar',
     component: Familyaddcomponent,
     canActivate: [authGuard, roleGuard],
-    data: { roles: ['ADMIN', 'PACIENTE'] },
+    data: { roles: ['ADMIN', 'PACIENTE', 'DOCTOR'] },
   },
   {
     path: 'familia',
@@ -147,8 +147,8 @@ export const routes: Routes = [
     canActivateChild: [authGuard],
     children: [
       { path: 'listar', component: Familylistcomponent },
-      { path: 'insertar', component: Familyinsertcomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'PACIENTE', 'USER'] } },
-      { path: 'actualizar/:id', component: Familyupdatecomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'PACIENTE', 'USER'] } },
+      { path: 'insertar', component: Familyinsertcomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'PACIENTE', 'DOCTOR'] } },
+      { path: 'actualizar/:id', component: Familyupdatecomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'PACIENTE', 'DOCTOR'] } },
       { path: 'perfil/:id', component: Familyprofilecomponent },
       { path: 'generaciones', component: Familygenerationcomponent },
       { path: 'antecedentes', component: Familybackgroundcomponent },
@@ -249,8 +249,8 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'listar', pathMatch: 'full' },
       { path: 'listar', component: Emergencycontactlistcomponent },
-      { path: 'insertar', component: Emergencycontactinsertcomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'PACIENTE', 'USER'] } },
-      { path: 'actualizar/:id', component: Emergencycontactupdatecomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'PACIENTE', 'USER'] } },
+      { path: 'insertar', component: Emergencycontactinsertcomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'PACIENTE', 'DOCTOR'] } },
+      { path: 'actualizar/:id', component: Emergencycontactupdatecomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'PACIENTE', 'DOCTOR'] } },
       { path: 'fichas', component: Emergencycardcomponent },
     ],
   },

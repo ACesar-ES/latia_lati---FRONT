@@ -109,6 +109,21 @@
                 </div>
             </mat-tab>
 
+            <mat-tab>
+                <ng-template mat-tab-label>
+                    <mat-icon>biotech</mat-icon>
+                    <span class="tab-text">Resultados y tratamientos</span>
+                </ng-template>
+
+                <div class="reports-grid">
+                    <app-report-count-examresults-by-parameter class="report-slot">
+                    </app-report-count-examresults-by-parameter>
+
+                    <app-report-count-treatments-by-route class="report-slot">
+                    </app-report-count-treatments-by-route>
+                </div>
+            </mat-tab>
+
             @if (esProfesional) {
             <mat-tab>
                 <ng-template mat-tab-label>

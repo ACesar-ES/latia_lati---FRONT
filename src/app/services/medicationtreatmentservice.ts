@@ -4,6 +4,8 @@ import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment.development';
 import { MedicationtreatmentDTO } from '../model/MedicationtreatmentDTO';
 
+import { CounttreatmentsbyrouteDTO } from '../model/CounttreatmentsbyrouteDTO';
+
 @Injectable({ providedIn: 'root' })
 export class Medicationtreatmentservice {
   private readonly apiURL = `${environment.base}/api/medicationtreatments`;
@@ -24,5 +26,9 @@ export class Medicationtreatmentservice {
 
   deleteMedicationTreatment(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiURL}/${id}`);
+  }
+
+  getCountByRoute(): Observable<CounttreatmentsbyrouteDTO[]> {
+    return this.http.get<CounttreatmentsbyrouteDTO[]>(`${this.apiURL}/reporte/vias`);
   }
 }

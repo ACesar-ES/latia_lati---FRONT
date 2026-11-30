@@ -1,3 +1,53 @@
 <app-menucomponent>
-    <router-outlet></router-outlet>
+  <main class="home-page">
+    <section class="home-heading">
+      <div>
+        <h1>Qué bueno verte, {{ nombre }}</h1>
+        <p>{{ fechaActual | date:'EEEE, d' }} de {{ fechaActual | date:'MMMM' }} · todo lo importante está aquí.</p>
+      </div>
+      <a class="primary-action" routerLink="/ocr"><mat-icon>upload</mat-icon>Subir documento</a>
+    </section>
+
+    <section class="welcome-card">
+      <div>
+        <span class="eyebrow">UN PASO A LA VEZ</span>
+        <h2>Más claridad para cuidar de ti.</h2>
+        <p>Tu historial, tu familia y tus próximos cuidados, en un solo lugar.</p>
+        <a class="inline-action" routerLink="/lati"><mat-icon>arrow_forward</mat-icon>Conversemos con Lati</a>
+      </div>
+      <div class="welcome-icon" aria-hidden="true"><mat-icon>monitor_heart</mat-icon></div>
+    </section>
+
+    <section class="shortcut-grid" aria-label="Atajos principales">
+      <a class="shortcut-card" routerLink="/historial"><span class="shortcut-label">TU HISTORIAL</span><strong>{{ totalDocumentos }} documentos</strong><span>Consulta tus registros médicos</span></a>
+      <a class="shortcut-card" routerLink="/familia"><span class="shortcut-label">TU FAMILIA</span><strong>{{ perfilesFamilia }} perfiles</strong><span>Todos conectados a tu árbol</span></a>
+      <a class="shortcut-card" routerLink="/agenda"><span class="shortcut-label">PRÓXIMA CITA</span><strong>Ver agenda</strong><span>Revisa tus próximas citas</span></a>
+      <a class="shortcut-card" routerLink="/agenda"><span class="shortcut-label">HOY</span><strong>Tu agenda</strong><span>Consulta tus recordatorios</span></a>
+    </section>
+
+    <section class="home-columns">
+      <article class="evolution-card">
+        <div class="section-heading"><h2>Tu evolución, con contexto</h2><a routerLink="/evolucion">Ver detalles <mat-icon>arrow_forward</mat-icon></a></div>
+        <div class="evolution-summary"><strong>Tu salud</strong><span>Consulta tus resultados y tendencias</span></div>
+        <svg class="evolution-chart" viewBox="0 0 620 150" role="img" aria-label="Gráfico ilustrativo de evolución">
+          <defs><linearGradient id="homeChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".25"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+          <path class="chart-area" d="M10 125 C75 120 80 88 145 98 S220 115 275 76 S350 84 405 58 S490 76 610 28 L610 150 L10 150Z" /><path class="chart-line" d="M10 125 C75 120 80 88 145 98 S220 115 275 76 S350 84 405 58 S490 76 610 28" />
+          <circle cx="10" cy="125" r="5"/><circle cx="145" cy="98" r="5"/><circle cx="275" cy="76" r="5"/><circle cx="405" cy="58" r="5"/><circle cx="610" cy="28" r="5"/>
+        </svg>
+        <div class="chart-months"><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
+      </article>
+
+      <article class="coming-card"><h2>Lo que viene</h2><div class="coming-empty"><mat-icon>event</mat-icon><div><strong>Tu agenda está lista</strong><span>Consulta citas y recordatorios</span></div></div><a class="outline-action" routerLink="/agenda"><mat-icon>calendar_today</mat-icon>Abrir mi agenda</a><p>Organiza tus próximos cuidados en un solo lugar.</p></article>
+    </section>
+
+    <section class="documents-card">
+      <div class="section-heading"><h2>Tus últimos documentos</h2><a routerLink="/historial">Ver historial <mat-icon>arrow_forward</mat-icon></a></div>
+      @if (cargandoDocumentos) { <p class="empty-text">Cargando tus documentos…</p> } @else if (documentos.length === 0) { <p class="empty-text">Todavía no tienes documentos registrados.</p> } @else {
+        @for (documento of documentos; track documento.idMedicalDocuments) {
+          <div class="document-row"><span class="document-icon"><mat-icon>description</mat-icon></span><div class="document-name"><strong>{{ documento.title }}</strong><span>{{ documento.documentType }} · Documento médico</span></div><span class="document-date">{{ formatearFecha(documento.documentDate) }}</span></div>
+        }
+      }
+    </section>
+  </main>
+  <router-outlet></router-outlet>
 </app-menucomponent>

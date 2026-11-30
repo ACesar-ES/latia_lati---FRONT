@@ -89,7 +89,7 @@ export class Agendalistcomponent implements OnInit {
             time: new Intl.DateTimeFormat('es', { hour: '2-digit', minute: '2-digit' }).format(
               occurrence,
             ),
-            label: `${schedule.medicationName} · ${schedule.dose}`,
+            label: this.medicationLabel(schedule),
           });
         }
         occurrence.setTime(occurrence.getTime() + interval);
@@ -171,6 +171,22 @@ export class Agendalistcomponent implements OnInit {
 
   private localDate(value: string): string {
     return value.slice(0, 10);
+  }
+
+  /**
+   * The schedule interval is the source of truth for both the generated times
+   * and the frequency shown to the user. Older treatments may contain a stale
+   * frequency inside `dose` (for example, "1 dosis cada 16 horas").
+   */
+  private medicationLabel(schedule: AgendaMedicationDTO): string {
+    const dose = (schedule.dose ?? '')
+      .replace(/\s*(?:cada|c\/?)[\s\d.,]+(?:horas?|h)\s*$/i, '')
+      .trim();
+    const interval = Number(schedule.intervalHours);
+    const intervalText = Number.isInteger(interval) ? String(interval) : String(interval).replace('.', ',');
+    const doseText = dose || 'Dosis';
+
+    return `${schedule.medicationName} · ${doseText} cada ${intervalText} ${interval === 1 ? 'hora' : 'horas'}`;
   }
 
   private dateKey(value: Date): string {

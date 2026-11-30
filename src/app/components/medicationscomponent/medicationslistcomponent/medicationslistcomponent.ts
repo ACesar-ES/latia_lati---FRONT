@@ -2,12 +2,13 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { Medicationsservice } from '../../../services/medicationsservice';
 import { MedicationsDTO } from '../../../model/MedicationsDTO';
 
 @Component({
   // Nota: Quité DatePipe porque tus medicamentos no usan fechas
-  imports: [RouterLink, MatIconModule, MatButtonModule],
+  imports: [RouterLink, MatIconModule, MatButtonModule, MatPaginatorModule],
   selector: 'app-medicationslistcomponent',
   styleUrl: './medicationslistcomponent.css',
   templateUrl: './medicationslistcomponent.html',
@@ -17,6 +18,8 @@ export class Medicationslistcomponent implements OnInit {
   filtroActivo: string = 'todos';
   busqueda: string = '';
   mensaje: string = '';
+  pageIndex = 0;
+  pageSize = 10;
 
   constructor(
     private mS: Medicationsservice,
@@ -56,6 +59,11 @@ export class Medicationslistcomponent implements OnInit {
       )
       .sort((a, b) => (b.idMedications ?? 0) - (a.idMedications ?? 0));
   }
+
+  get medicamentosPagina(): MedicationsDTO[] { const inicio = this.pageIndex * this.pageSize; return this.medicamentosFiltrados.slice(inicio, inicio + this.pageSize); }
+  cambiarFiltro(valor: string): void { this.filtroActivo = valor; this.pageIndex = 0; }
+  actualizarBusqueda(valor: string): void { this.busqueda = valor; this.pageIndex = 0; }
+  onPageChange(event: PageEvent): void { this.pageIndex = event.pageIndex; this.pageSize = event.pageSize; }
 
   eliminarMedicamento(id: number): void {
     if (!confirm('¿Eliminar este medicamento?')) return;

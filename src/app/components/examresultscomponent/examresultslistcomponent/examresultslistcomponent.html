@@ -1,0 +1,24 @@
+<section class="data-page">
+  <header class="data-head"><div><h1>Resultados de examen</h1><p>Consulta los valores registrados en tus historiales clínicos.</p></div><div class="head-actions">@if (puedeGestionar) { <button class="primary-button" type="button" (click)="nuevo()"><mat-icon>add</mat-icon> Nuevo resultado</button> }<mat-icon class="head-icon">biotech</mat-icon></div></header>
+  @if (formularioAbierto && puedeGestionar) {
+    <form class="crud-form" (ngSubmit)="guardar()">
+      <h2>{{ editando ? 'Editar resultado' : 'Nuevo resultado' }}</h2>
+      <label>Historial clínico<select name="idClinicalRecord" [(ngModel)]="formulario.idClinicalRecord" required>@for (record of registrosLista; track record.idClinicalRecord) { <option [ngValue]="record.idClinicalRecord">{{ record.title }}</option> }</select></label>
+      <label>Parámetro<input name="parameterName" [(ngModel)]="formulario.parameterName" maxlength="100" required /></label>
+      <label>Resultado<input name="resultValue" [(ngModel)]="formulario.resultValue" maxlength="100" required /></label>
+      <label>Unidad<input name="unit" [(ngModel)]="formulario.unit" maxlength="30" /></label>
+      <div class="form-actions"><button class="primary-button" type="submit" [disabled]="guardando">{{ guardando ? 'Guardando…' : 'Guardar' }}</button><button class="secondary-button" type="button" (click)="cancelar()" [disabled]="guardando">Cancelar</button></div>
+    </form>
+  }
+  @if (detalle) { <aside class="detail-panel"><div><h2>{{ detalle.parameterName }}</h2><p>{{ registro(detalle.idClinicalRecord)?.title || 'Historial clínico' }}</p><dl><dt>Resultado</dt><dd>{{ valor(detalle) }}</dd><dt>ID del registro</dt><dd>{{ detalle.idExamResult }}</dd></dl></div><button type="button" class="secondary-button" (click)="cerrarDetalle()">Cerrar</button></aside> }
+  <label class="data-search"><mat-icon>search</mat-icon><input type="search" placeholder="Buscar parámetro o historial" [value]="busqueda" (input)="busqueda = $any($event.target).value" /></label>
+  <p class="data-count">{{ resultadosFiltrados.length }} resultados encontrados</p>
+  @if (cargando) { <div class="data-empty">Cargando resultados…</div> } @else if (mensaje) { <div class="data-empty">{{ mensaje }}</div> } @else if (resultadosFiltrados.length === 0) { <div class="data-empty"><mat-icon>science</mat-icon><p>No hay resultados de examen registrados.</p></div> } @else {
+    <div class="data-list">
+      @for (resultado of resultadosPagina; track resultado.idExamResult) {
+        <article class="data-row"><div class="row-icon"><mat-icon>science</mat-icon></div><div class="row-main"><h2>{{ resultado.parameterName }}</h2><p>{{ registro(resultado.idClinicalRecord)?.title || 'Historial clínico' }}</p></div><strong class="row-value">{{ valor(resultado) }}</strong><div class="row-actions"><button type="button" aria-label="Abrir resultado" title="Abrir" (click)="abrir(resultado)"><mat-icon>open_in_new</mat-icon></button>@if (puedeGestionar) { <button type="button" aria-label="Editar resultado" title="Editar" (click)="editar(resultado)"><mat-icon>edit</mat-icon></button><button type="button" aria-label="Eliminar resultado" title="Eliminar" (click)="eliminar(resultado)"><mat-icon>delete</mat-icon></button> }</div></article>
+      }
+    </div>
+    <mat-paginator [length]="resultadosFiltrados.length" [pageIndex]="pageIndex" [pageSize]="pageSize" [pageSizeOptions]="[10, 25, 50]" showFirstLastButtons (page)="onPageChange($event)" aria-label="Paginación de resultados"></mat-paginator>
+  }
+</section>

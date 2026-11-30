@@ -99,6 +99,10 @@ export class Userupdatecomponent implements OnInit {
     return actual !== '' && (this.original ? this.original.email : '').trim().toLowerCase() === actual;
   }
 
+  get esAdmin(): boolean {
+    return this.lS.hasAnyRole(['ADMIN']);
+  }
+
   private normalizar(rol: string): string {
     return rol.startsWith('ROLE_') ? rol.slice('ROLE_'.length) : rol;
   }
@@ -118,6 +122,8 @@ export class Userupdatecomponent implements OnInit {
         this.rolesDisponibles = [...new Set([...this.rolesBase, ...actuales])];
 
         this.restablecer();
+        if (this.esAdmin) this.formUser.get('roles').enable();
+        else this.formUser.get('roles').disable();
         this.cargando = false;
         this.cdr.detectChanges();
       },
@@ -161,7 +167,7 @@ export class Userupdatecomponent implements OnInit {
     };
 
     this.uS.updateUser(dto).subscribe({
-      next: () => this.sincronizarRoles(roles),
+      next: () => this.esAdmin ? this.sincronizarRoles(roles) : this.terminar(),
       error: (error) => {
         console.error(error);
         this.guardando = false;
@@ -227,6 +233,8 @@ export class Userupdatecomponent implements OnInit {
     } else {
       this.formUser.get('active').enable();
     }
+    if (this.esAdmin) this.formUser.get('roles').enable();
+    else this.formUser.get('roles').disable();
     this.mensaje = '';
   }
 }

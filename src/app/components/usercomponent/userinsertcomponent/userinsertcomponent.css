@@ -2,11 +2,11 @@
   --latia-primary: #b8324f;
   --latia-primary-dark: #a22b45;
   --latia-primary-soft: #fbe9ec;
-  --latia-bg: #f6f7f9;
-  --latia-surface: #ffffff;
-  --latia-text: #1f2a37;
-  --latia-muted: #6b7280;
-  --latia-border: #e5e7eb;
+  --latia-bg: var(--app-bg, #f6f7f9);
+  --latia-surface: var(--app-surface, #ffffff);
+  --latia-text: var(--app-text, #1f2a37);
+  --latia-muted: var(--app-muted, #6b7280);
+  --latia-border: var(--app-border, #e5e7eb);
   --latia-error: #c62828;
   display: block;
   font-family: 'Nunito', 'Segoe UI', sans-serif;

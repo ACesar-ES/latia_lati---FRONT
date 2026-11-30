@@ -31,12 +31,12 @@ export class Clinicalrecordlistcomponent implements OnInit {
   private columnasAdmin: string[] = ['C1', 'C7', 'C2', 'C3', 'C4', 'C5', 'C6'];
 
   // Igual que en la lista de riegos: el rol se consulta en el servicio de login
-  get esAdmin(): boolean {
-    return this.loginService.hasAnyRole(['ADMIN']);
+  get esProfesional(): boolean {
+    return this.loginService.hasAnyRole(['ADMIN', 'DOCTOR']);
   }
 
   get displayedColumns(): string[] {
-    return this.esAdmin ? this.columnasAdmin : this.columnasUsuario;
+    return this.esProfesional ? this.columnasAdmin : this.columnasUsuario;
   }
 
   // Filas de la página actual (la tabla necesita un arreglo estable, no un getter)
@@ -63,7 +63,7 @@ export class Clinicalrecordlistcomponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    if (this.esAdmin) {
+    if (this.esProfesional) {
       // El administrador ve todos los historiales, con una columna extra de perfil
       this.listarHistoriales();
       this.cargarNombresPerfiles();
@@ -137,7 +137,7 @@ export class Clinicalrecordlistcomponent implements OnInit {
   }
 
   get titulo(): string {
-    if (this.esAdmin) {
+    if (this.esProfesional) {
       return 'Todos los historiales';
     }
     return this.primerNombre ? 'La historia de ' + this.primerNombre + ', en un lugar' : 'Historial clínico';
@@ -150,7 +150,7 @@ export class Clinicalrecordlistcomponent implements OnInit {
     this.dataSource = [];
     this.aviso = '';
 
-    if (!this.esAdmin && !idPerfil) {
+    if (!this.esProfesional && !idPerfil) {
       this.cdr.detectChanges();
       return;
     }
@@ -158,7 +158,7 @@ export class Clinicalrecordlistcomponent implements OnInit {
     this.cargando = true;
     this.crS.getClinicalRecord().subscribe({
       next: (data) => {
-        this.registros = this.esAdmin ? data : data.filter((r) => r.idHealthProfile === idPerfil);
+        this.registros = this.esProfesional ? data : data.filter((r) => r.idHealthProfile === idPerfil);
         this.cargando = false;
         this.ajustarPagina();
         this.actualizarTabla();
@@ -206,7 +206,7 @@ export class Clinicalrecordlistcomponent implements OnInit {
           (r.recordType || '').toLowerCase().includes(q) ||
           (r.professionalName || '').toLowerCase().includes(q) ||
           (r.description || '').toLowerCase().includes(q) ||
-          (this.esAdmin && this.nombrePerfil(r.idHealthProfile).toLowerCase().includes(q)),
+          (this.esProfesional && this.nombrePerfil(r.idHealthProfile).toLowerCase().includes(q)),
       )
       .sort((a, b) => String(b.eventDate).localeCompare(String(a.eventDate)));
   }

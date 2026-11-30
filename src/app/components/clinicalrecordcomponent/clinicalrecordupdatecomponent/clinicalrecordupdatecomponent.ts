@@ -66,7 +66,7 @@ export class Clinicalrecordupdatecomponent implements OnInit {
 
   // Igual que en la lista de riegos: el rol se consulta en el servicio de login
   get esAdmin(): boolean {
-    return this.loginService.hasAnyRole(['ADMIN']);
+    return this.loginService.hasAnyRole(['ADMIN', 'DOCTOR']);
   }
 
   // Perfil al que pertenece el historial. El administrador ve el nombre de la persona dueña del historial.

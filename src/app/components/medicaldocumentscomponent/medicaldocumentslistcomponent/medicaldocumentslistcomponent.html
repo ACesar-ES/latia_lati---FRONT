@@ -4,10 +4,12 @@
       <h1>Documentos médicos</h1>
       <p>Recetas, exámenes e informes guardados en un solo lugar.</p>
     </div>
-    <button matButton="filled" class="doc-add" type="button" routerLink="/documentos/insertar">
+    @if (puedeGestionar) {
+      <button matButton="filled" class="doc-add" type="button" routerLink="/documentos/insertar">
       <mat-icon>upload_file</mat-icon>
       Nuevo documento
-    </button>
+      </button>
+    }
   </header>
 
   <div class="doc-toolbar">
@@ -33,6 +35,7 @@
 
           <span class="doc-date">{{ d.documentDate | date: 'dd MMM yyyy' }}</span>
 
+          @if (puedeGestionar) {
           <div class="doc-actions">
             <a matIconButton [href]="d.fileURL" target="_blank" rel="noopener" title="Abrir archivo" aria-label="Abrir archivo">
               <mat-icon>open_in_new</mat-icon>
@@ -46,6 +49,7 @@
               <mat-icon>delete</mat-icon>
             </button>
           </div>
+          }
         </li>
       }
     </ul>

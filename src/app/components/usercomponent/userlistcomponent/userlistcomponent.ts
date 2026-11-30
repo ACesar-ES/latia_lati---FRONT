@@ -52,6 +52,14 @@ export class Userlistcomponent implements OnInit {
     this.listarUsuarios();
   }
 
+  get esAdmin(): boolean {
+    return this.lS.hasAnyRole(['ADMIN']);
+  }
+
+  get puedeGestionar(): boolean {
+    return this.lS.hasAnyRole(['ADMIN', 'DOCTOR']);
+  }
+
   // Trae usuarios y roles en paralelo y agrupa los roles por usuario
   listarUsuarios(): void {
     this.aviso = '';

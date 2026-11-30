@@ -3,6 +3,9 @@ import { ChartData, ChartOptions } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
 import { Medicaldocumentsservice } from '../../../services/medicaldocumentsservice';
 import { MedicaldocumentsDTO } from '../../../model/MedicaldocumentsDTO';
+import { Loginservice } from '../../../services/loginservice';
+import { UsersService } from '../../../services/usuarioservice';
+import { switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-report-medical-documents-by-profile',
@@ -49,10 +52,11 @@ export class ReportMedicalDocumentsByProfile implements OnInit {
   };
 
   private colorPrincipal = '#b8324f';
-
   constructor(
     private mdS: Medicaldocumentsservice,
     private cdr: ChangeDetectorRef,
+    private login: Loginservice,
+    private uS: UsersService,
   ) {}
 
   ngOnInit(): void {
@@ -60,15 +64,22 @@ export class ReportMedicalDocumentsByProfile implements OnInit {
   }
 
   obtenerReporte(): void {
-    this.mdS.getMedicalDocument().subscribe({
+    const documentos$ = this.login.hasAnyRole(['ADMIN'])
+      ? this.mdS.getMedicalDocument()
+      : this.uS.cargarUsuarioActual().pipe(
+          switchMap((usuario) => this.mdS.searchByUser(usuario.idUser)),
+        );
+
+    documentos$.subscribe({
       next: (data: MedicaldocumentsDTO[]) => {
         const conteo = new Map<string, number>();
 
         data.forEach((d) => {
-          const usuario =
-            (d as unknown as { userName?: string; username?: string }).userName?.trim() ||
-            (d as unknown as { userName?: string; username?: string }).username?.trim() ||
-            `Usuario ${d.idHealthProfile}`;
+          const usuario = !this.login.hasAnyRole(['ADMIN'])
+            ? 'Mis documentos'
+            : (d as unknown as { userName?: string; username?: string }).userName?.trim() ||
+              (d as unknown as { userName?: string; username?: string }).username?.trim() ||
+              `Usuario ${d.idHealthProfile}`;
           conteo.set(usuario, (conteo.get(usuario) ?? 0) + 1);
         });
 

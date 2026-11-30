@@ -18,6 +18,9 @@ import { ReportCountEmergencyContactsByProfile } from './report-count-emergency-
 import { ReportMedicationByDosageform } from './report-medication-by-dosageform/report-medication-by-dosageform';
 import { ReportMedicalDocumentsByProfile } from './report-medicaldocuments-by-profile/report-medicaldocuments-by-profile';
 import { Themeservice } from '../../services/themeservice';
+import { Loginservice } from '../../services/loginservice';
+import { Familycontextservice } from '../../services/familycontextservice';
+import { Clinicalrecordservice } from '../../services/clinicalrecordservice';
 
 @Component({
   selector: 'app-dashboardcomponent',
@@ -75,9 +78,20 @@ export class Dashboardcomponent implements OnInit, OnDestroy {
   constructor(
     private cdr: ChangeDetectorRef,
     private tema: Themeservice,
+    private login: Loginservice,
+    private family: Familycontextservice,
+    private clinicalRecords: Clinicalrecordservice,
   ) {}
 
+  get esProfesional(): boolean {
+    return this.login.hasAnyRole(['ADMIN', 'DOCTOR']);
+  }
+
   ngOnInit(): void {
+    if (!this.esProfesional) {
+      this.cargarResumenPaciente();
+    }
+
     this.themeSubscription = this.tema.modoOscuro$.subscribe((oscuro) => {
       const color = oscuro ? '#aab4c2' : '#6b7280';
       const gridColor = oscuro ? '#374151' : '#e5e7eb';
@@ -88,6 +102,32 @@ export class Dashboardcomponent implements OnInit, OnDestroy {
       Chart.defaults.plugins.legend.labels.color = color;
 
       Object.values(Chart.instances).forEach((chart) => chart.update('none'));
+    });
+  }
+
+  private cargarResumenPaciente(): void {
+    this.family.cargar().subscribe({
+      next: () => {
+        const perfilId = this.family.idActivo();
+        if (!perfilId) return;
+
+        this.clinicalRecords.getClinicalRecord().subscribe({
+          next: (records) => {
+            const propios = records.filter((record) => record.idHealthProfile === perfilId);
+            this.resumen = {
+              total: propios.length,
+              condiciones: 0,
+              principal: '—',
+            };
+            this.cdr.detectChanges();
+          },
+          error: () => {
+            this.resumen = { total: 0, condiciones: 0, principal: '—' };
+            this.cdr.detectChanges();
+          },
+        });
+      },
+      error: () => this.cdr.detectChanges(),
     });
   }
 

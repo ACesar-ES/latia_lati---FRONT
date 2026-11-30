@@ -22,4 +22,12 @@ export class Examresultservice {
   insertExamResult(resultado: NuevoExamresult): Observable<ExamresultDTO> {
     return this.http.post<ExamresultDTO>(this.apiURL, resultado);
   }
+
+  updateExamResult(id: number, resultado: NuevoExamresult): Observable<ExamresultDTO> {
+    return this.http.put<ExamresultDTO>(`${this.apiURL}/${id}`, resultado);
+  }
+
+  deleteExamResult(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiURL}/${id}`);
+  }
 }

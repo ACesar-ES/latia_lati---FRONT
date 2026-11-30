@@ -6,6 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { Medicalconditionservice } from '../../../services/medicalconditionservice';
 import { MedicalconditionDTO } from '../../../model/MedicalconditionDTO';
 
@@ -19,6 +20,7 @@ import { MedicalconditionDTO } from '../../../model/MedicalconditionDTO';
     MatIconModule,
     MatInputModule,
     MatProgressBarModule,
+    MatPaginatorModule,
   ],
   styleUrl: './medicalconditionlistcomponent.css',
   templateUrl: './medicalconditionlistcomponent.html',
@@ -28,6 +30,8 @@ export class Medicalconditionlistcomponent implements OnInit {
   busqueda: string = '';
   aviso: string = '';
   cargando: boolean = false;
+  pageIndex = 0;
+  pageSize = 10;
 
   constructor(
     private mcS: Medicalconditionservice,
@@ -69,6 +73,10 @@ export class Medicalconditionlistcomponent implements OnInit {
       )
       .sort((a, b) => a.nameMedicalCondition.localeCompare(b.nameMedicalCondition));
   }
+
+  get condicionesPagina(): MedicalconditionDTO[] { const inicio = this.pageIndex * this.pageSize; return this.condicionesFiltradas.slice(inicio, inicio + this.pageSize); }
+  actualizarBusqueda(valor: string): void { this.busqueda = valor; this.pageIndex = 0; }
+  onPageChange(event: PageEvent): void { this.pageIndex = event.pageIndex; this.pageSize = event.pageSize; }
 
   eliminarCondicion(id?: number): void {
     if (id === undefined) return;

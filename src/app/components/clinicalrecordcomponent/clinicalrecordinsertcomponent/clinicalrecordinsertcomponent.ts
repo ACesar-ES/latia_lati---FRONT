@@ -89,7 +89,7 @@ export class Clinicalrecordinsertcomponent implements OnInit {
 
   // Igual que en la lista de riegos: el rol se consulta en el servicio de login
   get esAdmin(): boolean {
-    return this.loginService.hasAnyRole(['ADMIN']);
+    return this.loginService.hasAnyRole(['ADMIN', 'DOCTOR']);
   }
 
   ngOnInit(): void {

@@ -7,12 +7,14 @@
       <p>Administra las cuentas y los roles de quienes usan Latia.</p>
     </div>
 
-    <div class="header-actions">
-      <button matButton="filled" class="upload-btn" type="button" routerLink="/usuario/insertar">
-        <mat-icon>person_add</mat-icon>
-        Agregar usuario
-      </button>
-    </div>
+    @if (puedeGestionar) {
+      <div class="header-actions">
+        <button matButton="filled" class="upload-btn" type="button" routerLink="/usuario/insertar">
+          <mat-icon>person_add</mat-icon>
+          Agregar usuario
+        </button>
+      </div>
+    }
   </header>
 
   <!-- Filtros -->
@@ -80,19 +82,21 @@
               }
             </mat-card-content>
 
-            <mat-card-actions class="row-actions">
-              <button matIconButton class="icon-btn" type="button" title="Editar usuario y roles"
-                aria-label="Editar usuario" [routerLink]="['/usuario/actualizar', u.idUser]">
-                <mat-icon>edit</mat-icon>
-              </button>
-
-              @if (!esUsuarioActual(u)) {
-                <button matIconButton class="icon-btn danger" type="button" title="Eliminar usuario"
-                  aria-label="Eliminar usuario" (click)="eliminarUsuario(u)">
-                  <mat-icon>delete</mat-icon>
+            @if (puedeGestionar) {
+              <mat-card-actions class="row-actions">
+                <button matIconButton class="icon-btn" type="button" title="Editar usuario y roles"
+                  aria-label="Editar usuario" [routerLink]="['/usuario/actualizar', u.idUser]">
+                  <mat-icon>edit</mat-icon>
                 </button>
-              }
-            </mat-card-actions>
+
+                @if (!esUsuarioActual(u)) {
+                  <button matIconButton class="icon-btn danger" type="button" title="Eliminar usuario"
+                    aria-label="Eliminar usuario" (click)="eliminarUsuario(u)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                }
+              </mat-card-actions>
+            }
           </mat-card>
         }
       </div>

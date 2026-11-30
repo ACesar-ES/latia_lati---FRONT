@@ -19,18 +19,26 @@
           <mat-icon matListItemIcon>home</mat-icon>
           <span matListItemTitle>Inicio</span>
         </a>
-        <a mat-list-item routerLink="/usuario" routerLinkActive="active-link">
-          <mat-icon matListItemIcon>account_circle</mat-icon>
-          <span matListItemTitle>Usuarios</span>
-        </a>
+        @if (esProfesional) {
+          <a mat-list-item routerLink="/usuario" routerLinkActive="active-link">
+            <mat-icon matListItemIcon>account_circle</mat-icon>
+            <span matListItemTitle>Usuarios</span>
+          </a>
+        }
         <a mat-list-item routerLink="/historial" routerLinkActive="active-link">
           <mat-icon matListItemIcon>folder_special</mat-icon>
           <span matListItemTitle>Historial</span>
         </a>
-        <a mat-list-item routerLink="/condicionmedica" routerLinkActive="active-link">
-          <mat-icon matListItemIcon>medical_information</mat-icon>
-          <span matListItemTitle>Condición médica</span>
+        <a mat-list-item routerLink="/resultados-examen" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>science</mat-icon>
+          <span matListItemTitle>Resultados</span>
         </a>
+        @if (esProfesional) {
+          <a mat-list-item routerLink="/condicionmedica" routerLinkActive="active-link">
+            <mat-icon matListItemIcon>medical_information</mat-icon>
+            <span matListItemTitle>Condición médica</span>
+          </a>
+        }
         <a mat-list-item routerLink="/familia" routerLinkActive="active-link">
           <mat-icon matListItemIcon>account_tree</mat-icon>
           <span matListItemTitle>Familia</span>
@@ -43,10 +51,16 @@
           <mat-icon matListItemIcon>calendar_today</mat-icon>
           <span matListItemTitle>Agenda</span>
         </a>
-        <a mat-list-item routerLink="/medicamentos" routerLinkActive="active-link">
-          <mat-icon matListItemIcon>monitor_heart</mat-icon>
-          <span matListItemTitle>Medicamentos</span>
+        <a mat-list-item routerLink="/tratamientos" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>medication</mat-icon>
+          <span matListItemTitle>Tratamientos</span>
         </a>
+        @if (esProfesional) {
+          <a mat-list-item routerLink="/medicamentos" routerLinkActive="active-link">
+            <mat-icon matListItemIcon>monitor_heart</mat-icon>
+            <span matListItemTitle>Medicamentos</span>
+          </a>
+        }
         <a mat-list-item routerLink="/documentos" routerLinkActive="active-link">
           <mat-icon matListItemIcon>assignment</mat-icon>
           <span matListItemTitle>Documentos</span>
@@ -63,10 +77,12 @@
           <mat-icon matListItemIcon>favorite_border</mat-icon>
           <span matListItemTitle>Lati</span>
         </a>
-        <a mat-list-item routerLink="/reportes" routerLinkActive="active-link">
-          <mat-icon matListItemIcon>dashboard</mat-icon>
-          <span matListItemTitle>Dashboard</span>
-        </a>
+        @if (esProfesional) {
+          <a mat-list-item routerLink="/reportes" routerLinkActive="active-link">
+            <mat-icon matListItemIcon>dashboard</mat-icon>
+            <span matListItemTitle>Dashboard</span>
+          </a>
+        }
         <a mat-list-item routerLink="/ajustes" routerLinkActive="active-link">
           <mat-icon matListItemIcon>settings</mat-icon>
           <span matListItemTitle>Ajustes</span>
@@ -76,18 +92,6 @@
 
     <!-- Parte Inferior: Tarjeta Lati y Perfil -->
     <div class="sidebar-footer">
-      <a
-        class="lati-prompt-card"
-        routerLink="/lati"
-        aria-label="Abrir el chat de Lati"
-      >
-        <div class="prompt-header">
-          <mat-icon>monitor_heart</mat-icon>
-          <span class="prompt-title">Aquí puedes preguntar</span>
-        </div>
-        <p class="prompt-subtitle">Lati te acompaña, paso a paso.</p>
-      </a>
-
       <a class="user-profile" routerLink="/perfil" routerLinkActive="active" aria-label="Ir a mi perfil">
         <div class="user-avatar">{{ iniciales }}</div>
         <div class="user-info">
@@ -169,9 +173,17 @@
           [title]="modoOscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'">
           <mat-icon>{{ modoOscuro ? 'light_mode' : 'dark_mode' }}</mat-icon>
         </button>
-        <button matIconButton class="icon-action-btn" aria-label="Notificaciones">
+        <button matIconButton class="icon-action-btn notification-trigger" [class.has-notifications]="notificaciones.length > 0" [matMenuTriggerFor]="menuNotificaciones" aria-label="Notificaciones" [title]="notificaciones.length ? 'Tienes notificaciones pendientes' : 'Notificaciones'">
           <mat-icon>notifications</mat-icon>
+          @if (notificaciones.length > 0) { <span class="notification-badge">{{ notificaciones.length > 9 ? '9+' : notificaciones.length }}</span> }
         </button>
+        <mat-menu #menuNotificaciones="matMenu" class="latia-notifications-menu">
+          <div class="notifications-title">Notificaciones</div>
+          @if (notificaciones.length === 0) { <div class="notification-empty">No tienes avisos pendientes.</div> }
+          @for (notificacion of notificaciones; track notificacion.id) {
+            <a mat-menu-item [routerLink]="notificacion.ruta"><mat-icon>{{ notificacion.icono }}</mat-icon><span><strong>{{ notificacion.titulo }}</strong><small>{{ notificacion.detalle }}</small></span></a>
+          }
+        </mat-menu>
       </div>
     </div>
 

@@ -4,13 +4,14 @@ import { Observable, forkJoin, of, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { Emergencycontactservice } from '../../../services/emergencycontactservice';
 import { Familyrelationshipservice, PerfilFamiliar } from '../../../services/familyrelationshipservice';
 import { EmergencycontactDTO } from '../../../model/EmergencycontactDTO';
 import { Loginservice } from '../../../services/loginservice';
 
 @Component({
-  imports: [RouterLink, MatIconModule, MatButtonModule],
+  imports: [RouterLink, MatIconModule, MatButtonModule, MatPaginatorModule],
   selector: 'app-emergencycontactlistcomponent',
   styleUrl: './emergencycontactlistcomponent.css',
   templateUrl: './emergencycontactlistcomponent.html',
@@ -21,6 +22,8 @@ export class Emergencycontactlistcomponent implements OnInit {
   busqueda: string = '';
   mensaje: string = '';
   perfiles: PerfilFamiliar[] = [];
+  pageIndex = 0;
+  pageSize = 10;
 
   constructor(
     private ecS: Emergencycontactservice,
@@ -46,6 +49,7 @@ export class Emergencycontactlistcomponent implements OnInit {
   // HU12 (todos) o HU68 (solo principales): el paciente ve su familia, admin y médico ven todos
   listarContactos(filtro: string): void {
     this.filtroActivo = filtro;
+    this.pageIndex = 0;
     this.mensaje = '';
 
     // HU12 responde 404 cuando no hay contactos (CA03): se toma como lista vacía
@@ -84,6 +88,9 @@ export class Emergencycontactlistcomponent implements OnInit {
       )
       .sort((a, b) => b.idEmergencyContact - a.idEmergencyContact);
   }
+
+  get contactosPagina(): EmergencycontactDTO[] { const inicio = this.pageIndex * this.pageSize; return this.contactosFiltrados.slice(inicio, inicio + this.pageSize); }
+  onPageChange(event: PageEvent): void { this.pageIndex = event.pageIndex; this.pageSize = event.pageSize; }
 
   eliminarContacto(id: number): void {
     if (!confirm('¿Eliminar este contacto de emergencia?')) return;

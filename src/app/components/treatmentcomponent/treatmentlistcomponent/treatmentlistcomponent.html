@@ -1,0 +1,103 @@
+<section class="data-page">
+  <header class="data-head">
+    <div>
+      <h1>Tratamientos médicos</h1>
+      <p>Consulta las indicaciones de tratamiento asociadas a tus historiales.</p>
+    </div>
+    <div class="head-actions">
+      @if (puedeGestionar) {
+        <button class="primary-button" type="button" (click)="nuevo()">
+          <mat-icon>add</mat-icon> Nuevo tratamiento
+        </button>
+      }
+      <mat-icon class="head-icon">medication</mat-icon>
+    </div>
+  </header>
+
+  @if (formularioAbierto && puedeGestionar) {
+    <form class="crud-form" (ngSubmit)="guardar()">
+      <h2>{{ editando ? 'Editar tratamiento' : 'Nuevo tratamiento' }}</h2>
+      <label>Historial clínico
+        <select name="idClinicalRecord" [(ngModel)]="formulario.idClinicalRecord" required>
+          @for (record of registrosLista; track record.idClinicalRecord) {
+            <option [ngValue]="record.idClinicalRecord">{{ record.title }}</option>
+          }
+        </select>
+      </label>
+      <label>Medicamento
+        <select name="idMedication" [(ngModel)]="formulario.idMedication" required>
+          @for (medicamentoItem of medicamentos; track medicamentoItem.idMedications) {
+            <option [ngValue]="medicamentoItem.idMedications">{{ medicamentoItem.nameMedications }} · {{ medicamentoItem.strength }}</option>
+          }
+        </select>
+      </label>
+      <label>Dosis<input name="dose" [(ngModel)]="formulario.dose" maxlength="100" required /></label>
+      <label>Vía de administración<input name="administrationRoute" [(ngModel)]="formulario.administrationRoute" maxlength="80" required /></label>
+      <label>Fecha de inicio<input type="date" name="startDate" [(ngModel)]="formulario.startDate" required /></label>
+      <label>Fecha de fin<input type="date" name="endDate" [(ngModel)]="formulario.endDate" /></label>
+      <div class="form-actions">
+        <button class="primary-button" type="submit" [disabled]="guardando">{{ guardando ? 'Guardando…' : 'Guardar' }}</button>
+        <button class="secondary-button" type="button" (click)="cancelar()" [disabled]="guardando">Cancelar</button>
+      </div>
+    </form>
+  }
+
+  @if (detalle) {
+    <aside class="detail-panel">
+      <div>
+        <h2>{{ medicamento(detalle.idMedication)?.nameMedications || 'Tratamiento médico' }}</h2>
+        <p>{{ registro(detalle.idClinicalRecord)?.title || 'Historial clínico' }}</p>
+        <dl>
+          <dt>Dosis</dt><dd>{{ detalle.dose }}</dd>
+          <dt>Vía</dt><dd>{{ detalle.administrationRoute }}</dd>
+          <dt>Inicio</dt><dd>{{ detalle.startDate }}</dd>
+          <dt>Fin</dt><dd>{{ detalle.endDate || 'Sin fecha de fin' }}</dd>
+        </dl>
+      </div>
+      <button type="button" class="secondary-button" (click)="cerrarDetalle()">Cerrar</button>
+    </aside>
+  }
+
+  <label class="data-search">
+    <mat-icon>search</mat-icon>
+    <input type="search" placeholder="Buscar tratamiento o indicación" [value]="busqueda" (input)="busqueda = $any($event.target).value; pageIndex = 0" />
+  </label>
+  <p class="data-count">{{ tratamientosFiltrados.length }} tratamientos encontrados</p>
+
+  @if (cargando) {
+    <div class="data-empty">Cargando tratamientos…</div>
+  } @else if (mensaje) {
+    <div class="data-empty">{{ mensaje }}</div>
+  } @else if (tratamientosFiltrados.length === 0) {
+    <div class="data-empty"><mat-icon>medication</mat-icon><p>No hay tratamientos médicos registrados.</p></div>
+  } @else {
+    <div class="data-list">
+      @for (tratamiento of tratamientosPagina; track tratamiento.idMedicationTreatment) {
+        <article class="data-row">
+          <div class="row-icon"><mat-icon>medication</mat-icon></div>
+          <div class="row-main">
+            <h2>{{ tratamiento.dose }}</h2>
+            <p>{{ medicamento(tratamiento.idMedication)?.nameMedications || 'Medicamento' }} · {{ tratamiento.administrationRoute }} · {{ registro(tratamiento.idClinicalRecord)?.title || 'Historial clínico' }}</p>
+          </div>
+          <strong class="row-value">{{ tratamiento.startDate }}</strong>
+          <div class="row-actions">
+            <button type="button" aria-label="Abrir tratamiento" title="Abrir" (click)="abrir(tratamiento)"><mat-icon>open_in_new</mat-icon></button>
+            @if (puedeGestionar) {
+              <button type="button" aria-label="Editar tratamiento" title="Editar" (click)="editar(tratamiento)"><mat-icon>edit</mat-icon></button>
+              <button type="button" aria-label="Eliminar tratamiento" title="Eliminar" (click)="eliminar(tratamiento)"><mat-icon>delete</mat-icon></button>
+            }
+          </div>
+        </article>
+      }
+    </div>
+    <mat-paginator
+      [length]="tratamientosFiltrados.length"
+      [pageIndex]="pageIndex"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[10, 25, 50]"
+      showFirstLastButtons
+      (page)="onPageChange($event)"
+      aria-label="Paginación de tratamientos">
+    </mat-paginator>
+  }
+</section>

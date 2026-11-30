@@ -11,6 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { Roleservice } from '../../../services/roleservice';
 import { UsersRequestDTO } from '../../../model/UsersRequestDTO';
 import { UsersService } from '../../../services/usuarioservice';
+import { Loginservice } from '../../../services/loginservice';
 
 @Component({
   imports: [
@@ -42,6 +43,7 @@ export class Userinsertcomponent {
     private fb: FormBuilder,
     private router: Router,
     private cdr: ChangeDetectorRef,
+    private lS: Loginservice,
   ) {
     this.formUser = this.fb.group({
       firstName: ['', [Validators.required, Validators.maxLength(100)]],
@@ -59,6 +61,8 @@ export class Userinsertcomponent {
       this.formUser.get('confirmar').updateValueAndValidity();
     });
   }
+
+  get esAdmin(): boolean { return this.lS.hasAnyRole(['ADMIN']); }
 
   private coincideConClave(control: AbstractControl): ValidationErrors | null {
     const padre = control.parent;
@@ -92,7 +96,7 @@ export class Userinsertcomponent {
     };
 
     this.uS.insertUser(dto).subscribe({
-      next: (usuario) => this.asignarRoles(usuario.idUser, v.roles || []),
+      next: (usuario) => this.esAdmin ? this.asignarRoles(usuario.idUser, v.roles || []) : this.terminar(),
       error: (error) => {
         console.error(error);
         this.guardando = false;

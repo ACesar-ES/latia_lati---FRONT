@@ -15,10 +15,12 @@
                     <mat-icon>refresh</mat-icon>
                     Actualizar
                 </button>
-                <button matButton="filled" class="primary-btn" type="button" routerLink="/historial/insertar">
-                    <mat-icon>add</mat-icon>
-                    Crear historial
-                </button>
+                @if (esProfesional) {
+                    <button matButton="filled" class="primary-btn" type="button" routerLink="/historial/insertar">
+                        <mat-icon>add</mat-icon>
+                        Crear historial
+                    </button>
+                }
             </div>
         </mat-toolbar>
 
@@ -34,6 +36,7 @@
                 <mat-card-content class="kpi-hint">Documentos, recetas y exámenes</mat-card-content>
             </mat-card>
 
+            @if (esProfesional) {
             <mat-card appearance="outlined" class="kpi-card">
                 <mat-card-header>
                     <div mat-card-avatar class="kpi-icon"><mat-icon>monitor_heart</mat-icon></div>
@@ -42,7 +45,9 @@
                 </mat-card-header>
                 <mat-card-content class="kpi-hint">Con al menos un historial</mat-card-content>
             </mat-card>
+            }
 
+            @if (esProfesional) {
             <mat-card appearance="outlined" class="kpi-card">
                 <mat-card-header>
                     <div mat-card-avatar class="kpi-icon"><mat-icon>trending_up</mat-icon></div>
@@ -51,11 +56,13 @@
                 </mat-card-header>
                 <mat-card-content class="kpi-hint">Condición con más historiales</mat-card-content>
             </mat-card>
+            }
         </section>
 
         <!-- Reportes (componentes hijos), organizados por tema -->
         <mat-tab-group class="reports-tabs" animationDuration="200ms" preserveContent>
 
+            @if (esProfesional) {
             <mat-tab>
                 <ng-template mat-tab-label>
                     <mat-icon>folder_special</mat-icon>
@@ -69,6 +76,7 @@
                     </app-report-count-clinical-records-by-medical-condition>
                 </div>
             </mat-tab>
+            }
 
             <mat-tab>
                 <ng-template mat-tab-label>
@@ -100,6 +108,7 @@
                 </div>
             </mat-tab>
 
+            @if (esProfesional) {
             <mat-tab>
                 <ng-template mat-tab-label>
                     <mat-icon>medication</mat-icon>
@@ -115,6 +124,7 @@
                     </mat-tab>
                 </mat-tab-group>
             </mat-tab>
+            }
 
             <mat-tab>
                 <ng-template mat-tab-label>

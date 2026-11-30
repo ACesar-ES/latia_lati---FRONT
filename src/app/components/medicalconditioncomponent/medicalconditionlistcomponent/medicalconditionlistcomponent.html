@@ -20,7 +20,7 @@
     <label class="search-box">
       <mat-icon>search</mat-icon>
       <input type="text" placeholder="Buscar condición" [value]="busqueda"
-        (input)="busqueda = $any($event.target).value" />
+        (input)="actualizarBusqueda($any($event.target).value)" />
       @if (busqueda) {
         <button matIconButton class="clear-btn" type="button" aria-label="Limpiar búsqueda"
           (click)="busqueda = ''">
@@ -43,7 +43,7 @@
 
     @if (condicionesFiltradas.length > 0) {
       <div class="cards-grid">
-        @for (c of condicionesFiltradas; track c.idMedicalCondition) {
+        @for (c of condicionesPagina; track c.idMedicalCondition) {
           <mat-card appearance="outlined" class="condition-card">
             <mat-card-header>
               <div mat-card-avatar class="condition-avatar">
@@ -71,6 +71,7 @@
           </mat-card>
         }
       </div>
+      <mat-paginator [length]="condicionesFiltradas.length" [pageIndex]="pageIndex" [pageSize]="pageSize" [pageSizeOptions]="[10, 25, 50]" showFirstLastButtons (page)="onPageChange($event)" aria-label="Paginación de condiciones médicas"></mat-paginator>
     } @else if (!cargando && !aviso) {
       <p class="empty-state">
         <mat-icon>health_and_safety</mat-icon>

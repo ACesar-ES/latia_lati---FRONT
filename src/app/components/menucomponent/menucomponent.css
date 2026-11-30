@@ -133,6 +133,14 @@
 
 .icon-action-btn { color: #4b5563; }
 .icon-action-btn:hover { background: #f3f4f6; }
+.notification-trigger { position: relative; }
+.notification-trigger.has-notifications { color: var(--latia-primary); }
+.notification-badge { position: absolute; top: 2px; right: 0; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 99px; background: var(--latia-primary); color: #fff; font-size: 9px; line-height: 15px; text-align: center; }
+.notifications-title { padding: 12px 16px 8px; font-weight: 800; color: var(--app-text, #1f2a37); }
+.notification-empty { padding: 12px 16px 16px; color: var(--app-muted, #6b7280); font-size: 12px; }
+.latia-notifications-menu a mat-icon { color: var(--app-primary, #b8324f); }
+.latia-notifications-menu a span { display: flex; flex-direction: column; gap: 2px; }
+.latia-notifications-menu a small { color: var(--app-muted, #6b7280); }
 
 /* Refuerzo: ítem activo aunque cambie la clase interna de Material */
 .nav-list ::ng-deep a.active-link { background: var(--latia-primary-soft); color: var(--latia-primary); }

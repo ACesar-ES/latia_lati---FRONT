@@ -62,6 +62,10 @@ import { Userinsertcomponent } from './components/usercomponent/userinsertcompon
 import { Userupdatecomponent } from './components/usercomponent/userupdatecomponent/userupdatecomponent';
 import { Usercomponent } from './components/usercomponent/usercomponent';
 import { Clinicalrecorddetailcomponent } from './components/clinicalrecordcomponent/clinicalrecorddetailcomponent/clinicalrecorddetailcomponent';
+import { Examresultscomponent } from './components/examresultscomponent/examresultscomponent';
+import { Examresultslistcomponent } from './components/examresultscomponent/examresultslistcomponent/examresultslistcomponent';
+import { Treatmentcomponent } from './components/treatmentcomponent/treatmentcomponent';
+import { Treatmentlistcomponent } from './components/treatmentcomponent/treatmentlistcomponent/treatmentlistcomponent';
 
 export const routes: Routes = [
   // 1. Rutas públicas
@@ -94,13 +98,14 @@ export const routes: Routes = [
   {
     path: 'usuario',
     component: Usercomponent,
-    canActivate: [authGuard],
+    canActivate: [authGuard, roleGuard],
+    data: { roles: ['ADMIN', 'DOCTOR'] },
     canActivateChild: [authGuard],
     children: [
       { path: '', redirectTo: 'listar', pathMatch: 'full' },
-      { path: 'listar', component: Userlistcomponent },
-      { path: 'insertar', component: Userinsertcomponent },
-      { path: 'actualizar/:id', component: Userupdatecomponent },
+      { path: 'listar', component: Userlistcomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'DOCTOR'] } },
+      { path: 'insertar', component: Userinsertcomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'DOCTOR'] } },
+      { path: 'actualizar/:id', component: Userupdatecomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'DOCTOR'] } },
     ],
   },
   {
@@ -111,21 +116,29 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'listar', pathMatch: 'full' },
       { path: 'listar', component: Clinicalrecordlistcomponent },
-      { path: 'insertar', component: Clinicalrecordinsertcomponent },
-      { path: 'actualizar/:id', component: Clinicalrecordupdatecomponent },
+      { path: 'insertar', component: Clinicalrecordinsertcomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'DOCTOR'] } },
+      { path: 'actualizar/:id', component: Clinicalrecordupdatecomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'DOCTOR'] } },
       { path: 'detalle/:id', component: Clinicalrecorddetailcomponent },
     ],
   },
   {
+    path: 'resultados-examen',
+    component: Examresultscomponent,
+    canActivate: [authGuard],
+    canActivateChild: [authGuard],
+    children: [{ path: '', component: Examresultslistcomponent }],
+  },
+  {
     path: 'condicionmedica',
     component: Medicalconditioncomponent,
-    canActivate: [authGuard],
+    canActivate: [authGuard, roleGuard],
+    data: { roles: ['ADMIN', 'DOCTOR'] },
     canActivateChild: [authGuard],
     children: [
       { path: '', redirectTo: 'listar', pathMatch: 'full' },
-      { path: 'listar', component: Medicalconditionlistcomponent },
-      { path: 'insertar', component: Medicalconditioninsertcomponent },
-      { path: 'actualizar/:id', component: Medicalconditionupdatecomponent },
+      { path: 'listar', component: Medicalconditionlistcomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'DOCTOR'] } },
+      { path: 'insertar', component: Medicalconditioninsertcomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'DOCTOR'] } },
+      { path: 'actualizar/:id', component: Medicalconditionupdatecomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'DOCTOR'] } },
     ],
   },
   {
@@ -171,15 +184,23 @@ export const routes: Routes = [
     ],
   },
   {
+    path: 'tratamientos',
+    component: Treatmentcomponent,
+    canActivate: [authGuard],
+    canActivateChild: [authGuard],
+    children: [{ path: '', component: Treatmentlistcomponent }],
+  },
+  {
     path: 'medicamentos',
     component: Medicationscomponent,
-    canActivate: [authGuard],
+    canActivate: [authGuard, roleGuard],
+    data: { roles: ['ADMIN', 'DOCTOR'] },
     canActivateChild: [authGuard],
     children: [
       { path: '', redirectTo: 'listar', pathMatch: 'full' },
-      { path: 'listar', component: Medicationslistcomponent },
-      { path: 'insertar', component: Medicationsinsertcomponent },
-      { path: 'actualizar/:id', component: Medicationsupdatecomponent },
+      { path: 'listar', component: Medicationslistcomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'DOCTOR'] } },
+      { path: 'insertar', component: Medicationsinsertcomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'DOCTOR'] } },
+      { path: 'actualizar/:id', component: Medicationsupdatecomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'DOCTOR'] } },
     ],
   },
   {
@@ -190,8 +211,8 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'listar', pathMatch: 'full' },
       { path: 'listar', component: Medicaldocumentslistcomponent },
-      { path: 'insertar', component: Medicaldocumentsinsertcomponent },
-      { path: 'actualizar/:id', component: Medicaldocumentsupdatecomponent },
+      { path: 'insertar', component: Medicaldocumentsinsertcomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'DOCTOR'] } },
+      { path: 'actualizar/:id', component: Medicaldocumentsupdatecomponent, canActivate: [roleGuard], data: { roles: ['ADMIN', 'DOCTOR'] } },
     ],
   },
   {
@@ -212,7 +233,8 @@ export const routes: Routes = [
   {
     path: 'reportes',
     component: Dashboardcomponent,
-    canActivate: [authGuard],
+    canActivate: [authGuard, roleGuard],
+    data: { roles: ['ADMIN', 'DOCTOR'] },
     canActivateChild: [authGuard],
     children: [
       { path: '', redirectTo: 'reporte01', pathMatch: 'full' },

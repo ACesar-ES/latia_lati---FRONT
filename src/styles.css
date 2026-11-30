@@ -632,3 +632,30 @@ html.dark-theme app-clinicalrecordlistcomponent .tab-btn.active {
   background-color: var(--app-surface);
   border-color: var(--app-border);
 }
+
+html.dark-theme app-root .user-card,
+html.dark-theme app-root .records-card,
+html.dark-theme app-root .form-card,
+html.dark-theme app-root .search-box,
+html.dark-theme app-root .med-search,
+html.dark-theme app-root .crud-form,
+html.dark-theme app-root .detail-panel {
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+html.dark-theme app-root .user-card:hover { background-color: var(--app-hover); }
+html.dark-theme app-root .user-title,
+html.dark-theme app-root .condition-title,
+html.dark-theme app-root .med-card h3 { color: var(--app-text); }
+html.dark-theme app-root .user-subtitle,
+html.dark-theme app-root .user-email,
+html.dark-theme app-root .user-date,
+html.dark-theme app-root .condition-description { color: var(--app-muted); }
+html.dark-theme app-root .search-box input::placeholder,
+html.dark-theme app-root .med-search input::placeholder { color: var(--app-muted) !important; opacity: 1; }
+html.dark-theme app-root .mat-mdc-button-toggle,
+html.dark-theme app-root .tab-btn,
+html.dark-theme app-root .med-chip:not(.active) { color: var(--app-text); }
+html.dark-theme .mat-mdc-menu-panel { background: var(--app-surface); color: var(--app-text); }

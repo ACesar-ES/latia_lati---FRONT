@@ -11,6 +11,7 @@
     </div>
 
     <div class="header-actions">
+      @if (esProfesional) {
       <button
         mat-stroked-button
         class="create-btn"
@@ -22,10 +23,11 @@
         Crear historial
       </button>
 
-      <button mat-flat-button class="upload-btn" type="button">
+      <button mat-flat-button class="upload-btn" type="button" routerLink="/ocr">
         <mat-icon>upload</mat-icon>
         Subir documento
       </button>
+      }
     </div>
   </header>
 

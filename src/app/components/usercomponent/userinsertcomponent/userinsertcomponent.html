@@ -87,6 +87,7 @@
         </mat-form-field>
       </div>
 
+      @if (esAdmin) {
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Roles</mat-label>
         <mat-icon matPrefix>admin_panel_settings</mat-icon>
@@ -100,6 +101,9 @@
           <mat-error>Elige al menos un rol.</mat-error>
         }
       </mat-form-field>
+      } @else {
+        <p class="field-note">Los usuarios nuevos se registran como pacientes. Solo el administrador puede cambiar roles.</p>
+      }
 
       <mat-slide-toggle formControlName="active" class="active-toggle">
         Cuenta activa

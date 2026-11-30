@@ -16,13 +16,13 @@
   <!-- Filtros y búsqueda -->
   <div class="med-toolbar">
     <div class="med-chips">
-      <button type="button" class="med-chip" [class.active]="filtroActivo === 'todos'" (click)="filtroActivo = 'todos'">
+      <button type="button" class="med-chip" [class.active]="filtroActivo === 'todos'" (click)="cambiarFiltro('todos')">
         Todos
       </button>
-      <button type="button" class="med-chip" [class.active]="filtroActivo === 'tableta'" (click)="filtroActivo = 'tableta'">
+      <button type="button" class="med-chip" [class.active]="filtroActivo === 'tableta'" (click)="cambiarFiltro('tableta')">
         Tabletas
       </button>
-      <button type="button" class="med-chip" [class.active]="filtroActivo === 'jarabe'" (click)="filtroActivo = 'jarabe'">
+      <button type="button" class="med-chip" [class.active]="filtroActivo === 'jarabe'" (click)="cambiarFiltro('jarabe')">
         Jarabes
       </button>
     </div>
@@ -33,7 +33,7 @@
         type="text"
         placeholder="Buscar por nombre, forma o fuerza"
         [value]="busqueda"
-        (input)="busqueda = $any($event.target).value"
+        (input)="actualizarBusqueda($any($event.target).value)"
       />
     </label>
   </div>
@@ -43,7 +43,7 @@
   <!-- Cuadrícula de tarjetas -->
   @if (medicamentosFiltrados.length > 0) {
     <div class="med-grid">
-      @for (m of medicamentosFiltrados; track m.idMedications) {
+      @for (m of medicamentosPagina; track m.idMedications) {
         <article class="med-card">
           <div class="med-card-top">
             <div class="med-pill-icon"><mat-icon>medication</mat-icon></div>
@@ -83,6 +83,7 @@
         </article>
       }
     </div>
+    <mat-paginator [length]="medicamentosFiltrados.length" [pageIndex]="pageIndex" [pageSize]="pageSize" [pageSizeOptions]="[10, 25, 50]" showFirstLastButtons (page)="onPageChange($event)" aria-label="Paginación de medicamentos"></mat-paginator>
   } @else {
     <div class="med-empty">
       <mat-icon>inventory_2</mat-icon>

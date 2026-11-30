@@ -6,6 +6,9 @@ import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { Loginservice } from '../../../services/loginservice';
+import { UsersService } from '../../../services/usuarioservice';
+import { switchMap } from 'rxjs';
 @Component({
   imports: [ DatePipe, RouterLink, MatIconModule, MatButtonModule, MatPaginatorModule],
   selector: 'app-medicaldocumentslistcomponent',
@@ -23,10 +26,30 @@ export class Medicaldocumentslistcomponent implements OnInit {
   constructor(
     private mdS: Medicaldocumentsservice,
     private cdr: ChangeDetectorRef,
+    private login: Loginservice,
+    private uS: UsersService,
   ) {}
 
   ngOnInit(): void {
-    this.listarDocumentos();
+    if (this.login.hasAnyRole(['ADMIN'])) {
+      this.listarDocumentos();
+      return;
+    }
+
+    this.uS.cargarUsuarioActual().pipe(
+      switchMap((usuario) => this.mdS.searchByUser(usuario.idUser)),
+    ).subscribe({
+      next: (data) => {
+        this.dataSource = data;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.log('Ocurrió un error al obtener los documentos propios', err);
+        this.dataSource = [];
+        this.mensaje = 'No se pudieron cargar tus documentos.';
+        this.cdr.detectChanges();
+      },
+    });
   }
 
   listarDocumentos(): void {
@@ -41,6 +64,10 @@ export class Medicaldocumentslistcomponent implements OnInit {
         this.cdr.detectChanges();
       },
     });
+  }
+
+  get puedeGestionar(): boolean {
+    return this.login.hasAnyRole(['ADMIN', 'DOCTOR']);
   }
 
   actualizarBusqueda(valor: string): void {

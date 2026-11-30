@@ -49,7 +49,7 @@
 
     @if (contactosFiltrados.length > 0) {
       <ul class="records-list">
-        @for (c of contactosFiltrados; track c.idEmergencyContact) {
+        @for (c of contactosPagina; track c.idEmergencyContact) {
           <li class="record-item">
             <div class="record-info">
               <div class="record-icon-box"><mat-icon>{{ c.primaryContact ? 'star' : 'person' }}</mat-icon></div>
@@ -80,6 +80,7 @@
           </li>
         }
       </ul>
+      <mat-paginator [length]="contactosFiltrados.length" [pageIndex]="pageIndex" [pageSize]="pageSize" [pageSizeOptions]="[10, 25, 50]" showFirstLastButtons (page)="onPageChange($event)" aria-label="Paginación de contactos"></mat-paginator>
     } @else {
       <p class="empty-state">No hay contactos de emergencia registrados.</p>
     }

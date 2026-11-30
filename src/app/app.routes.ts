@@ -66,6 +66,7 @@ import { Examresultscomponent } from './components/examresultscomponent/examresu
 import { Examresultslistcomponent } from './components/examresultscomponent/examresultslistcomponent/examresultslistcomponent';
 import { Treatmentcomponent } from './components/treatmentcomponent/treatmentcomponent';
 import { Treatmentlistcomponent } from './components/treatmentcomponent/treatmentlistcomponent/treatmentlistcomponent';
+import { ReportCountClinicalRecordsByRecordType } from './components/dashboardcomponent/report-count-clinicalrecords-by-recordtype/report-count-clinicalrecords-by-recordtype';
 
 export const routes: Routes = [
   // 1. Rutas públicas
@@ -239,6 +240,7 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'reporte01', pathMatch: 'full' },
       { path: 'reporte01', component: ReportCountClinicalRecordsByMedicalCondition },
+      { path: 'clinicalrecords-recordtype', component: ReportCountClinicalRecordsByRecordType },
       { path: 'contactos-parentesco', component: ReportCountEmergencyContactsByRelationship },
       { path: 'contactos-perfil', component: ReportCountEmergencyContactsByProfile },
       { path: 'familia-parentesco', component: ReportCountFamilyRelationshipsByType },

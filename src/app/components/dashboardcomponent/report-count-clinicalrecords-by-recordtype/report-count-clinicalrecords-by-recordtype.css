@@ -1,0 +1,15 @@
+:host {
+  --latia-primary: var(--app-primary, #b73550);
+  --latia-surface: var(--app-surface, #ffffff);
+  --latia-text: var(--app-text, #282631);
+  --latia-muted: var(--app-muted, #716b78);
+  --latia-border: var(--app-border, #e9e3e6);
+  display: block;
+  font-family: 'Nunito Sans', 'Segoe UI', sans-serif;
+  color: var(--latia-text);
+}
+.report-card { padding: 24px; background: var(--latia-surface); border: 1px solid var(--latia-border); border-radius: 16px; box-sizing: border-box; }
+.report-header h2 { margin: 0; font-size: 18px; font-weight: 800; }
+.report-header p { margin: 4px 0 16px; font-size: 12px; color: var(--latia-muted); }
+.chart-box { position: relative; height: 300px; }
+.empty-state { margin: 0; padding: 40px 0; text-align: center; font-size: 13px; color: var(--latia-muted); }

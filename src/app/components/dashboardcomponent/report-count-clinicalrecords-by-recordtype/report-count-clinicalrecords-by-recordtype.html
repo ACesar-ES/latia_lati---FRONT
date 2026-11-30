@@ -1,0 +1,11 @@
+<div class="report-card">
+  <header class="report-header">
+    <h2>Historiales por tipo de documento</h2>
+    <p>Cuántos documentos hay de Consulta, Laboratorio y Control.</p>
+  </header>
+  @if (lista.length > 0) {
+    <div class="chart-box"><canvas baseChart [data]="chartData" [options]="chartOptions" [type]="chartType"></canvas></div>
+  } @else {
+    <p class="empty-state" role="status">{{ mensaje }}</p>
+  }
+</div>

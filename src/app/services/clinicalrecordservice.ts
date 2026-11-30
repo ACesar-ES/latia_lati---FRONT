@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ClinicalrecordDTO } from '../model/ClinicalrecordDTO';
 import { CountclinicalrecordsbymedicalconditionDTO } from '../model/CountclinicalrecordsbymedicalconditionDTO';
+import { CountClinicalRecordByRecordTypeDTO } from '../model/CountclinicalrecordsbyrecordtypeDTO';
 
 @Injectable({
   providedIn: 'root',
@@ -32,5 +33,9 @@ export class Clinicalrecordservice {
 
   getcountbycondition(): Observable<CountclinicalrecordsbymedicalconditionDTO[]> {
     return this.http.get<CountclinicalrecordsbymedicalconditionDTO[]>(`${this.apiURL}/reporte/condiciones`)
+  }
+
+  getcountbyrecordtype(): Observable<CountClinicalRecordByRecordTypeDTO[]> {
+    return this.http.get<CountClinicalRecordByRecordTypeDTO[]>(`${this.apiURL}/reporte/cantidad-por-tipo`);
   }
 }

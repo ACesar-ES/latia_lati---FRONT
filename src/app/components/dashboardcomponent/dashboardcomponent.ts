@@ -21,6 +21,7 @@ import { Themeservice } from '../../services/themeservice';
 import { Loginservice } from '../../services/loginservice';
 import { Familycontextservice } from '../../services/familycontextservice';
 import { Clinicalrecordservice } from '../../services/clinicalrecordservice';
+import { ReportCountClinicalRecordsByRecordType } from './report-count-clinicalrecords-by-recordtype/report-count-clinicalrecords-by-recordtype';
 
 @Component({
   selector: 'app-dashboardcomponent',
@@ -40,6 +41,7 @@ import { Clinicalrecordservice } from '../../services/clinicalrecordservice';
     ReportCountFamilyRelationshipsByType,
     ReportMedicationByDosageform,
     ReportMedicalDocumentsByProfile,
+    ReportCountClinicalRecordsByRecordType,
 
   ],
   templateUrl: './dashboardcomponent.html',
@@ -54,6 +56,9 @@ export class Dashboardcomponent implements OnInit, OnDestroy {
   // Los reportes viven dentro de pestañas: un reporte existe solo cuando su pestaña ya se abrió
   @ViewChild(ReportCountClinicalRecordsByMedicalCondition)
   reporteCondiciones?: ReportCountClinicalRecordsByMedicalCondition;
+
+  @ViewChild(ReportCountClinicalRecordsByRecordType)
+  reporteTipoDocumento?: ReportCountClinicalRecordsByRecordType;
 
   @ViewChild(ReportCountEmergencyContactsByProfile)
   reporteContactosPerfil?: ReportCountEmergencyContactsByProfile;
@@ -93,8 +98,8 @@ export class Dashboardcomponent implements OnInit, OnDestroy {
     }
 
     this.themeSubscription = this.tema.modoOscuro$.subscribe((oscuro) => {
-      const color = oscuro ? '#aab4c2' : '#6b7280';
-      const gridColor = oscuro ? '#374151' : '#e5e7eb';
+      const color = oscuro ? '#bdb5c4' : '#716b78';
+      const gridColor = oscuro ? '#3a3541' : '#e9e3e6';
 
       Chart.defaults.color = color;
       Chart.defaults.borderColor = gridColor;
@@ -149,6 +154,7 @@ export class Dashboardcomponent implements OnInit, OnDestroy {
   actualizar(): void {
     this.documentRefresh++;
     this.reporteCondiciones?.obtenerTotal();
+    this.reporteTipoDocumento?.obtenerTotal();
     this.reporteContactosPerfil?.obtenerReporte();
     this.reporteContactosParentesco?.obtenerReporte();
     this.reporteFamiliaPerfil?.obtenerReporte();

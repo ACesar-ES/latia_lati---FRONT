@@ -10,13 +10,29 @@ html {
   @include mat.theme(
     (
       color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
+        primary: mat.$rose-palette,
+        tertiary: mat.$rose-palette,
       ),
-      typography: Roboto,
+      typography: 'Nunito Sans',
       density: 0,
     )
   );
+
+  --mat-sys-primary: #b73550;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #fbecef;
+  --mat-sys-on-primary-container: #7a1f33;
+  --mat-sys-secondary-container: #fbecef;
+  --mat-sys-on-secondary-container: #7a1f33;
+}
+
+html.dark-theme {
+  --mat-sys-primary: #f6a5b7;
+  --mat-sys-on-primary: #17161e;
+  --mat-sys-primary-container: #38252e;
+  --mat-sys-on-primary-container: #f9f4f6;
+  --mat-sys-secondary-container: #38252e;
+  --mat-sys-on-secondary-container: #f9f4f6;
 }
 
 body {
